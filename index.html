@@ -688,6 +688,9 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 #descanso[hidden]{display:none}
 #descanso svg{width:16px;height:16px;flex:none;color:#f5a524}
 #descanso b{color:var(--accent,#0a84ff)}
+.det-zap-onde{border:0;background:none;color:var(--muted);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;padding:4px 6px;border-radius:8px}
+.det-zap-onde b{color:var(--text)}
+.det-zap-onde:hover{background:var(--card-2)}
 .det-zap-pronto{background:#128c4a;box-shadow:0 2px 8px rgba(18,140,74,.35)}
 .det-avisado{flex-basis:100%;font-size:12.5px;font-weight:700;color:#25d366}
 .kc-avisado{margin:7px 0 0;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#fff;background:#1fa855;border-radius:999px;padding:3px 10px 3px 7px;letter-spacing:.01em}
@@ -8664,9 +8667,14 @@ window.carregarMensagens = carregarMensagens;
 function linkWhats(p, pronto) {
   const tel = telWhats(p); if (!tel) return "";
   const msg = preencherMsg(textoMsg(pronto ? "pronto" : "contato", empresaDe(p)), p);
-  const cel = matchMedia("(pointer:coarse)").matches;
-  return (cel ? "https://api.whatsapp.com/send" : "https://web.whatsapp.com/send") + "?phone=" + tel + "&text=" + encodeURIComponent(msg);
+  const q = "?phone=" + tel + "&text=" + encodeURIComponent(msg);
+  if (zapCelular()) return "https://api.whatsapp.com/send" + q;
+  return (zapOnde() === "app" ? "whatsapp://send" : "https://web.whatsapp.com/send") + q;
 }
+/* no computador: abrir no WhatsApp instalado (app) ou no navegador (web); escolha fica salva em cada computador */
+function zapCelular() { return matchMedia("(pointer:coarse)").matches; }
+function zapOnde() { try { return localStorage.getItem("amz_zap_onde") === "web" ? "web" : "app"; } catch (e) { return "app"; } }
+function ajustarAlvoZap(a) { if (a.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); } }
 /* aba MENSAGENS: editar os textos, com prévia no jeito do WhatsApp */
 (function () {
   let emp = "amazonia", rasc = null, sujo = false;
@@ -8864,17 +8872,29 @@ function renderDetalhe() {
   if (telWhats(p)) {
     const box = $("#det-contato");
     const a = document.createElement("a");
-    a.className = "det-zap"; a.href = linkWhats(p, false); a.target = "_blank"; a.rel = "noopener";
+    a.className = "det-zap"; a.href = linkWhats(p, false); ajustarAlvoZap(a);
     a.title = "Abrir a conversa com o cliente no WhatsApp";
     a.innerHTML = ICO_ZAP + "<span>WHATSAPP</span>";
     box.appendChild(a);
     if (p.fila === "pronto") {
       const av = document.createElement("a");
-      av.className = "det-zap det-zap-pronto"; av.href = linkWhats(p, true); av.target = "_blank"; av.rel = "noopener";
+      av.className = "det-zap det-zap-pronto"; av.href = linkWhats(p, true); ajustarAlvoZap(av);
       av.title = "Mandar no WhatsApp a mensagem de que o pedido está pronto";
       av.innerHTML = ICO_ZAP + "<span>" + (p.avisoPronto ? "AVISAR DE NOVO" : "AVISAR QUE ESTÁ PRONTO") + "</span>";
       av.addEventListener("click", () => marcarAvisado(p));
       box.appendChild(av);
+    }
+    if (!zapCelular()) {
+      const o = document.createElement("button"); o.type = "button"; o.className = "det-zap-onde";
+      o.title = "Escolher onde o WhatsApp abre neste computador";
+      o.innerHTML = 'Abrir no: <b>' + (zapOnde() === "app" ? "aplicativo" : "navegador") + '</b> ⇄';
+      o.addEventListener("click", () => {
+        const novo = zapOnde() === "app" ? "web" : "app";
+        try { localStorage.setItem("amz_zap_onde", novo); } catch (e) {}
+        say(novo === "app" ? "Pronto: neste computador o WhatsApp abre no aplicativo instalado." : "Pronto: neste computador o WhatsApp abre no navegador (WhatsApp Web).", "ok");
+        renderDetalhe();
+      });
+      box.appendChild(o);
     }
     if (p.avisoPronto && (p.fila === "pronto" || p.fila === "entregue")) {
       const t = document.createElement("span"); t.className = "det-avisado";
