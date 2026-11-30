@@ -818,6 +818,16 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .pm-linha-ent .pm-total{min-height:62px}
 .pm-cli-linha{display:flex;gap:8px;align-items:stretch}
 .pm-cli-linha input{flex:1;min-width:0}
+.pm-cli-busca{position:relative;flex:1;min-width:0}
+.pm-cli-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--card);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);max-height:300px;overflow-y:auto;padding:6px}
+.pm-cli-sug[hidden]{display:none}
+.pm-cli-sug button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;background:none;color:var(--text);font:inherit;padding:9px 10px;border-radius:9px;cursor:pointer;min-height:44px}
+.pm-cli-sug button b{font-size:14.5px}
+.pm-cli-sug button small{font-size:12px;color:var(--muted)}
+.pm-cli-sug button mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px}
+.pm-cli-sug button.on,.pm-cli-sug button:hover{background:var(--card-2)}
+.pm-cli-sug .vazio{padding:10px;font-size:13px;color:var(--muted)}
+.pm-cli-sug .vazio button{display:inline;width:auto;min-height:0;padding:0;color:var(--accent);font-weight:700}
 .pm-cli-mais{flex:none;width:46px;border-radius:10px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:grid;place-items:center;cursor:pointer}
 .pm-cli-mais svg{width:20px;height:20px}
 .pm-cli-mais:hover,.pm-cli-mais[aria-expanded=true]{background:var(--accent);color:#fff}
@@ -2541,7 +2551,7 @@ body.modal-aberto{overflow:hidden}
         <p class="c-sec">Cliente</p>
         <div class="grid-c">
           <div class="f dup"><span><label for="pm-cliente">Nome do cliente *</label></span>
-            <div class="pm-cli-linha"><input type="text" id="pm-cliente" list="pm-cli-lista" placeholder="Digite ou escolha um cliente cadastrado"><datalist id="pm-cli-lista"></datalist>
+            <div class="pm-cli-linha"><div class="pm-cli-busca"><input type="text" id="pm-cliente" placeholder="Digite para buscar um cliente cadastrado" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pm-cli-sug"><div class="pm-cli-sug" id="pm-cli-sug" role="listbox" hidden></div></div><datalist id="pm-cli-lista"></datalist>
               <button type="button" class="pm-cli-mais" id="pm-cli-mais" title="Cadastrar cliente novo no sistema" aria-label="Cadastrar cliente novo" aria-expanded="false" aria-controls="pm-cli-novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
           </div>
           <label class="f"><span>Nome do contato</span><input type="text" id="pm-contato" placeholder="Com quem falar"></label>
@@ -4713,7 +4723,13 @@ const porNome = (a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR", { 
 
 async function carregarClientes() {
   if (modoHist === "nuvem") {
-    try { clientes = ((await apiCli("GET")).itens || []).map(normCli); }
+    try {
+      const novos = ((await apiCli("GET")).itens || []).map(normCli);
+      /* não perde quem acabou de ser cadastrado enquanto a lista vinha do servidor */
+      const recentes = clientes.filter(c => c._novoEm && Date.now() - c._novoEm < 60000 && !novos.some(n => n.id === c.id));
+      clientes = novos.concat(recentes).sort(porNome);
+      window.cliCarregadoEm = Date.now();
+    }
     catch (e) { if (!e.semApi) say("Não consegui carregar os clientes: " + (e.msg || "sem conexão") + ".", "err"); }
   } else if (modoHist === "local") {
     clientes = clientesLocal.map(normCli).slice().sort(porNome);
@@ -4820,7 +4836,7 @@ async function salvarCliente() {
     let salvo;
     if (modoHist === "nuvem") {
       const r = cliEditId ? await apiCli("PATCH", "?id=" + encodeURIComponent(cliEditId), d) : await apiCli("POST", "", d);
-      salvo = r.item;
+      salvo = normCli(r.item); salvo._novoEm = Date.now();
       clientes = clientes.filter(c => c.id !== salvo.id).concat([salvo]).sort(porNome);
     } else if (modoHist === "local") {
       salvo = Object.assign({}, d, { id: cliEditId || "l_" + Date.now(), atualizado: new Date().toISOString() });
@@ -6815,13 +6831,62 @@ function abrirPedidoModal(p, filaInicial) {
   $("#pm-fila").value = p ? p.fila : (filaInicial || "atendimento");
   marcaAtendente();
   $("#pm-cli-lista").innerHTML = (typeof clientes !== "undefined" ? clientes : []).map(c => '<option value="' + escapa(c.nome) + '"></option>').join("");
+  fecharSugCli();
+  /* lista de clientes sempre fresca ao abrir o pedido (pega quem foi cadastrado em outro aparelho) */
+  if (window.carregarClientes && modoHist === "nuvem" && (!clientes.length || Date.now() - (window.cliCarregadoEm || 0) > 60000)) carregarClientes();
   if (window.pmArteAoAbrir) pmArteAoAbrir(p);
   abrirModal($("#ped-modal"));
   setTimeout(() => $("#pm-cliente").focus(), 50);
 }
+/* busca de cliente no pedido: procura por nome, contato, telefone ou CPF/CNPJ (sem ligar para acento ou maiúscula) */
+const buscaNorm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let sugCli = [], sugIdx = -1;
+function fecharSugCli() { const b = $("#pm-cli-sug"); if (b) { b.hidden = true; $("#pm-cliente").setAttribute("aria-expanded", "false"); } sugIdx = -1; }
+function usarClientePed(c) {
+  $("#pm-cliente").value = c.nome;
+  if (c.contato) $("#pm-contato").value = c.contato;
+  if (c.tel1 || c.tel2) $("#pm-telefone").value = c.tel1 || c.tel2;
+  fecharSugCli();
+}
+function marcarTermo(txt, termo) {
+  const t = String(txt || ""); if (!termo) return escapa(t);
+  const i = buscaNorm(t).indexOf(termo);
+  return i < 0 ? escapa(t) : escapa(t.slice(0, i)) + "<mark>" + escapa(t.slice(i, i + termo.length)) + "</mark>" + escapa(t.slice(i + termo.length));
+}
+function mostrarSugCli() {
+  const box = $("#pm-cli-sug"), bruto = $("#pm-cliente").value.trim(), termo = buscaNorm(bruto), dig = soDig(bruto);
+  if (!bruto) { fecharSugCli(); return; }
+  const lista = typeof clientes !== "undefined" ? clientes : [];
+  sugCli = lista.map(c => {
+    const n = buscaNorm(c.nome);
+    let r = n.startsWith(termo) ? 0 : n.includes(termo) ? 1 : buscaNorm(c.contato).includes(termo) || buscaNorm(c.fantasia).includes(termo) || buscaNorm(c.razao).includes(termo) ? 2 : -1;
+    if (r < 0 && dig.length >= 4 && [c.tel1, c.tel2, c.cnpj, c.cpf, c.documento].some(x => soDig(x).includes(dig))) r = 3;
+    return [r, c];
+  }).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || porNome(a[1], b[1])).slice(0, 8).map(x => x[1]);
+  if (sugCli.length === 1 && buscaNorm(sugCli[0].nome) === termo && document.activeElement !== $("#pm-cliente")) { fecharSugCli(); return; }
+  sugIdx = -1;
+  box.innerHTML = sugCli.length
+    ? sugCli.map((c, k) => '<button type="button" role="option" data-k="' + k + '"><b>' + marcarTermo(c.nome, termo) + '</b><small>' + escapa([c.contato, c.tel1 || c.tel2, c.documento].filter(Boolean).join(" · ") || "sem contato") + '</small></button>').join("")
+    : '<div class="vazio">Nenhum cliente cadastrado com “' + escapa(bruto) + '”. <button type="button" data-novo>Cadastrar agora</button></div>';
+  box.hidden = false; $("#pm-cliente").setAttribute("aria-expanded", "true");
+  box.querySelectorAll("button[data-k]").forEach(b => b.addEventListener("mousedown", e => { e.preventDefault(); usarClientePed(sugCli[+b.dataset.k]); }));
+  const nv = box.querySelector("[data-novo]"); if (nv) nv.addEventListener("mousedown", e => { e.preventDefault(); fecharSugCli(); abrirCliNovo(true); });
+}
+$("#pm-cliente").addEventListener("input", mostrarSugCli);
+$("#pm-cliente").addEventListener("focus", () => { if ($("#pm-cliente").value.trim()) mostrarSugCli(); });
+$("#pm-cliente").addEventListener("blur", () => setTimeout(fecharSugCli, 120));
+$("#pm-cliente").addEventListener("keydown", e => {
+  const box = $("#pm-cli-sug"); if (box.hidden || !sugCli.length) return;
+  const bts = [...box.querySelectorAll("button[data-k]")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); sugIdx = (sugIdx + (e.key === "ArrowDown" ? 1 : -1) + bts.length) % bts.length;
+    bts.forEach((b, k) => b.classList.toggle("on", k === sugIdx)); bts[sugIdx].scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter" && sugIdx >= 0) { e.preventDefault(); usarClientePed(sugCli[sugIdx]); }
+  else if (e.key === "Escape") { e.stopPropagation(); fecharSugCli(); }
+});
 $("#pm-cliente").addEventListener("change", () => {
-  const nome = $("#pm-cliente").value.trim().toLowerCase();
-  const c = (typeof clientes !== "undefined" ? clientes : []).find(x => (x.nome || "").toLowerCase() === nome);
+  const nome = buscaNorm($("#pm-cliente").value.trim());
+  const c = (typeof clientes !== "undefined" ? clientes : []).find(x => buscaNorm(x.nome) === nome);
   if (!c) return;
   if (!$("#pm-contato").value.trim() && c.contato) $("#pm-contato").value = c.contato;
   if (!$("#pm-telefone").value.trim() && (c.tel1 || c.tel2)) $("#pm-telefone").value = c.tel1 || c.tel2;
@@ -6862,7 +6927,7 @@ $("#pcn-salvar").addEventListener("click", async () => {
   const bt = $("#pcn-salvar"); bt.disabled = true;
   try {
     let salvo;
-    if (modoHist === "nuvem") { salvo = (await apiCli("POST", "", d)).item; clientes = clientes.filter(c => c.id !== salvo.id).concat([salvo]).sort(porNome); }
+    if (modoHist === "nuvem") { salvo = normCli((await apiCli("POST", "", d)).item); salvo._novoEm = Date.now(); clientes = clientes.filter(c => c.id !== salvo.id).concat([salvo]).sort(porNome); }
     else {
       salvo = Object.assign({}, d, { id: "l_" + Date.now(), atualizado: new Date().toISOString() });
       clientesLocal = clientesLocal.filter(c => c.id !== salvo.id).concat([salvo]); salvarClientesLocal();
