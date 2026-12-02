@@ -272,14 +272,32 @@ export default async function handler(req, res) {
         if (!r || !veFila(r.fila)) return res.status(404).json({ erro: "Pedido não encontrado." });
         return res.status(200).json({ artes: artesDoBanco(r.arte) });
       }
+      /* atualização rápida (o painel aberto confere a cada 15 s): manda só o que mudou desde a última vez,
+         mais uma lista curtinha [id, fila, ordem, numero] para saber o que saiu, mudou de fila ou de posição.
+         Antes mandava tudo, com as miniaturas, a cada conferida, e isso estourou o limite de tráfego da Vercel. */
+      if (req.query.desde && req.query.entregues !== "1") {
+        const desde = new Date(String(req.query.desde));
+        if (isNaN(desde)) return res.status(400).json({ erro: "Data inválida." });
+        const corte = new Date(desde.getTime() - 5000).toISOString();
+        const [{ agora }] = await sql`SELECT now() AS agora`;
+        const curta = await sql`SELECT id, numero, fila, ordem FROM pedidos WHERE NOT arquivado ORDER BY fila, ordem LIMIT 2000`;
+        const mudou = await sql`SELECT id, numero, fila, ordem, arquivado, dados, criado_em, atualizado_em, miniatura, (arte IS NOT NULL) AS tem_arte
+                    FROM pedidos WHERE NOT arquivado AND atualizado_em > ${corte}::timestamptz ORDER BY fila, ordem LIMIT 2000`;
+        return res.status(200).json({
+          delta: true, agora: new Date(agora).toISOString(),
+          lista: curta.filter(r => veFila(r.fila)).map(r => [String(r.id), r.fila, Number(r.ordem), r.numero || String(r.id)]),
+          itens: mudou.filter(r => veFila(r.fila)).map(saida)
+        });
+      }
       /* a lista não traz as imagens, só se o pedido tem arte */
+      const [{ agora }] = await sql`SELECT now() AS agora`;
       const linhas = req.query.entregues === "1"
         ? await sql`SELECT id, numero, fila, ordem, arquivado, dados, criado_em, atualizado_em, miniatura, (arte IS NOT NULL) AS tem_arte
                     FROM pedidos WHERE arquivado ORDER BY atualizado_em DESC LIMIT 200`
         : await sql`SELECT id, numero, fila, ordem, arquivado, dados, criado_em, atualizado_em, miniatura, (arte IS NOT NULL) AS tem_arte
                     FROM pedidos WHERE NOT arquivado ORDER BY fila, ordem LIMIT 2000`;
       /* produção não vê a coluna de atendimento (vendas) */
-      return res.status(200).json({ itens: linhas.filter(r => veFila(r.fila)).map(saida) });
+      return res.status(200).json({ agora: new Date(agora).toISOString(), itens: linhas.filter(r => veFila(r.fila)).map(saida) });
     }
 
     if (req.method === "POST") {

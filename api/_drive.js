@@ -107,7 +107,7 @@ async function pastaDoPedido(id) {
   const raiz = await garantirRaiz();
   const pasta = await criarPasta(nomePasta(p.numero), raiz.id, true);
   const drive = { pastaId: pasta.id, link: pasta.link, arquivos: [] };
-  await sql`UPDATE pedidos SET dados = jsonb_set(dados, '{drive}', ${JSON.stringify(drive)}::jsonb, true) WHERE id = ${id}`;
+  await sql`UPDATE pedidos SET dados = jsonb_set(dados, '{drive}', ${JSON.stringify(drive)}::jsonb, true), atualizado_em = now() WHERE id = ${id}`;
   return { pedido: p, drive };
 }
 
