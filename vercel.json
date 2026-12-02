@@ -42,6 +42,10 @@
     {
       "source": "/api/versao",
       "destination": "/api/config?__versao=1"
+    },
+    {
+      "source": "/api/uso",
+      "destination": "/api/config?__uso=1"
     }
   ]
 }
