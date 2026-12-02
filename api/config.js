@@ -12,6 +12,7 @@
  */
 import { driveHandler } from "./_drive.js";
 import { versaoHandler } from "./_versao.js";
+import { usoHandler } from "./_uso.js";
 import { neon } from "@neondatabase/serverless";
 import { exigirSessao, pode } from "./_auth.js";
 import { limpaFilasCfg, esquecerFilas } from "./_filas.js";
@@ -55,9 +56,10 @@ function prepararBanco() {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  /* /api/drive e /api/versao chegam aqui pelo vercel.json (o plano grátis da Vercel aceita no máximo 12 funções) */
+  /* /api/drive, /api/versao e /api/uso chegam aqui pelo vercel.json (o plano grátis da Vercel aceita no máximo 12 funções) */
   if (req.query && req.query.__drive) { delete req.query.__drive; return driveHandler(req, res); }
   if (req.query && req.query.__versao) return versaoHandler(req, res);
+  if (req.query && req.query.__uso) { delete req.query.__uso; return usoHandler(req, res); }
   if (!sql) return res.status(500).json({ erro: "Banco não configurado (falta DATABASE_URL)" });
   const sessao = await exigirSessao(req, res, null);
   if (!sessao) return;
