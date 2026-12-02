@@ -2021,6 +2021,7 @@ body.modal-aberto{overflow:hidden}
             <div class="f so-camisa"><span>Tecido</span><div class="chips" id="ch-tecido"></div><input type="hidden" id="tecido"></div>
             <div class="f so-camisa"><span>Tipo de gola</span><div class="chips" id="ch-gola"></div><input type="hidden" id="gola"></div>
             <div class="f so-camisa"><span>Cor da gola</span><div class="chips" id="ch-corgola"></div><input type="hidden" id="corgola"></div>
+            <div class="f so-camisa"><span>Gola batida?</span><div class="chips" id="ch-golabatida"></div><input type="hidden" id="golabatida"></div>
             <div class="tam-edit-linha so-camisa"><button class="btn" type="button" id="tam-editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>EDITAR TAMANHOS</button><span class="hint" id="tam-resumo"></span></div>
           </div>
         </section>
@@ -3198,7 +3199,8 @@ const GRUPOS = {
   tecido:  { opcoes: ["MICRODRY", "AERODRY", "MALHA PP", "HELANCA"] },
   gola:    { opcoes: ["REDONDA", "GOLA V", "POLO"] },
   corgola: { opcoes: ["BRANCA", "PRETO", "AMARELO", "VERMELHO", "AZUL", "ROSA"],
-             cores: { BRANCA: "#FFFFFF", PRETO: "#141414", AMARELO: "#FFC800", VERMELHO: "#E0261F", AZUL: "#1560D6", ROSA: "#E11B7C" } }
+             cores: { BRANCA: "#FFFFFF", PRETO: "#141414", AMARELO: "#FFC800", VERMELHO: "#E0261F", AZUL: "#1560D6", ROSA: "#E11B7C" } },
+  golabatida: { opcoes: ["SIM", "NÃO"], fixo: true }
 };
 function extras(campo) { try { return JSON.parse(localStorage.getItem("amz_extra_" + campo) || "[]"); } catch (e) { return []; } }
 function salvarExtras(campo, arr) { try { localStorage.setItem("amz_extra_" + campo, JSON.stringify(arr.slice(0, 20))); } catch (e) {} }
@@ -3241,6 +3243,7 @@ function montaChips(campo) {
   /* valor que veio do pedido (ou de uma O.S. antiga) e não está entre as opções: mostra marcado mesmo assim */
   if (alvo.value && !g.opcoes.includes(alvo.value) && !personalizados.includes(alvo.value)) criar(alvo.value, false);
 
+  if (g.fixo) return;   /* só as opções fixas (ex.: gola batida SIM/NÃO) */
   const mais = document.createElement("button");
   mais.type = "button"; mais.className = "chip add";
   mais.textContent = g.mais || "+ PERSONALIZADO";
@@ -3270,7 +3273,7 @@ function abrirNovo(campo, box) {
   box.appendChild(linha);
   inp.focus();
 }
-["tipocamisa", "tecido", "gola", "corgola"].forEach(montaChips);
+["tipocamisa", "tecido", "gola", "corgola", "golabatida"].forEach(montaChips);
 
 /* ---------------- editar tamanhos da O.S. ---------------- */
 const limpaTam = v => String(v || "").toUpperCase().replace(/[^A-Z0-9À-Ü ./+-]/g, "").replace(/\s+/g, " ").trim().slice(0, 10);
@@ -3443,8 +3446,8 @@ $("#rm").addEventListener("click", () => {
   $("#prev").hidden = true; $("#file").value = "";
 });
 $("#clear").addEventListener("click", () => {
-  ["cliente","tipocamisa","tecido","gola","corgola","feitopor","obs"].forEach(id => $("#" + id).value = "");
-  ["tipocamisa","tecido","gola","corgola"].forEach(montaChips);
+  ["cliente","tipocamisa","tecido","gola","corgola","golabatida","feitopor","obs"].forEach(id => $("#" + id).value = "");
+  ["tipocamisa","tecido","gola","corgola","golabatida"].forEach(montaChips);
   SIZES.forEach(s => qIn(s).value = "0");
   $("#rm").click();
   /* prazos voltam para hoje + 5 dias corridos */
@@ -3667,13 +3670,14 @@ async function buildOS(numero) {
   s.cell(br(ev), CM, TT + 52, CR - CM, 34, { size: 17, color: RED });
 
   /* cliente / tecido / gola / cor */
-  const fields = [["CLIENTE", $("#cliente").value], ["TIPO DE CAMISA", $("#tipocamisa").value], ["TECIDO", $("#tecido").value], ["TIPO DE GOLA", $("#gola").value], ["COR DA GOLA", $("#corgola").value]];
+  const fields = [["CLIENTE", $("#cliente").value], ["TIPO DE CAMISA", $("#tipocamisa").value], ["TECIDO", $("#tecido").value], ["TIPO DE GOLA", $("#gola").value], ["COR DA GOLA", $("#corgola").value], ["GOLA BATIDA", $("#golabatida").value]];
   const FT = 182, FB = 459, fh = (FB - FT) / (fields.length * 2);
+  const fsR = fh < 26 ? 13.5 : 15, fsV = fh < 26 ? 14.5 : 16;
   fields.forEach((f, i) => {
     const y = FT + i * 2 * fh;
     s.rect(CL, y, CR - CL, fh, { fill: SAL });
-    s.cell(f[0], CL, y, CR - CL, fh, { size: 15 });
-    s.cell(f[1] || "-", CL, y + fh, CR - CL, fh, { size: 16, color: RED });
+    s.cell(f[0], CL, y, CR - CL, fh, { size: fsR });
+    s.cell(f[1] || "-", CL, y + fh, CR - CL, fh, { size: fsV, color: RED });
     s.line(CL, y + fh, CR, y + fh, 1.4);
     if (i < fields.length - 1) s.line(CL, y + 2 * fh, CR, y + 2 * fh, 1.4);
   });
@@ -5707,7 +5711,7 @@ function montarRegOS() {
     dados: {
       narede: $("#narede").value, entregar: $("#entregar").value,
       pedidoNumero: $("#os-pedido").value.trim().replace(/^#/, ""),
-      tipocamisa: $("#tipocamisa").value, tecido: $("#tecido").value, gola: $("#gola").value, corgola: $("#corgola").value, obs: $("#obs").value,
+      tipocamisa: $("#tipocamisa").value, tecido: $("#tecido").value, gola: $("#gola").value, corgola: $("#corgola").value, golabatida: $("#golabatida").value, obs: $("#obs").value,
       tamanhos: SIZES.reduce((o, s) => (qty(s) ? (o[s] = qty(s), o) : o), {}),
       modelosRC: [],
       time: uniformeLigado ? time.filter(j => j.nome || j.numero || j.tamanho) : []
@@ -5811,7 +5815,7 @@ function abrirOS(id) {
   if (osTipo === "servico") {
     $("#sv-material").value = d.material || ""; $("#sv-quantidade").value = d.quantidade || ""; $("#sv-tecido").value = d.tecido || "";
   } else {
-    ["tipocamisa", "tecido", "gola", "corgola"].forEach(c => { $("#" + c).value = d[c] || ""; montaChips(c); });
+    ["tipocamisa", "tecido", "gola", "corgola", "golabatida"].forEach(c => { $("#" + c).value = d[c] || ""; montaChips(c); });
     $("#os-pedido").value = d.pedidoNumero || (/^Pedido #(\d+)/.exec(d.obs || "") || [])[1] || "";
   }
   $("#obs").value = d.obs || "";
@@ -6022,10 +6026,34 @@ function podeGravarPed() {
 
 let pedApiAntiga = false, pedAvisouApi = false;
 const minisTentadas = new Set();
+/* sincronização econômica: depois da primeira carga, só busca o que mudou (ver api/pedidos.js "desde") */
+let pedSync = null, pedSyncN = 0;
+async function buscarPedidosNuvem(silencioso) {
+  if (silencioso && pedSync && pedSyncN < 240) {
+    const r = await apiPed("GET", "?desde=" + encodeURIComponent(pedSync));
+    if (r && r.delta && Array.isArray(r.lista)) {
+      const atual = new Map(pedidos.map(p => [String(p.id), p]));
+      const novos = new Map((r.itens || []).map(p => [String(p.id), p]));
+      const lista = [];
+      let falta = false;
+      r.lista.forEach(([id, fila, ordem, numero]) => {
+        const p = novos.get(id) || atual.get(id);
+        if (!p) { falta = true; return; }
+        if (!novos.has(id)) { p.fila = fila; p.ordem = ordem; p.numero = numero; }
+        lista.push(p);
+      });
+      if (!falta) { pedSync = r.agora || pedSync; pedSyncN++; return lista; }
+    }
+  }
+  /* carga completa (primeira vez, de vez em quando para garantir, ou servidor antigo) */
+  const r = await apiPed("GET");
+  pedSync = r.agora || null; pedSyncN = 0;
+  return r.itens || [];
+}
 async function carregarPedidos(silencioso) {
   if (modoHist === "nuvem") {
     try {
-      pedidos = (await apiPed("GET")).itens || [];
+      pedidos = await buscarPedidosNuvem(silencioso);
       /* a versão nova do api/pedidos.js sempre devolve "miniaturas" */
       pedApiAntiga = pedidos.length > 0 && !("miniaturas" in pedidos[0]);
       $("#ped-alerta").hidden = !pedApiAntiga;
@@ -6040,7 +6068,7 @@ async function carregarPedidos(silencioso) {
   }
   if (!pedDrag && $("#ped-modal").hidden && $("#det-modal").hidden && !document.querySelector(".kc.menu-aberto")) renderKB();
   completarMiniaturas();
-  if (typeof contarRevisao === "function") contarRevisao();
+  if (typeof contarRevisao === "function" && (!silencioso || Date.now() - (window._revEm || 0) > 120000)) { window._revEm = Date.now(); contarRevisao(); }
   if (typeof carregarRascunhos === "function") carregarRascunhos();
   if (!EQUIPE.length && typeof carregarEquipe === "function") carregarEquipe().then(() => { if (EQUIPE.length && pedidos.some(x => x.fila === "acabamento")) renderKB(); });
   if (typeof atualizarSino === "function" && !window._sinoOk) { window._sinoOk = true; atualizarSino(); }
