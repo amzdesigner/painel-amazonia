@@ -89,7 +89,7 @@ function prepararBanco() {
 }
 
 const CAMPOS = ["cliente", "clienteId", "contato", "telefone", "material", "produtoId", "precoUnit", "descricao", "medidas",
-  "quantidade", "preco", "prazo", "prazoHora", "prioridade", "atendente", "obs", "qtdArtes",
+  "quantidade", "preco", "prazo", "prazoHora", "prioridade", "atendente", "obs", "orcamento", "qtdArtes",
   /* de qual gráfica é o pedido: "amazonia" ou "soares" */
   "empresa",
   /* pagamento */
