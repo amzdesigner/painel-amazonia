@@ -590,7 +590,7 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .kb-emp button.on{background:var(--accent);color:#fff}
 .kb-emp button[data-emp="soares"].on{background:var(--vinho)}
 .dot-sit{width:10px;height:10px;border-radius:50%;flex:none}
-.dot-sit.atr{background:#e04848}.dot-sit.urg{background:#f59e0b}
+.dot-sit.atr{background:#e04848}.dot-sit.urg{background:#f59e0b}.dot-sit.hoje{background:#0a84ff}
 .kb-sit .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);font-size:11px;font-weight:800}
 .kb-sit button[data-sit="atrasados"].on{background:#c53030}
 .kb-sit button[data-sit="urgentes"].on{background:#d97706}
@@ -1723,7 +1723,7 @@ body.modal-aberto{overflow:hidden}
             <button type="button" data-emp="">Todas</button><button type="button" data-emp="amazonia">Amazônia Gráfica</button><button type="button" data-emp="soares"><i class="dot-vinho"></i>Gráfica Soares</button>
           </div>
           <div class="kb-emp kb-sit" id="ped-sit" role="group" aria-label="Mostrar só">
-            <button type="button" data-sit="atrasados"><i class="dot-sit atr"></i>Atrasados<span class="n" id="sit-atr">0</span></button><button type="button" data-sit="urgentes"><i class="dot-sit urg"></i>Urgentes<span class="n" id="sit-urg">0</span></button>
+            <button type="button" data-sit="atrasados"><i class="dot-sit atr"></i>Atrasados<span class="n" id="sit-atr">0</span></button><button type="button" data-sit="urgentes"><i class="dot-sit urg"></i>Urgentes<span class="n" id="sit-urg">0</span></button><button type="button" data-sit="hoje" title="Só os pedidos com entrega marcada para hoje (ainda não entregues), na ordem do horário"><i class="dot-sit hoje"></i>Entrega hoje<span class="n" id="sit-hoje">0</span></button>
           </div>
           <div class="kb-emp kb-modo" id="ped-modo" role="group" aria-label="Como ver as filas">
             <button type="button" data-modo="todos" title="Visualizar todos os cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Todos os cards</span></button><button type="button" data-modo="barras" title="Visualizar com as barrinhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M20 5v14"/><path d="M20 8v3" stroke-width="3.4"/></svg><span>Com barrinhas</span></button>
@@ -6726,7 +6726,7 @@ const empresaDe = p => (p && p.empresa === "soares") ? "soares" : "amazonia";
 let filtroEmpresa = (() => { try { const v = localStorage.getItem("amz_filtro_emp") || ""; return ["", "amazonia", "soares"].includes(v) ? v : ""; } catch (e) { return ""; } })();
 const daEmpresa = p => (!filtroEmpresa || empresaDe(p) === filtroEmpresa) && daSituacao(p);
 /* filtro rápido: só atrasados ou só urgentes */
-let filtroSit = (() => { try { const v = localStorage.getItem("amz_filtro_sit") || ""; return ["", "atrasados", "urgentes"].includes(v) ? v : ""; } catch (e) { return ""; } })();
+let filtroSit = (() => { try { const v = localStorage.getItem("amz_filtro_sit") || ""; return ["", "atrasados", "urgentes", "hoje"].includes(v) ? v : ""; } catch (e) { return ""; } })();
 /* entrega: passou da data, ou é hoje e já passou da hora marcada */
 function prazoPassou(p) {
   if (!p || !p.prazo) return false;
@@ -6752,7 +6752,10 @@ function htmlEntrega(p, concluido) {
     '<span class="kc-ent-dia">' + (atr && !ehHoje ? "era " + DIAS_SEM[dt.getDay()] + " " + ddmm : quando) + '</span>' +
     (p.prazoHora ? '<span class="kc-ent-hora">' + escapa(p.prazoHora) + '</span>' : "") + '</div>';
 }
-const daSituacao = p => !filtroSit || (filtroSit === "atrasados" ? pedAtrasado(p) : p.prioridade === "urgente");
+const entregaHoje = p => p.prazo === hojeISO() && p.fila !== "entregue";
+const daSituacao = p => !filtroSit || (filtroSit === "atrasados" ? pedAtrasado(p) : filtroSit === "hoje" ? entregaHoje(p) : p.prioridade === "urgente");
+/* com "Entrega hoje" ligado, os cards vêm na ordem do horário de entrega (sem hora vão por último) */
+const porHoraEntrega = (a, b) => (a.prazoHora || "99:99").localeCompare(b.prazoHora || "99:99") || porNumero(a, b);
 document.querySelectorAll("#ped-sit [data-sit]").forEach(b => b.addEventListener("click", () => {
   filtroSit = filtroSit === b.dataset.sit ? "" : b.dataset.sit;
   try { localStorage.setItem("amz_filtro_sit", filtroSit); } catch (e) {}
@@ -6917,7 +6920,8 @@ function renderKB() {
   document.querySelectorAll("#ped-emp [data-emp]").forEach(b => b.classList.toggle("on", b.dataset.emp === filtroEmpresa));
   document.querySelectorAll("#ped-sit [data-sit]").forEach(b => b.classList.toggle("on", b.dataset.sit === filtroSit));
   { const vis = pedidos.filter(p => veFila(p.fila) && (!filtroEmpresa || empresaDe(p) === filtroEmpresa));
-    $("#sit-atr").textContent = vis.filter(pedAtrasado).length; $("#sit-urg").textContent = vis.filter(p => p.prioridade === "urgente").length; }
+    $("#sit-atr").textContent = vis.filter(pedAtrasado).length; $("#sit-urg").textContent = vis.filter(p => p.prioridade === "urgente").length;
+    $("#sit-hoje").textContent = vis.filter(entregaHoje).length; }
   let fx = document.getElementById("tablet-faixa");
   if (!fx) { fx = document.createElement("div"); fx.id = "tablet-faixa"; fx.className = "tablet-faixa"; fx.innerHTML = 'TABLET (Produção): aqui só dá para ver os pedidos. Para dar OK, toque em <b>&nbsp;Trocar usuário&nbsp;</b> e entre com o seu usuário.'; kb.parentNode.insertBefore(fx, kb); }
   const bf = $("#ped-filas"); if (bf) bf.hidden = !ehAdm();
@@ -6931,7 +6935,7 @@ function renderKB() {
     const col = document.createElement("section");
     col.className = "kb-col"; col.dataset.fila = f.id; col.style.setProperty("--cor", f.cor);
     const daFila = p => p.fila === f.id || (i === 0 && !FILAS.some(x => x.id === p.fila));   /* fila apagada: aparece no atendimento */
-    const itens = pedidos.filter(p => daFila(p) && daEmpresa(p) && (!q || textoPed(p).includes(q))).sort(porNumero);
+    const itens = pedidos.filter(p => daFila(p) && daEmpresa(p) && (!q || textoPed(p).includes(q))).sort(filtroSit === "hoje" ? porHoraEntrega : porNumero);
     const naFila = pedidos.filter(p => daFila(p) && daEmpresa(p)).length;
     col.innerHTML = '<div class="kb-cab"><span class="kb-dot"></span><h3>' + escapa(f.nome) + '</h3><span class="kb-n">' + (q ? itens.length + "/" : "") + naFila + '</span></div><div class="kb-lista" data-fila="' + f.id + '"></div>';
     const lista = col.querySelector(".kb-lista");
