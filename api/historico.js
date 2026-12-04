@@ -70,13 +70,26 @@ const TIPOS = ["os", "recibo", "orcamento", "venda"];
 const STATUS = ["producao", "pronta", "entregue"];
 const texto = (v, max) => String(v == null ? "" : v).trim().slice(0, max);
 const inteiro = v => Math.max(0, Math.min(1e6, parseInt(v, 10) || 0));
-/* arte da O.S.: undefined = não mexe · "" = remove · data URL de imagem = grava */
-const ARTE_MAX = 3500000;
+/* arte da O.S.: undefined = não mexe · "" = remove · data URL de imagem = grava
+   · lista de data URLs = várias imagens (até 6), guardadas como texto JSON na mesma coluna */
+const ARTE_MAX = 3500000, ARTES_TOTAL = 4200000, ARTES_QTD = 6;
+const ehImagem = v => typeof v === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
 function lerArte(v) {
   if (v === undefined || v === null) return { mexe: false, valor: null };
-  if (v === "") return { mexe: true, valor: null };
-  if (typeof v !== "string" || v.length > ARTE_MAX || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return { erro: true };
+  if (v === "" || (Array.isArray(v) && !v.length)) return { mexe: true, valor: null };
+  if (Array.isArray(v)) {
+    const total = v.reduce((a, x) => a + (typeof x === "string" ? x.length : 0), 0);
+    if (v.length > ARTES_QTD || total > ARTES_TOTAL || !v.every(ehImagem)) return { erro: true };
+    return { mexe: true, valor: v.length === 1 ? v[0] : JSON.stringify(v) };
+  }
+  if (typeof v !== "string" || v.length > ARTE_MAX || !ehImagem(v)) return { erro: true };
   return { mexe: true, valor: v };
+}
+/* devolve { arte: a primeira, artes: todas } */
+function abrirArte(txt) {
+  if (!txt) return { arte: "", artes: [] };
+  if (txt.startsWith("[")) { try { const l = JSON.parse(txt).filter(ehImagem); return { arte: l[0] || "", artes: l }; } catch (e) { return { arte: "", artes: [] }; } }
+  return { arte: txt, artes: [txt] };
 }
 
 function formata(r) {
@@ -110,7 +123,7 @@ export default async function handler(req, res) {
         const [linha] = await sql`SELECT arte, tipo FROM historico WHERE id = ${id}::bigint`;
         if (!linha) return res.status(404).json({ erro: "Registro não encontrado." });
         if (!podeVer(sessao, linha.tipo)) return negado();
-        return res.status(200).json({ arte: linha.arte || "" });
+        return res.status(200).json(abrirArte(linha.arte || ""));
       }
       const linhas = await sql`
         SELECT id, tipo, numero, cliente, pagador, pecas, valor, vias, quem, uniforme, dados, criado_em, status,
