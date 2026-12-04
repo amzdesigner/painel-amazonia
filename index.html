@@ -148,7 +148,17 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 #ped-modal .colar-zona{margin-top:4px}
 .preview{margin-top:13px;position:relative}
 .preview img{display:block;width:100%;border:1.5px solid var(--line-2);border-radius:10px;background:#fff}
-.preview .rm{position:absolute;top:9px;right:9px;background:var(--card);border:1.5px solid var(--line-2);border-radius:9px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--text)}
+.os-artes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:4px}
+.os-arte{position:relative;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}
+.os-arte img{max-width:100%;max-height:100%;object-fit:contain;border:0!important;border-radius:0!important;width:auto!important}
+.os-arte .n{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);color:#fff;font:700 11px Inter,system-ui,sans-serif;border-radius:999px;padding:2px 8px}
+.os-arte .bts{position:absolute;right:6px;top:6px;display:flex;gap:4px}
+.os-arte .bts button{width:30px;height:30px;border-radius:8px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.os-arte .bts button:hover{background:#e04848}
+.os-arte .bts button[data-a=esq]:hover,.os-arte .bts button[data-a=dir]:hover{background:var(--accent)}
+.os-artes-dica{margin:8px 0 0}
+.preview .rm{position:static;margin-top:10px;display:inline-block}
+.preview .rm.velho{position:absolute;top:9px;right:9px;background:var(--card);border:1.5px solid var(--line-2);border-radius:9px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--text)}
 input[type=file],.arquivo-oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 
 /* ============ camisas RC ============ */
@@ -239,6 +249,19 @@ input[type=file],.arquivo-oculto{position:absolute;width:1px;height:1px;opacity:
 .o-fechado-bt:hover{background:#1fa463!important;color:#fff!important}
 .o-tag-fech{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(31,164,99,.16);color:#1fa463;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;border:0;font-family:inherit}
 .fech-box{max-width:560px}
+#osx-modal{z-index:125}
+.osx-box{max-width:620px}
+.osx-sub{margin:0;padding:0 22px 4px;font-size:13.5px;color:var(--muted)}
+.osx-lista{padding:8px 22px 14px;display:flex;flex-direction:column;gap:10px}
+.osx-it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card-2)}
+.osx-it.pend{border-style:dashed}
+.osx-ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font:800 12px Inter,system-ui,sans-serif;text-align:center;line-height:1.1}
+.osx-it.pend .osx-ic{background:rgba(245,165,36,.16);color:#f5a524}
+.osx-tx{flex:1;min-width:0}
+.osx-tx b{display:block;font-size:15px}
+.osx-tx span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.osx-it .btn{flex:none;white-space:nowrap}
+@media (max-width:640px){.osx-lista{padding:8px 16px 14px}.osx-it{flex-wrap:wrap}.osx-it .btn{width:100%}}
 .fech-corpo{padding:4px 22px 6px;display:flex;flex-direction:column;gap:12px}
 .fech-res{margin:0;font-size:14px;color:var(--muted)}
 .fech-res b{color:var(--text)}
@@ -2099,11 +2122,12 @@ body.modal-aberto{overflow:hidden}
           <h2 id="os-arte-titulo">Arte da camisa</h2>
           <div class="body">
             <div class="drop">
-              <p>Anexe a arte, a foto da referência ou o layout aprovado.</p>
+              <p>Anexe a arte, a foto da referência ou o layout aprovado. Dá para colocar mais de uma imagem.</p>
               <div class="colar-zona" id="os-colar" contenteditable="true" spellcheck="false" role="textbox" aria-label="Colar imagem da arte" data-texto="Clique aqui e aperte Ctrl+V para colar a imagem"></div>
               <div class="drop-bts"><button class="btn blue" type="button" id="os-colar-bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Colar imagem</button><button class="btn" type="button" id="pick">Escolher do computador</button></div>
-              <input type="file" id="file" accept="image/*">
-              <div class="preview" id="prev" hidden><img id="prevImg" alt="Prévia da arte"><button class="rm" type="button" id="rm">Remover</button></div>
+              <input type="file" id="file" accept="image/*" multiple>
+              <div class="preview" id="prev" hidden><img id="prevImg" alt="Prévia da arte" hidden><div class="os-artes" id="os-artes"></div><button class="rm" type="button" id="rm">Remover todas</button></div>
+              <p class="hint os-artes-dica">Pode colocar <b>até 6 imagens</b> (frente, costas, manga, referência…). Elas saem juntas no quadro ARTE da O.S.</p>
             </div>
             <label class="f"><span>Observações</span><textarea id="obs" placeholder="Pagamento, contato, detalhes de acabamento…"></textarea></label>
           </div>
@@ -2574,6 +2598,15 @@ body.modal-aberto{overflow:hidden}
         <button class="btn conf-extra" type="button" id="conf-extra" hidden></button>
         <button class="btn danger-cheio" type="button" id="conf-sim">Sim</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal" id="osx-modal" hidden role="dialog" aria-modal="true" aria-labelledby="osx-titulo">
+    <div class="modal-box osx-box">
+      <div class="modal-cab"><h2 id="osx-titulo">O.S. de camisa deste pedido</h2><button class="btn-x" type="button" id="osx-x" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p class="osx-sub" id="osx-sub"></p>
+      <div class="osx-lista" id="osx-lista"></div>
+      <div class="modal-pe"><span class="espaco"></span><button class="btn" type="button" id="osx-gerar" hidden>Gerar as O.S. que faltam</button><button class="btn" type="button" id="osx-fechar">Fechar</button></div>
     </div>
   </div>
 
@@ -3231,6 +3264,34 @@ const WBOLD = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
 const DIAS = ["DOMINGO","SEGUNDA-FEIRA","TERÇA-FEIRA","QUARTA-FEIRA","QUINTA-FEIRA","SEXTA-FEIRA","SÁBADO"];
 const $ = s => document.querySelector(s);
 let artFile = null, artURL = null;
+let artFiles = [];                         /* imagens da arte da O.S. (até 6); artFile = a primeira */
+const ARTES_MAX = 6;
+/* valor de arte guardado: uma imagem (texto) ou várias (lista / texto JSON) */
+function listaArte(v) {
+  if (!v) return [];
+  if (Array.isArray(v)) return v.filter(Boolean);
+  if (typeof v === "string" && v.trim().startsWith("[")) { try { return JSON.parse(v).filter(Boolean); } catch (e) { return []; } }
+  return [v];
+}
+function renderArtesOS() {
+  artFile = artFiles[0] || null;
+  const box = document.getElementById("os-artes"); if (!box) return;
+  (renderArtesOS.urls || []).forEach(u => URL.revokeObjectURL(u));
+  renderArtesOS.urls = artFiles.map(f => URL.createObjectURL(f));
+  box.innerHTML = renderArtesOS.urls.map((u, k) => '<div class="os-arte"><img alt="Imagem ' + (k + 1) + ' da arte"><span class="n">' + (k + 1) + '</span><span class="bts">' +
+    (k > 0 ? '<button type="button" data-a="esq" data-k="' + k + '" title="Passar para antes" aria-label="Mover a imagem ' + (k + 1) + ' para antes">◀</button>' : "") +
+    (k < artFiles.length - 1 ? '<button type="button" data-a="dir" data-k="' + k + '" title="Passar para depois" aria-label="Mover a imagem ' + (k + 1) + ' para depois">▶</button>' : "") +
+    '<button type="button" data-a="rm" data-k="' + k + '" title="Tirar esta imagem" aria-label="Tirar a imagem ' + (k + 1) + '">×</button></span></div>').join("");
+  box.querySelectorAll("img").forEach((im, k) => im.src = renderArtesOS.urls[k]);
+  box.querySelectorAll("button[data-a]").forEach(b => b.addEventListener("click", () => {
+    const k = +b.dataset.k;
+    if (b.dataset.a === "rm") artFiles.splice(k, 1);
+    else { const j = b.dataset.a === "esq" ? k - 1 : k + 1; [artFiles[k], artFiles[j]] = [artFiles[j], artFiles[k]]; }
+    osArteMudou = true; osArteTok++; renderArtesOS(); if (typeof sync === "function") sync();
+  }));
+  document.getElementById("prev").hidden = !artFiles.length;
+  const rm = document.getElementById("rm"); if (rm) rm.textContent = artFiles.length > 1 ? "Remover todas" : "Remover";
+}
 let osArteMudou = false, osArteTok = 0;      /* a arte mudou desde a última vez que a O.S. foi salva/aberta? */
 const osArteCache = new Map();                /* id da O.S. → imagem (data URL) já salva */
 
@@ -3460,16 +3521,16 @@ mostraResumoTam();
 
 $("#pick").addEventListener("click", () => $("#file").click());
 $("#file").addEventListener("change", e => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  usarArteOS(f);
+  const fs = [...(e.target.files || [])].filter(f => /^image\//.test(f.type));
+  if (!fs.length) return;
+  fs.forEach(f => usarArteOS(f));
+  e.target.value = "";
 });
-/* coloca uma imagem (escolhida, colada ou arrastada) como arte da O.S. */
+/* junta uma imagem (escolhida, colada ou arrastada) às artes da O.S. */
 function usarArteOS(f) {
-  artFile = f; osArteMudou = true; osArteTok++;
-  if (artURL) URL.revokeObjectURL(artURL);
-  artURL = URL.createObjectURL(f);
-  $("#prevImg").src = artURL; $("#prev").hidden = false;
+  if (artFiles.length >= ARTES_MAX) { say("A O.S. aceita até " + ARTES_MAX + " imagens. Tire uma para colocar outra.", "err"); return; }
+  artFiles.push(f); osArteMudou = true; osArteTok++;
+  renderArtesOS();
 }
 
 /* ---------------- colar imagem (Ctrl+V, botão ou arrastar) ---------------- */
@@ -3521,7 +3582,7 @@ function ligarZonaColar(zona, usar) {
     if (f) usar(f); else say("Isso não é uma imagem.", "err");
   });
 }
-const usarArteOSColada = f => { usarArteOS(f); say("Imagem colada na arte da camisa. Salve a O.S. para guardar.", "ok"); };
+const usarArteOSColada = f => { usarArteOS(f); say("Imagem colada na arte da camisa" + (artFiles.length > 1 ? " (" + artFiles.length + " imagens)" : "") + ". Salve a O.S. para guardar.", "ok"); };
 ligarZonaColar($("#os-colar"), usarArteOSColada);
 ligarBotaoColar($("#os-colar-bt"), $("#os-colar"), usarArteOSColada);
 /* Ctrl+V em qualquer lugar da tela (fora dos campos de texto) também cola a imagem */
@@ -3537,10 +3598,10 @@ document.addEventListener("paste", e => {
   if (osForm && !osForm.hidden && !document.getElementById("view-os").hidden) { e.preventDefault(); usarArteOSColada(f); }
 });
 $("#rm").addEventListener("click", () => {
-  if (artFile) osArteMudou = true;
+  if (artFiles.length) osArteMudou = true;
   osArteTok++;
-  artFile = null; if (artURL) URL.revokeObjectURL(artURL); artURL = null;
-  $("#prev").hidden = true; $("#file").value = "";
+  artFiles = []; artFile = null; if (artURL) URL.revokeObjectURL(artURL); artURL = null;
+  renderArtesOS(); $("#file").value = "";
 });
 $("#clear").addEventListener("click", () => {
   ["cliente","tipocamisa","tecido","gola","corgola","golabatida","feitopor","obs"].forEach(id => $("#" + id).value = "");
@@ -3810,15 +3871,7 @@ async function buildOS(numero) {
     else { s.wrap(desc, bx, by + 12, bw, { size: 11, bold: false, maxLines: 4, lh: 14 }); by2 = by + th; }
     bh -= th;
   }
-  if (artFile) {
-    const url = URL.createObjectURL(artFile);
-    try {
-      const im = await jpeg(url, 1600);
-      const k = Math.min(bw / im.w, bh / im.h);
-      const dw = im.w * k, dh = im.h * k;
-      s.img(im.bytes, im.w, im.h, bx + (bw - dw) / 2, by2 + (bh - dh) / 2, dw, dh);
-    } finally { URL.revokeObjectURL(url); }
-  }
+  if (artFiles.length) await desenharArtes(s, bx, by2, bw, bh);
   const autor = $("#feitopor").value.trim();
   s.text("O.S. FEITA POR: " + (autor ? autor.toUpperCase() : "___________________"), L, AB + 11, { size: 9.5, maxW: 250 });
   const marcas = [];
@@ -3892,20 +3945,37 @@ async function buildServico(numero) {
   s.cell("ARTE", L, AT, R - L, AH, { size: 20 });
   s.rect(L, AT, R - L, AH, { stroke: BLK, lw: 1.4 });
   s.rect(L, AT + AH, R - L, AB - AT - AH, { stroke: BLK, lw: 1.4 });
-  if (artFile) {
-    const bx = L + 6, by = AT + AH + 6, bw = R - L - 12, bh = AB - by - 6;
-    const url = URL.createObjectURL(artFile);
-    try {
-      const im = await jpeg(url, 1600);
-      const k = Math.min(bw / im.w, bh / im.h);
-      const dw = im.w * k, dh = im.h * k;
-      s.img(im.bytes, im.w, im.h, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
-    } finally { URL.revokeObjectURL(url); }
-  }
+  if (artFiles.length) { const bx = L + 6, by = AT + AH + 6; await desenharArtes(s, bx, by, R - L - 12, AB - by - 6); }
   const autor = $("#feitopor").value.trim();
   s.text("O.S. FEITA POR: " + (autor ? autor.toUpperCase() : "___________________"), L, AB + 11, { size: 8.5, maxW: 300 });
   s.text(br($("#narede").value), R, AB + 11, { size: 8.5, align: "right", color: RED });
   return s.build();
+}
+
+/* as imagens da arte no quadro do PDF: escolhe a grade (colunas × linhas) que deixa as imagens maiores */
+async function desenharArtes(s, bx, by, bw, bh) {
+  const ims = [];
+  for (const f of artFiles) {
+    const url = URL.createObjectURL(f);
+    try { ims.push(await jpeg(url, artFiles.length > 1 ? 1200 : 1600)); } catch (e) { console.error(e); } finally { URL.revokeObjectURL(url); }
+  }
+  if (!ims.length) return;
+  const gap = 6, n = ims.length;
+  let melhor = null;
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols), cw = (bw - gap * (cols - 1)) / cols, ch = (bh - gap * (rows - 1)) / rows;
+    const area = ims.reduce((a, im) => { const k = Math.min(cw / im.w, ch / im.h); return a + im.w * k * im.h * k; }, 0);
+    if (!melhor || area > melhor.area) melhor = { cols, rows, cw, ch, area };
+  }
+  const { cols, rows, cw, ch } = melhor;
+  ims.forEach((im, i) => {
+    const r = Math.floor(i / cols), c = i % cols;
+    const naLinha = r === rows - 1 ? n - r * cols : cols;              /* última linha incompleta fica centralizada */
+    const x0 = bx + (bw - (naLinha * cw + (naLinha - 1) * gap)) / 2 + c * (cw + gap);
+    const y0 = by + r * (ch + gap);
+    const k = Math.min(cw / im.w, ch / im.h), dw = im.w * k, dh = im.h * k;
+    s.img(im.bytes, im.w, im.h, x0 + (cw - dw) / 2, y0 + (ch - dh) / 2, dw, dh);
+  });
 }
 
 /* ---------------- download ---------------- */
@@ -5950,8 +6020,8 @@ function mostrarFormOs() { osModo = "form"; window.scrollTo(0, 0); aplicarModoOs
 function mostrarListaOs() { osModo = "lista"; window.scrollTo(0, 0); aplicarModoOs(true); renderOsHist(); }
 
 function osTemConteudo() {
-  if (osTipo === "servico") return !!($("#cliente").value.trim() || $("#obs").value.trim() || $("#sv-material").value.trim() || $("#sv-quantidade").value.trim() || $("#sv-tecido").value.trim() || artFile);
-  return !!($("#cliente").value.trim() || $("#obs").value.trim() || $("#tecido").value || SIZES.some(s => qty(s) > 0) || artFile);
+  if (osTipo === "servico") return !!($("#cliente").value.trim() || $("#obs").value.trim() || $("#sv-material").value.trim() || $("#sv-quantidade").value.trim() || $("#sv-tecido").value.trim() || artFiles.length);
+  return !!($("#cliente").value.trim() || $("#obs").value.trim() || $("#tecido").value || SIZES.some(s => qty(s) > 0) || artFiles.length);
 }
 /* "Nova O.S." pergunta qual modelo criar */
 function novaOS(tipo) {
@@ -6010,7 +6080,7 @@ function montarRegOS() {
 $("#os-salvar").addEventListener("click", () => {
   if (!osTemConteudo() && !(uniformeLigado && time.some(j => j.nome))) { say(osTipo === "servico" ? "A ordem de serviço está vazia. Preencha o cliente ou o material antes de salvar." : "A O.S. está vazia. Preencha o cliente ou os tamanhos antes de salvar.", "err"); return; }
   const nova = !(osEditId && historico.some(x => (x.id || x.quando) === osEditId));
-  const comArte = osArteMudou && artFile;
+  const comArte = osArteMudou && artFiles.length;
   registrarOS(montarRegOS()).then(() => {
     say((nova ? "O.S. salva. Ela já aparece na lista e na Visão Geral." : "Alterações salvas.") + (comArte ? " A arte da camisa ficou guardada junto." : ""), "ok");
   });
@@ -6050,8 +6120,14 @@ async function gravarOS(reg) {
   let arte;                                   /* undefined = não mexe · "" = tira · data URL = grava */
   if (osArteMudou) {
     arte = "";
-    if (artFile) {
-      try { arte = await reduzirArte(artFile); }
+    if (artFiles.length) {
+      try {
+        /* várias imagens: cada uma menor, para o envio caber (limite de ~4 MB por envio) */
+        const lim = artFiles.length > 1 ? Math.max(250000, Math.floor(3200000 / artFiles.length)) : 900000;
+        const lista = [];
+        for (const f of artFiles) lista.push(await reduzirArte(f, lim));
+        arte = lista.length === 1 ? lista[0] : lista;
+      }
       catch (e) { arte = undefined; say("Não consegui guardar a imagem da arte (formato não suportado).", "err"); }
     }
     osArteMudou = false;
@@ -6079,16 +6155,19 @@ async function buscarArteOS(id, h) {
   if (modoHist === "local") { try { return (await arteLocal.get(id)) || ""; } catch (e) { return ""; } }
   if (!h || !h.temArte || String(id).startsWith("tmp_") || modoHist !== "nuvem") return "";
   const r = await api("GET", "?id=" + encodeURIComponent(id) + "&arte=1");
-  if (r.arte) osArteCache.set(id, r.arte);
-  return r.arte || "";
+  const v = r.artes && r.artes.length > 1 ? r.artes : (r.arte || "");
+  if (v && v.length) osArteCache.set(id, v);
+  return v;
 }
-/* coloca uma imagem (data URL) no quadro "Arte da camisa" */
-async function porArteNoForm(dataUrl, nome) {
-  const blob = await (await fetch(dataUrl)).blob();
-  artFile = new File([blob], nome || "arte.jpg", { type: blob.type || "image/jpeg" });
-  if (artURL) URL.revokeObjectURL(artURL);
-  artURL = URL.createObjectURL(artFile);
-  $("#prevImg").src = artURL; $("#prev").hidden = false;
+/* coloca a(s) imagem(ns) (data URL, ou lista delas) no quadro "Arte da camisa" */
+async function porArteNoForm(valor, nome) {
+  const lista = listaArte(valor).slice(0, ARTES_MAX), fs = [];
+  for (let i = 0; i < lista.length; i++) {
+    const blob = await (await fetch(lista[i])).blob();
+    fs.push(new File([blob], (nome || "arte.jpg").replace(/(\.\w+)?$/, lista.length > 1 ? "-" + (i + 1) + "$1" : "$1"), { type: blob.type || "image/jpeg" }));
+  }
+  artFiles = fs;
+  renderArtesOS();
   if (typeof sync === "function") sync();
 }
 
@@ -6128,7 +6207,7 @@ function abrirOS(id) {
   /* traz a arte da camisa que foi salva com a O.S. */
   const tok = ++osArteTok;
   const pronto = buscarArteOS(id, h).then(async url => {
-    if (!url || tok !== osArteTok || osEditId !== id) return false;
+    if (!listaArte(url).length || tok !== osArteTok || osEditId !== id) return false;
     await porArteNoForm(url, "arte-os-" + String(h.numero || "").replace("/", "-") + ".jpg");
     return true;
   }).catch(e => { console.error(e); if (tok === osArteTok) say("Não consegui carregar a arte desta O.S. agora. Tente abrir de novo.", "err"); return false; });
@@ -8285,7 +8364,7 @@ window.pmArteAoAbrir = p => {
   renderArtesPed();
 };
 /* reduz a imagem para caber no banco e sair nítida na impressão */
-async function reduzirArte(file) {
+async function reduzirArte(file, limite) {
   const url = URL.createObjectURL(file);
   try {
     const im = await loadImg(url);
@@ -8295,7 +8374,14 @@ async function reduzirArte(file) {
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
     let q = 0.85, out = c.toDataURL("image/jpeg", q);
-    while (out.length > 900000 && q > 0.45) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+    const lim = limite || 900000;
+    while (out.length > lim && q > 0.45) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+    if (out.length > lim) {   /* ainda grande: diminui o tamanho da imagem */
+      const k2 = Math.sqrt(lim / out.length) * 0.95, c2 = document.createElement("canvas");
+      c2.width = Math.max(1, Math.round(w * k2)); c2.height = Math.max(1, Math.round(h * k2));
+      const g2 = c2.getContext("2d"); g2.fillStyle = "#fff"; g2.fillRect(0, 0, c2.width, c2.height); g2.drawImage(c, 0, 0, c2.width, c2.height);
+      out = c2.toDataURL("image/jpeg", 0.8);
+    }
     return out;
   } finally { URL.revokeObjectURL(url); }
 }
@@ -9309,7 +9395,7 @@ function renderDetalhe() {
   const osCamisas = its.map(i => { let c = i.camisa; if (typeof c === "string") { try { c = JSON.parse(c); } catch (e) { c = null; } } return c && c.osId ? { c, uid: i.uid } : null; }).filter(Boolean);
   osCamisas.forEach(({ c, uid }) => {
     const div = document.createElement("div"); div.className = "det-os";
-    div.innerHTML = '<span>O.S. de camisa <b>' + escapa(c.osNumero || "…") + '</b> · ' + escapa(cm_resumo(c)) + ' · sem preço, para a produção</span><button type="button">Abrir O.S.</button>';
+    div.innerHTML = '<span>O.S. de camisa <b>' + escapa(c.osNumero || "…") + '</b> · ' + escapa(descCamisaOS(c)) + ' · ' + escapa(tamsCamisaOS(c)) + '</span><button type="button">Abrir O.S.</button>';
     div.querySelector("button").addEventListener("click", () => abrirOSDoPedido(c, p, uid));
     $("#det-materiais").appendChild(div);
   });
@@ -9699,9 +9785,9 @@ async function sincronizarOSCamisa(pedido, dados, artes, artesMudaram) {
     if (c.semOS && !c.osId) continue;   /* escolheu não enviar para a O.S. (ainda) */
     const existente = c.osId ? historico.find(h => (h.id || h.quando) === c.osId) : null;
     const reg = regOSCamisa(c, dados, pedido.numero, existente && existente.dados);
-    /* arte do pedido (a ligada a esta camisa, ou a primeira) vai para a O.S. */
-    const arte = (lista.find(a => a.item === it.uid) || lista.find(a => !a.item) || lista[0] || {}).img || "";
-    const mandaArte = arte && (!existente || artesMudaram || !existente.temArte);
+    /* artes do pedido ligadas a esta camisa (todas), ou as sem ligação, ou a primeira: vão para a O.S. */
+    const arte = artesParaOS(lista, it.uid);
+    const mandaArte = listaArte(arte).length > 0 && (!existente || artesMudaram || !existente.temArte);
     if (mandaArte) { reg.temArte = true; if (modoHist !== "local") reg.arte = arte; }
     if (existente) await atualizarRegistro(c.osId, reg);
     else { c.osId = await idReal(registrar("os", reg)); mudou = true; }
@@ -9716,6 +9802,15 @@ async function sincronizarOSCamisa(pedido, dados, artes, artesMudaram) {
   }
   delete dados._pedidoId;
   if (mudou) await atualizarPedido(pedido.id, { dados });
+}
+function artesParaOS(lista, uid) {
+  let sel = lista.filter(a => a.item === uid);
+  if (!sel.length) sel = lista.filter(a => !a.item);
+  if (!sel.length && lista[0]) sel = [lista[0]];
+  const imgs = [];
+  let total = 0;
+  for (const a of sel.slice(0, ARTES_MAX)) { if (total + a.img.length > 3600000 && imgs.length) break; imgs.push(a.img); total += a.img.length; }
+  return imgs.length > 1 ? imgs : (imgs[0] || "");
 }
 /* ---------- O.S. de camisa apagada no histórico ----------
    a camisa do pedido fica "sem O.S." (botão para gerar de novo) em vez de apontar para uma O.S. que não existe mais */
@@ -9934,7 +10029,7 @@ async function artesDoDetalhe(p) {
   return artes || artesCompletasLocais(p) || [];
 }
 /* grava o pedido com a camisa liberada para a O.S., cria a O.S. e mostra */
-async function gravarCamisaEOS(p, dados, uid, noCard) {
+async function gravarCamisaEOS(p, dados, uid, noCard, semMostrar) {
   dados.itens = dados.itens.map(i => ({ uid: i.uid, camisa: i.camisa ? (typeof i.camisa === "string" ? i.camisa : JSON.stringify(i.camisa)) : "",
     material: String(i.material || "").trim().toUpperCase(), produtoId: i.produtoId || "", precoUnit: i.precoUnit || "", descricao: i.descricao || "", medidas: i.medidas || "",
     quantidade: String(i.quantidade || ""), preco: String(i.preco || "").trim() ? parseReal(i.preco).toFixed(2) : "" }));
@@ -9948,6 +10043,7 @@ async function gravarCamisaEOS(p, dados, uid, noCard) {
   const c2 = lerCamisa(dados.itens.find(i => i.uid === uid).camisa);
   detArtes = artes;
   if (!c2 || !c2.osId) { say("O pedido foi salvo, mas a O.S. de camisa não foi criada. Tente de novo.", "err"); return; }
+  if (semMostrar) return;
   if (noCard) { if (detPed && detPed.id === ped.id) abrirDetalhe(ped); await verOSNoCard(c2, ped, uid); }
   else await abrirOSDoPedido(c2, ped, uid);
 }
@@ -9959,8 +10055,8 @@ async function verOSNoCard(c, pedido, uid) {
   const temArte = await abrirOS(c.osId);
   if (!temArte) {
     const artes = (await artesDoDetalhe(pedido)).filter(a => a && a.img);
-    const a = artes.find(x => x.item === uid) || artes[0];
-    if (a) { try { osArteTok++; await porArteNoForm(a.img, "arte-pedido-" + pedido.numero + ".jpg"); osArteMudou = true; } catch (e) {} }
+    const v = artesParaOS(artes, uid);
+    if (listaArte(v).length) { try { osArteTok++; await porArteNoForm(v, "arte-pedido-" + pedido.numero + ".jpg"); osArteMudou = true; } catch (e) {} }
   }
   const numero = h.numero && h.numero !== "…" ? h.numero : "";
   const bytes = await buildOS(numero);
@@ -10007,13 +10103,19 @@ $("#det-os").addEventListener("click", async () => {
     if (!vivas.length) { await regerarOSApagada(p, comOS[0].i.uid, btn, true); return; }
     comOS = vivas;
     btn.disabled = true;
-    try { await verOSNoCard(comOS[0].c, p, comOS[0].i.uid); if (comOS.length > 1) say("Este pedido tem " + comOS.length + " O.S. de camisa. As outras ficam em Materiais → “Abrir O.S.”."); }
+    const pendentes = cams.filter(x => !x.c.osId);
+    try {
+      /* mais de um tipo de camisa: cada um tem a sua O.S. — mostra a lista para escolher */
+      if (comOS.length > 1 || (pendentes.length && pedCompleto())) abrirEscolhaOS(p, comOS, pendentes);
+      else await verOSNoCard(comOS[0].c, p, comOS[0].i.uid);
+    }
     catch (e) { console.error(e); say("Não foi possível montar a O.S. de camisa.", "err"); }
     finally { btn.disabled = false; }
     return;
   }
   const pend = cams.filter(x => !x.c.osId), susp = its.filter(pareceCamisa);
   if (!pedCompleto() || (!pend.length && !susp.length)) { say("O.S da Camisa não gerada!", "err"); return; }
+  if (pend.length > 1) { abrirEscolhaOS(p, [], pend); return; }
   if (pend.length) {
     const ok = await confirmar("O.S da Camisa não gerada!", { titulo: "O.S da Camisa", detalhe: "A camisa deste pedido (" + cm_resumo(pend[0].c) + ") ficou sem O.S. Deseja gerar agora?", sim: "Gerar O.S", nao: "Agora não", perigo: false });
     if (!ok) return;
@@ -10035,6 +10137,51 @@ $("#det-os").addEventListener("click", async () => {
   });
   if (ok) await criarOSDeMateriais(p, btn, true);
 });
+/* ---------- várias camisas no mesmo pedido: uma O.S. para cada tipo ---------- */
+const descCamisaOS = c => [nomeTipoCamisa(c), c.tecido, c.gola ? "gola " + c.gola + (c.corgola ? " " + c.corgola : "") : ""].filter(Boolean).join(" · ");
+const tamsCamisaOS = c => Object.entries(c.qtd || {}).filter(([, q]) => +q > 0).map(([t, q]) => q + " " + t).join(" / ");
+function abrirEscolhaOS(p, comOS, pendentes) {
+  const tot = comOS.length + pendentes.length;
+  $("#osx-sub").textContent = "Pedido #" + p.numero + " · " + (p.cliente || "") + " · " + tot + (tot === 1 ? " camisa" : " tipos de camisa") + ". Cada tipo tem a sua O.S., com os próprios tamanhos, tecido e gola.";
+  const linhas = comOS.map(x => ({ x, tem: true })).concat(pendentes.map(x => ({ x, tem: false })));
+  $("#osx-lista").innerHTML = linhas.map(({ x, tem }, k) => {
+    const pecas = Object.values(x.c.qtd || {}).reduce((a, b) => a + (+b || 0), 0);
+    return '<div class="osx-it' + (tem ? "" : " pend") + '"><span class="osx-ic">' + (tem ? "O.S.<br>" + escapa(String(x.c.osNumero || "…").split("/")[0]) : "SEM<br>O.S.") + '</span>' +
+      '<div class="osx-tx"><b>' + escapa(descCamisaOS(x.c)) + '</b><span>' + pecas + ' peças · ' + escapa(tamsCamisaOS(x.c)) + '</span></div>' +
+      (tem ? '<button type="button" class="btn blue" data-k="' + k + '">Ver O.S.</button>' : (pedCompleto() ? '<button type="button" class="btn" data-k="' + k + '">Gerar O.S.</button>' : '<span class="hint">sem O.S.</span>')) + '</div>';
+  }).join("");
+  $("#osx-lista").querySelectorAll("button[data-k]").forEach(b => b.addEventListener("click", async () => {
+    const { x, tem } = linhas[+b.dataset.k];
+    b.disabled = true;
+    try {
+      if (tem) { fecharModal($("#osx-modal")); await verOSNoCard(x.c, p, x.i.uid); }
+      else { fecharModal($("#osx-modal")); await gerarOSPendentes(p, [x.i.uid], x.i.uid); }
+    } catch (e) { console.error(e); say("Não foi possível montar a O.S. de camisa.", "err"); }
+    finally { b.disabled = false; }
+  }));
+  $("#osx-gerar").hidden = !(pendentes.length && pedCompleto());
+  $("#osx-gerar").textContent = pendentes.length > 1 ? "Gerar as " + pendentes.length + " O.S. que faltam" : "Gerar a O.S. que falta";
+  $("#osx-gerar").onclick = async () => {
+    fecharModal($("#osx-modal"));
+    try { await gerarOSPendentes(p, pendentes.map(x => x.i.uid), null); } catch (e) { console.error(e); say("Não consegui criar a O.S. de camisa: " + (e.msg || e.message || "sem conexão") + ".", "err"); }
+  };
+  abrirModal($("#osx-modal"));
+}
+/* libera as camisas escolhidas para a O.S., grava o pedido (cria uma O.S. para cada) e mostra uma delas ou a lista */
+async function gerarOSPendentes(p, uids, mostrar) {
+  const dados = dadosDoPedido(p);
+  dados.itens.forEach(i => { if (!uids.includes(i.uid)) return; const c = lerCamisa(i.camisa); if (c) { delete c.semOS; i.camisa = JSON.stringify(c); } });
+  if (mostrar) { await gravarCamisaEOS(p, dados, mostrar, true); return; }
+  await gravarCamisaEOS(p, dados, uids[0], false, true);
+  const ped = pedidos.find(x => x.id === p.id) || p;
+  say(uids.length > 1 ? uids.length + " O.S. de camisa criadas, uma para cada tipo." : "O.S. de camisa criada.", "ok");
+  if (detPed && detPed.id === ped.id) abrirDetalhe(ped);
+  const its = itensDoPedido(ped), cams = its.map(i => ({ i, c: lerCamisa(i.camisa) })).filter(x => x.c);
+  abrirEscolhaOS(ped, cams.filter(x => x.c.osId), cams.filter(x => !x.c.osId));
+}
+$("#osx-x").addEventListener("click", () => fecharModal($("#osx-modal")));
+$("#osx-fechar").addEventListener("click", () => fecharModal($("#osx-modal")));
+
 /* abre a O.S. ligada ao pedido, já com a arte do material anexada */
 async function abrirOSDoPedido(c, pedido, uid) {
   const h = historico.find(x => (x.id || x.quando) === c.osId);
@@ -10049,11 +10196,11 @@ async function abrirOSDoPedido(c, pedido, uid) {
   let artes = detArtes;
   if (!artes && pedido.temArte && modoHist === "nuvem") { try { artes = (await apiPed("GET", "?id=" + encodeURIComponent(pedido.id) + "&arte=1")).artes; } catch (e) {} }
   artes = (artes || artesCompletasLocais(pedido) || []).filter(a => a && a.img);
-  const a = artes.find(x => x.item === uid) || artes[0];
-  if (a) {
+  const v = artesParaOS(artes, uid);
+  if (listaArte(v).length) {
     try {
       osArteTok++;
-      await porArteNoForm(a.img, "arte-pedido-" + pedido.numero + ".jpg");
+      await porArteNoForm(v, "arte-pedido-" + pedido.numero + ".jpg");
       osArteMudou = true;   /* fica guardada na O.S. ao salvar ou visualizar */
       say("O.S. " + h.numero + " aberta com a arte do pedido. Use “Visualizar O.S.” para imprimir.", "ok");
     } catch (e) {}
