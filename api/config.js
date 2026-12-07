@@ -4,7 +4,8 @@
  * GET  /api/config?chave=malharia   → { valor } (null se ainda não foi salva)
  * chaves aceitas: malharia (tabela de preços) tamanhos_os (tamanhos que vão na O.S.), atualcard (valores da calculadora Atual Card)
  *                 filas (filas personalizadas do quadro de pedidos, só o ADM grava)
- *                 e mensagens (textos do WhatsApp: contato e pedido pronto, por gráfica; só o ADM grava)
+ *                 mensagens (textos do WhatsApp: contato e pedido pronto, por gráfica; só o ADM grava)
+ *                 e orcamento (condições de pagamento, informações adicionais e chave Pix padrão dos orçamentos)
  * PUT  /api/config                  → { chave, valor } grava a configuração
  *
  * Toda chamada precisa estar logada (cabeçalho "x-painel-token", ver api/login.js).
@@ -17,9 +18,9 @@ import { neon } from "@neondatabase/serverless";
 import { exigirSessao, pode } from "./_auth.js";
 import { limpaFilasCfg, esquecerFilas } from "./_filas.js";
 /* que abas leem / gravam cada configuração */
-const LER = { malharia: ["mal", "orc", "_pedCompleto"], tamanhos_os: ["os", "ped"], atualcard: ["calc"], filas: ["ped", "visao", "rel"], mensagens: ["ped"] };
+const LER = { malharia: ["mal", "orc", "_pedCompleto"], tamanhos_os: ["os", "ped"], atualcard: ["calc"], filas: ["ped", "visao", "rel"], mensagens: ["ped"], orcamento: ["orc"] };
 /* "_adm": só o ADM grava (as filas do quadro) */
-const GRAVAR = { malharia: ["mal"], tamanhos_os: ["os"], atualcard: ["calc"], filas: ["_adm"], mensagens: ["_adm"] };
+const GRAVAR = { malharia: ["mal"], tamanhos_os: ["os"], atualcard: ["calc"], filas: ["_adm"], mensagens: ["_adm"], orcamento: ["orc"] };
 
 function acharUrlBanco() {
   const env = process.env;
@@ -31,7 +32,16 @@ function acharUrlBanco() {
 }
 const URL_BANCO = acharUrlBanco();
 const sql = URL_BANCO ? neon(URL_BANCO) : null;
-const CHAVES = ["malharia", "tamanhos_os", "atualcard", "filas", "mensagens"];
+const CHAVES = ["malharia", "tamanhos_os", "atualcard", "filas", "mensagens", "orcamento"];
+/* padrões do orçamento: { condicoes: [{ id, t, p }], info, pix } */
+function limpaOrcamento(v) {
+  const txt = (x, n) => typeof x === "string" ? x.slice(0, n) : "";
+  const vistos = new Set();
+  const condicoes = (Array.isArray(v && v.condicoes) ? v.condicoes : []).slice(0, 300).map(c => ({
+    id: txt(c && c.id, 40) || "c" + Math.random().toString(36).slice(2, 8), t: txt(c && c.t, 300).replace(/\s+/g, " ").trim(), p: !!(c && c.p)
+  })).filter(c => c.t && !vistos.has(c.t.toLowerCase()) && vistos.add(c.t.toLowerCase()));
+  return { condicoes, info: v && typeof v.info === "string" ? v.info.slice(0, 6000) : null, pix: txt(v && v.pix, 120).trim() };
+}
 /* mensagens do WhatsApp: { contato: { amazonia, soares }, pronto: { amazonia, soares } } */
 function limpaMensagens(v) {
   const o = {};
@@ -80,6 +90,7 @@ export default async function handler(req, res) {
       if (!pode(sessao, GRAVAR[b.chave])) return negado();
       if (!b.valor || typeof b.valor !== "object") return res.status(400).json({ erro: "Valor inválido." });
       if (b.chave === "mensagens") b.valor = limpaMensagens(b.valor);
+      if (b.chave === "orcamento") b.valor = limpaOrcamento(b.valor);
       if (b.chave === "filas") { b.valor = limpaFilasCfg(b.valor); if (!b.valor) return res.status(400).json({ erro: "Filas inválidas." }); esquecerFilas(); }
       const txt = JSON.stringify(b.valor);
       if (txt.length > 200000) return res.status(413).json({ erro: "Configuração grande demais." });

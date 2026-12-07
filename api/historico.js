@@ -147,9 +147,9 @@ export default async function handler(req, res) {
         const numero = texto(b.numero, 30);
         if (!numero) return res.status(400).json({ erro: "Informe o número do orçamento." });
         const [linha] = await sql`
-          INSERT INTO historico (tipo, numero, cliente, pagador, pecas, valor, vias, quem, uniforme, dados)
+          INSERT INTO historico (tipo, numero, cliente, pagador, pecas, valor, vias, quem, uniforme, dados, arte)
           VALUES ('orcamento', ${numero}::text, ${texto(b.cliente, 120)}::text, '', 0, ${valor}::numeric, 1,
-                  ${texto(b.quem, 80)}::text, false, ${dados}::jsonb)
+                  ${texto(b.quem, 80)}::text, false, ${dados}::jsonb, ${arte.valor}::text)
           RETURNING *`;
         return res.status(201).json({ item: formata(linha) });
       }
