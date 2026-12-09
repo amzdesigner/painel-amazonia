@@ -6,7 +6,7 @@
  * Níveis (hierarquias):
  *   "adm"      → vê e faz tudo no painel (inclusive usuários e hierarquias) — fixo, não dá para mudar
  *   as outras ficam na tabela "hierarquias" e o ADM monta pela aba USUÁRIOS → HIERARQUIA:
- *     abas    → quais abas do menu a pessoa vê (visao, ped, rel, prod, mal, os, cli, orc, recibo, calc, aud)
+ *     abas    → quais abas do menu a pessoa vê (visao, ped, rel, prod, mal, os, cli, orc, recibo, calc, c3d, aud)
  *     pedidos → "producao" (só move entre as filas a partir do designer) ou "completo" (vê o atendimento, cria e edita)
  *     valores → se vê os valores de venda nos pedidos
  *     filas   → quais filas do quadro de pedidos ele vê (vazio = todas; ex.: costureira só "costura")
@@ -30,7 +30,7 @@ const INICIAIS = {
   ANGELO:   { papel: "producao", hash: "b6f4a3b00df01707e4183dd9fbdbfe2e9b712ce9a108140c87bd68cf3067aaa5" },
   SIMRI:    { papel: "producao", hash: "e7b6ccb81fbf9973531ec94b7ee283aea3509afa9bdaf893a9bcdff5fe27d51f" }
 };
-export const ABAS = ["visao", "ped", "rel", "prod", "mal", "os", "cli", "orc", "recibo", "calc", "aud"];
+export const ABAS = ["visao", "ped", "rel", "prod", "mal", "os", "cli", "orc", "recibo", "calc", "c3d", "aud"];
 export const FILAS_PED = ["atendimento", "designer", "impressao", "acabamento", "costura", "pronto", "entregue"];
 const PERM_ADM = { nome: "ADM", abas: ABAS.slice(), pedidos: "completo", valores: true, filas: FILAS_PED.slice(), aprovaArte: true };
 export const SESSAO_HORAS = 16;
