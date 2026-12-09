@@ -65,7 +65,7 @@ html[data-zoom] .modal{min-height:calc(100vh / var(--zoom));min-height:calc(100d
   .usuario-nome small{display:none}
 }
 @media (max-width:900px){.zoom-box #zoom-val{display:none}.zoom-box button{min-width:36px}}
-.side{width:258px;flex:0 0 258px;background:var(--sb);display:flex;flex-direction:column;gap:6px;padding:18px 16px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100dvh;transition:width .18s,flex-basis .18s}
+.side{width:258px;flex:0 0 258px;background:var(--sb);display:flex;flex-direction:column;gap:6px;padding:18px 16px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100dvh;transition:width .18s,flex-basis .18s}
 .logo{padding:6px 4px 2px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;min-height:58px}
 .logo img{display:block;width:100%;max-width:200px}
 .logo .mini{display:none;width:40px}
@@ -75,6 +75,8 @@ html[data-zoom] .modal{min-height:calc(100vh / var(--zoom));min-height:calc(100d
 .nav button.on{background:var(--sb-active);border-color:rgba(255,255,255,.22);color:#fff}
 .nav svg{width:20px;height:20px;flex:0 0 20px}
 .side .rule{height:6px;border-radius:99px;margin:16px 2px 0;background:linear-gradient(90deg,#16A6DE,#6E7BC0,#E8478E,#F2D14B,#FFFFFF)}
+.side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:9px}
+.side > *{flex-shrink:0}
 .side .selo{margin-top:auto;color:rgba(255,255,255,.55);font-size:11.5px;letter-spacing:.02em}
 
 .main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
@@ -1737,6 +1739,13 @@ body.orc-dr-aberto{overflow:hidden}
 .ob-dica{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
 .od-info{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:8px;padding:8px 12px 10px;box-shadow:0 1px 3px rgba(0,0,0,.16);margin-top:4px}
 .od-info small{font-size:10.5px;color:var(--muted)}
+.od-atalhos{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+.od-atalho{border:1.5px solid #1e88e5;border-radius:999px;background:transparent;color:#1e88e5;font:700 12.5px Inter,system-ui,sans-serif;padding:6px 14px;min-height:34px;cursor:pointer;letter-spacing:.02em}
+.od-atalho:hover{background:rgba(30,136,229,.1)}
+.od-atalho.on{background:#1e88e5;color:#fff}
+.od-atalho-cfg{display:inline-flex;align-items:center;gap:5px;margin-left:auto;border:0;background:none;color:var(--muted);font:500 12.5px Inter,system-ui,sans-serif;padding:6px 8px;min-height:34px;border-radius:8px;cursor:pointer}
+.od-atalho-cfg svg{width:15px;height:15px}
+.od-atalho-cfg:hover{color:var(--text);background:var(--card-2)}
 .od-info textarea{border:0!important;background:transparent!important;padding:2px 0!important;font-size:14px!important;line-height:1.4;resize:vertical;min-height:150px;box-shadow:none!important}
 .od-pe{display:flex;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
 .od-bt{flex:1;border:1px solid var(--line-2);border-radius:8px;background:var(--card-2);color:var(--text);font:600 13.5px Inter,system-ui,sans-serif;min-height:42px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -1919,11 +1928,14 @@ body.orc-dr-aberto{overflow:hidden}
       <button type="button" data-view="visao" id="nav-visao" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>VISÃO GERAL</span></button>
       <button type="button" data-view="ped" id="nav-ped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg><span>PEDIDOS</span></button>
       <button type="button" data-view="rel" id="nav-rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>RELATÓRIOS</span></button>
-      <button type="button" data-view="prod" id="nav-prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>PRODUTOS</span></button>
+      <button type="button" class="nav-grupo" data-grupo="prod" id="nav-g-prod" aria-expanded="false" aria-controls="nav-gl-prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>PRODUTOS</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-gl" id="nav-gl-prod" hidden>
+      <button type="button" data-view="prod" id="nav-prod" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>PRODUTOS</span></button>
       <button type="button" data-view="mal" id="nav-mal" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><span>MALHARIA</span></button>
+      </div>
       <button type="button" class="on" data-view="os" id="nav-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 5v5h3v11h10V10h3V5l-4-2"/><path d="M9 3a3 3 0 0 0 6 0"/></svg><span>O.S CAMISA</span></button>
       <button type="button" data-view="cli" id="nav-cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg><span>CLIENTES</span></button>
-      <button type="button" class="nav-grupo" data-grupo="orc" id="nav-g-orc" aria-expanded="false" aria-controls="nav-gl-orc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>ORÇAMENTO</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="nav-grupo" data-grupo="orc" id="nav-g-orc" aria-expanded="false" aria-controls="nav-gl-orc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>UTILITÁRIOS</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="nav-gl" id="nav-gl-orc" hidden>
       <button type="button" data-view="orc" id="nav-orc" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>ORÇAMENTOS</span></button>
       <button type="button" data-view="recibo" id="nav-recibo" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l2.5-1.6L10 21l2-1.6L14 21l2.5-1.6L19 21V3H5Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>RECIBO</span></button>
@@ -1934,9 +1946,12 @@ body.orc-dr-aberto{overflow:hidden}
       <button type="button" data-view="c3d" id="nav-c3d" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span>IMPRESSÃO 3D</span></button>
       </div>
       <button type="button" data-view="msg" id="nav-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg><span>MENSAGENS</span></button>
-      <button type="button" data-view="uso" id="nav-uso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/></svg><span>USO DO BANCO</span></button>
-      <button type="button" data-view="aud" id="nav-aud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M12 8v4l2.5 2"/></svg><span>AUDITORIA</span></button>
-      <button type="button" data-view="usr" id="nav-usr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg><span>USUÁRIOS</span></button>
+      <button type="button" class="nav-grupo" data-grupo="adm" id="nav-g-adm" aria-expanded="false" aria-controls="nav-gl-adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><circle cx="12" cy="10.5" r="2.3"/><path d="M8.3 16.2a4.3 4.3 0 0 1 7.4 0"/></svg><span>ADMIN</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-gl" id="nav-gl-adm" hidden>
+      <button type="button" data-view="uso" id="nav-uso" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/></svg><span>USO DO BANCO</span></button>
+      <button type="button" data-view="usr" id="nav-usr" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg><span>USUÁRIOS</span></button>
+      <button type="button" data-view="aud" id="nav-aud" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M12 8v4l2.5 2"/></svg><span>AUDITORIA</span></button>
+      </div>
       <button type="button" data-view="time" id="nav-time" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14"/></svg><span>LISTA DO TIME</span></button>
     </nav>
     <div class="rule"></div>
@@ -2604,6 +2619,7 @@ body.orc-dr-aberto{overflow:hidden}
               <button class="oh-ico" type="button" id="oh-menu-bt" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false" title="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
               <div class="oh-menu" id="oh-menu" role="menu" hidden>
                 <button type="button" role="menuitem" data-a="cond">Gerenciar condições de pagamento</button>
+                <button type="button" role="menuitem" data-a="atalhos">Mensagens prontas (informações adicionais)</button>
                 <button type="button" role="menuitem" data-a="config">Informações adicionais e chave Pix padrão</button>
                 <button type="button" role="menuitem" data-a="todos">Ver todos os orçamentos</button>
               </div>
@@ -2683,7 +2699,8 @@ body.orc-dr-aberto{overflow:hidden}
               <input type="file" id="o-img-file" accept="image/png,image/jpeg,image/webp" multiple hidden>
               <input type="file" id="o-anx-file" accept="image/png,image/jpeg,image/webp" multiple hidden>
 
-              <label class="od-info"><small>Informações adicionais</small><textarea id="o-info" rows="8"></textarea></label>
+              <div class="od-info"><label for="o-info"><small>Informações adicionais</small></label><textarea id="o-info" rows="8"></textarea>
+                <div class="od-atalhos" id="o-atalhos" role="group" aria-label="Mensagens prontas"></div></div>
               <label class="od-row od-feito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg><input type="text" id="o-feitopor" placeholder="Orçamento feito por" autocomplete="off"></label>
             </div>
             <footer class="od-pe">
@@ -5591,7 +5608,12 @@ const ORC_CONDS_PADRAO = [
 const porTexto = (a, b) => a.t.localeCompare(b.t, "pt-BR", { sensitivity: "base" });
 
 /* padrões dos orçamentos (iguais em todos os computadores): condições, informações adicionais e chave Pix */
-function cfgOrcPadrao() { return { condicoes: ORC_CONDS_PADRAO.map(c => Object.assign({}, c)), info: null, pix: "" }; }
+const ORC_ATALHOS_PADRAO = [
+  { n: "BANCO", t: ORC_INFO_COMPLETA },
+  { n: "PIX", t: ORC_INFO_PADRAO + "\n\nPagamento via Pix\nChave CNPJ: 34.635.044/0001-00\nAmazônia Gráfica Ltda" },
+  { n: "SÓ VALIDADE", t: ORC_INFO_PADRAO }
+];
+function cfgOrcPadrao() { return { condicoes: ORC_CONDS_PADRAO.map(c => Object.assign({}, c)), info: null, pix: "", atalhos: ORC_ATALHOS_PADRAO.map(a => Object.assign({}, a)) }; }
 function lerCfgOrcLocal() {
   try { const v = JSON.parse(localStorage.getItem("amz_orc_cfg") || "null"); return v && Array.isArray(v.condicoes) ? Object.assign(cfgOrcPadrao(), v) : null; } catch (e) { return null; }
 }
@@ -5604,6 +5626,8 @@ async function carregarOrcCfg(forcar) {
     const v = (await apiCfg("GET", "?chave=orcamento")).valor;
     if (v && Array.isArray(v.condicoes)) {
       orcCfg = Object.assign(cfgOrcPadrao(), v);
+      if (!Array.isArray(orcCfg.atalhos) || !orcCfg.atalhos.length) orcCfg.atalhos = cfgOrcPadrao().atalhos;
+      renderAtalhosOrc();
       try { localStorage.setItem("amz_orc_cfg", JSON.stringify(orcCfg)); } catch (e) {}
     }
   } catch (e) {}
@@ -6497,7 +6521,7 @@ function limparOrc(avisar) {
   orcEditId = null; orcEditNumero = null; orcCliente = null; orcCliAtualiza(); abrirCliNovoOrc(false);
   $("#o-numero").value = ""; orcNumSugerido = "";
   atualizaSugestao();
-  renderBlocos(); salvarOrc(); salvarImgsRascunho(); mostraModoEdicao();
+  renderBlocos(); salvarOrc(); salvarImgsRascunho(); mostraModoEdicao(); renderAtalhosOrc();
   if (avisar) say("Orçamento limpo.", "ok");
 }
 function mostraModoEdicao() {
@@ -6582,7 +6606,7 @@ function aplicarModoOrc() {
   try { localStorage.setItem("amz_orc_modo", orcModo); } catch (e) {}
 }
 function mostrarFormOrc() {
-  orcModo = "form"; aplicarModoOrc();
+  orcModo = "form"; aplicarModoOrc(); renderAtalhosOrc();
   $("#od-corpo").scrollTop = 0;
   if (!$("#o-feitopor").value.trim() && typeof sessao !== "undefined" && sessao && sessao.usuario) $("#o-feitopor").value = sessao.usuario;
   listaFornecedores(); carregarOrcCfg();
@@ -6610,6 +6634,47 @@ ORC_CAMPOS.forEach(c => $("#o-" + c).addEventListener("input", () => {
   if (c === "numero" || c === "data") { mostraModoEdicao(); if (ox().qr) renderBlocos(); }
 }));
 $("#o-dataextra").addEventListener("change", mexeu);
+/* mensagens prontas das informações adicionais (3 botões configuráveis) */
+function atalhosOrc() {
+  const l = Array.isArray(orcCfg.atalhos) && orcCfg.atalhos.length ? orcCfg.atalhos : ORC_ATALHOS_PADRAO;
+  return [0, 1, 2].map(i => Object.assign({ n: "", t: "" }, l[i] || {}));
+}
+function renderAtalhosOrc() {
+  const box = $("#o-atalhos"); if (!box) return;
+  const atual = $("#o-info").value.trim();
+  box.innerHTML = atalhosOrc().map((a, i) => a.n.trim() ? '<button type="button" class="od-atalho' + (a.t.trim() && a.t.trim() === atual ? " on" : "") + '" data-at="' + i + '" title="Trocar as informações adicionais por esta mensagem">' + escapa(a.n.trim()) + '</button>' : "").join("") +
+    '<button type="button" class="od-atalho-cfg" id="o-atalhos-cfg" aria-label="Editar mensagens prontas" title="Editar mensagens prontas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Editar</button>';
+}
+$("#o-atalhos").addEventListener("click", ev => {
+  if (ev.target.closest("#o-atalhos-cfg")) { modalAtalhosOrc(); return; }
+  const b = ev.target.closest("[data-at]"); if (!b) return;
+  const a = atalhosOrc()[+b.dataset.at];
+  $("#o-info").value = a.t; mexeu(); renderAtalhosOrc();
+  say("Informações adicionais: mensagem “" + a.n.trim() + "”.", "ok");
+});
+$("#o-info").addEventListener("input", renderAtalhosOrc);
+function modalAtalhosOrc() {
+  const l = atalhosOrc();
+  abrirOx({
+    titulo: "Mensagens prontas", largo: true,
+    html: '<p class="oc-intro">Cada botão troca as <b>Informações adicionais</b> do orçamento pela mensagem dele. Valem para todos os computadores.</p>' +
+      l.map((a, i) => '<div class="ox-card"><label class="ox-f"><span>Nome do botão ' + (i + 1) + '</span><input type="text" id="oa-n' + i + '" maxlength="20" autocomplete="off" placeholder="Ex.: BANCO"' + (i === 0 ? " data-foco" : "") + '></label>' +
+        '<label class="ox-f"><span>Mensagem</span><textarea id="oa-t' + i + '" rows="5"></textarea></label>' +
+        '<button type="button" class="ox-bt" data-usa="' + i + '">Copiar o texto que está no orçamento agora</button></div>').join(""),
+    montar: () => {
+      l.forEach((a, i) => { $("#oa-n" + i).value = a.n; $("#oa-t" + i).value = a.t; });
+      $("#ox-corpo").querySelectorAll("[data-usa]").forEach(b => b.addEventListener("click", () => { $("#oa-t" + b.dataset.usa).value = $("#o-info").value; }));
+    },
+    pronto: async () => {
+      const nova = [0, 1, 2].map(i => ({ n: $("#oa-n" + i).value.trim().toUpperCase().slice(0, 20), t: $("#oa-t" + i).value }));
+      if (nova.some(a => a.n && !a.t.trim())) { say("Escreva a mensagem de cada botão com nome (ou apague o nome).", "err"); return false; }
+      const antes = orcCfg.atalhos; orcCfg.atalhos = nova;
+      if (!(await gravarOrcCfg())) { orcCfg.atalhos = antes; return false; }
+      renderAtalhosOrc(); say("Mensagens prontas salvas.", "ok");
+    }
+  });
+}
+
 $("#od-ajuda").addEventListener("click", () => {
   const t = $("#od-ajuda-txt"); t.hidden = !t.hidden; $("#od-ajuda").setAttribute("aria-expanded", String(!t.hidden));
 });
@@ -6623,6 +6688,7 @@ document.addEventListener("click", ev => { if (!ev.target.closest(".oh-menu-w"))
 $("#oh-menu").addEventListener("click", async ev => {
   const b = ev.target.closest("button[data-a]"); if (!b) return;
   $("#oh-menu").hidden = true;
+  if (b.dataset.a === "atalhos") { await carregarOrcCfg(true); modalAtalhosOrc(); return; }
   if (b.dataset.a === "cond") { await carregarOrcCfg(true); modalGerCondsOrc(new Set()); oxAt.pronto = () => true; $("#ox-ok").textContent = "Fechar"; }
   else if (b.dataset.a === "config") { await carregarOrcCfg(true); orcModo = "config"; aplicarModoOrc(); window.scrollTo(0, 0); }
   else if (b.dataset.a === "todos") { ohAba = "todos"; renderOrcHist(); }
