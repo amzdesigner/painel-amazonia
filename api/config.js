@@ -5,7 +5,7 @@
  * chaves aceitas: malharia (tabela de preços) tamanhos_os (tamanhos que vão na O.S.), atualcard (valores da calculadora Atual Card)
  *                 filas (filas personalizadas do quadro de pedidos, só o ADM grava)
  *                 mensagens (textos do WhatsApp: contato e pedido pronto, por gráfica; só o ADM grava)
- *                 e orcamento (condições de pagamento, informações adicionais e chave Pix padrão dos orçamentos)
+ *                 e orcamento (condições de pagamento, informações adicionais, mensagens prontas e chave Pix padrão dos orçamentos)
  * PUT  /api/config                  → { chave, valor } grava a configuração
  *
  * Toda chamada precisa estar logada (cabeçalho "x-painel-token", ver api/login.js).
@@ -40,7 +40,8 @@ function limpaOrcamento(v) {
   const condicoes = (Array.isArray(v && v.condicoes) ? v.condicoes : []).slice(0, 300).map(c => ({
     id: txt(c && c.id, 40) || "c" + Math.random().toString(36).slice(2, 8), t: txt(c && c.t, 300).replace(/\s+/g, " ").trim(), p: !!(c && c.p)
   })).filter(c => c.t && !vistos.has(c.t.toLowerCase()) && vistos.add(c.t.toLowerCase()));
-  return { condicoes, info: v && typeof v.info === "string" ? v.info.slice(0, 6000) : null, pix: txt(v && v.pix, 120).trim() };
+  const atalhos = (Array.isArray(v && v.atalhos) ? v.atalhos : []).slice(0, 3).map(a => ({ n: txt(a && a.n, 20).trim(), t: txt(a && a.t, 4000) }));
+  return { condicoes, info: v && typeof v.info === "string" ? v.info.slice(0, 6000) : null, pix: txt(v && v.pix, 120).trim(), atalhos };
 }
 /* mensagens do WhatsApp: { contato: { amazonia, soares }, pronto: { amazonia, soares } } */
 function limpaMensagens(v) {
