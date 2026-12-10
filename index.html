@@ -1583,6 +1583,74 @@ body.modal-aberto{overflow:hidden}
 }
 .c3d-frame{display:block;width:100%;height:calc(100vh - 110px);height:calc(100dvh - 110px);border:0;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 :root:not(.claro) .c3d-frame{background:#111316}
+/* ============ design ============ */
+.dz{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dz-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dz-campo{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.dz-campo select{min-height:38px;font-size:14px;max-width:220px}
+.dz-campo input,.dz-pers input{width:72px;min-height:38px;font-size:14px;text-align:center}
+.dz-pers{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.dz-sep{width:1px;height:28px;background:var(--line-2)}
+.dz-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.dz-seg button{border:0;background:var(--card);color:var(--text);font:600 13px Inter,system-ui,sans-serif;padding:8px 11px;min-height:38px;cursor:pointer;flex:1;white-space:nowrap}
+.dz-seg button.on{background:#1e88e5;color:#fff}
+.dz-bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);border-radius:9px;background:var(--card-2);color:var(--text);font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;min-height:38px;cursor:pointer}
+.dz-bt svg{width:16px;height:16px}
+.dz-bt:hover:not(:disabled){border-color:var(--accent)}
+.dz-bt:disabled{opacity:.45;cursor:default}
+.dz-bt.pri{background:#1e88e5;border-color:#1e88e5;color:#fff}
+.dz-bt.perigo{color:#e5484d}
+.dz-bt.ico{width:38px;padding:0}
+.dz-bt.mini{min-height:30px;font-size:12px;padding:4px 10px}
+.dz-bt.ico.mini{width:30px}
+.dz-area{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;align-items:start}
+.dz-centro{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dz-palco{position:relative;overflow:auto;background:#8a9099;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:16px 16px;border-radius:12px;height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:380px;display:grid;place-items:center;padding:24px}
+:root:not(.claro) .dz-palco{background-color:#2a2e35}
+#dz-svg{display:block;box-shadow:0 6px 24px rgba(0,0,0,.35);background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#dz-svg [data-id]{cursor:move}
+#dz-svg .dz-f.fora > :first-child{stroke:#e5484d;stroke-width:2px;vector-effect:non-scaling-stroke}
+.dz-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.dz-zoom{display:inline-flex;align-items:center;gap:6px}
+.dz-zoom #dz-zinfo{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.dz-alerta{color:#e5484d;font-weight:700}
+p.dz-alerta{margin:4px 0;font-size:12.5px}
+.dz-prop{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - 200px);overflow-y:auto}
+.dz-prop h3{margin:0;font-size:15px}
+.dz-prop h4{margin:6px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dz-prop .dz-seg{display:flex}
+.dz-prop select{min-height:38px;font-size:14px}
+.dz-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dz-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:600}
+.dz-f input{min-height:38px;font-size:15px}
+.dz-ck{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.dz-ck input{width:17px;height:17px}
+.dz-arte{display:flex;gap:10px;align-items:center}
+.dz-arte img{width:56px;height:56px;object-fit:contain;background:var(--card-2);border-radius:8px;border:1px solid var(--line);flex:none}
+.dz-arte b{display:block;font-size:13px;word-break:break-all}
+.dz-arte small{font-size:11.5px;color:var(--muted)}
+.dz-dica{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.dz-ajarte{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:var(--card-2);border:1px solid var(--line)}
+.dz-ajt{font-size:12.5px}
+.dz-zoomarte{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.dz-zoomarte input{flex:1;accent-color:#1e88e5}
+.dz-zoomarte b{min-width:42px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.dz-setas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:200px;align-self:center}
+.dz-setas button{min-height:34px;border:1px solid var(--line-2);border-radius:8px;background:var(--card);color:var(--text);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.dz-setas button:hover{border-color:#1e88e5}
+.dz-setas button[data-acao]{font-size:11.5px}
+.dz-bt.ativo{background:#fff3cd;border-color:#f0b400;color:#7a5a00}
+.ox-seg.dz-exp{display:flex;align-self:stretch}
+.ox-seg.dz-exp button{flex:1;padding:8px 8px;font-size:13px}
+.ox-seg.dz-exp button:disabled{opacity:.4;cursor:default}
+.dz-ajuda{margin:0;padding-left:18px;font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:4px}
+@media (max-width:900px){
+  .dz-area{grid-template-columns:minmax(0,1fr)}
+  .dz-palco{height:58vh;height:58dvh;min-height:300px;padding:14px}
+  .dz-prop{max-height:none}
+  .dz-sep{display:none}
+  .dz-barra{gap:6px}
+}
 /* ============ orçamento: tela principal (lista por situação) ============ */
 #top-orc{display:none!important}
 .oh{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -1853,6 +1921,17 @@ body.orc-dr-aberto{overflow:hidden}
 .oi-it-t small{font-size:12px;color:var(--muted);white-space:pre-line}
 .oi-it-t span{font-size:12px;color:var(--muted)}
 .oi-it-v{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ob-pontos{width:34px;height:34px;flex:none;border:0;background:none;color:var(--muted);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ob-pontos svg{width:18px;height:18px}
+.ob-pontos:hover,.ob-pontos[aria-expanded=true]{color:var(--text);background:var(--card-2)}
+.oi-menu{position:fixed;z-index:200;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column}
+.oi-menu button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:500 14px Inter,system-ui,sans-serif;text-align:left;padding:11px 12px;border-radius:8px;cursor:pointer}
+.oi-menu button svg{width:17px;height:17px;color:var(--muted)}
+.oi-menu button:hover,.oi-menu button:focus-visible{background:var(--accent-soft)}
+.oi-menu button.perigo,.oi-menu button.perigo svg{color:#e5484d}
+.oi-trocando{margin:0;padding:10px 12px;border-radius:8px;background:#fff3cd;color:#7a5a00;font-size:13px}
+:root:not(.claro) .oi-trocando{background:rgba(240,180,0,.15);color:#f5c84c}
+.oi-trocando button{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:4px}
 .oi-soma{display:flex;justify-content:space-between;padding:6px 4px 0;font-size:13px;color:var(--muted)}
 .oi-soma b{color:var(--text)}
 .oi-busca{min-height:42px;font-size:15px}
@@ -1939,15 +2018,13 @@ body.orc-dr-aberto{overflow:hidden}
       <div class="nav-gl" id="nav-gl-orc" hidden>
       <button type="button" data-view="orc" id="nav-orc" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>ORÇAMENTOS</span></button>
       <button type="button" data-view="recibo" id="nav-recibo" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l2.5-1.6L10 21l2-1.6L14 21l2.5-1.6L19 21V3H5Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>RECIBO</span></button>
+      <button type="button" data-view="des" id="nav-des" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 19 12l3 3-7 7z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg><span>DESIGN</span></button>
+      <button type="button" data-view="calc" id="nav-calc" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>CALC. ATUALCARD</span></button>
+      <button type="button" data-view="c3d" id="nav-c3d" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span>CALC. 3D</span></button>
       </div>
-      <button type="button" class="nav-grupo" data-grupo="calc" id="nav-g-calc" aria-expanded="false" aria-controls="nav-gl-calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>CALCULADORAS</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="nav-gl" id="nav-gl-calc" hidden>
-      <button type="button" data-view="calc" id="nav-calc" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>ATUALCARD</span></button>
-      <button type="button" data-view="c3d" id="nav-c3d" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span>IMPRESSÃO 3D</span></button>
-      </div>
-      <button type="button" data-view="msg" id="nav-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg><span>MENSAGENS</span></button>
       <button type="button" class="nav-grupo" data-grupo="adm" id="nav-g-adm" aria-expanded="false" aria-controls="nav-gl-adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><circle cx="12" cy="10.5" r="2.3"/><path d="M8.3 16.2a4.3 4.3 0 0 1 7.4 0"/></svg><span>ADMIN</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="nav-gl" id="nav-gl-adm" hidden>
+      <button type="button" data-view="msg" id="nav-msg" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg><span>MENSAGENS</span></button>
       <button type="button" data-view="uso" id="nav-uso" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/></svg><span>USO DO BANCO</span></button>
       <button type="button" data-view="usr" id="nav-usr" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg><span>USUÁRIOS</span></button>
       <button type="button" data-view="aud" id="nav-aud" class="nav-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M12 8v4l2.5 2"/></svg><span>AUDITORIA</span></button>
@@ -2217,6 +2294,36 @@ body.orc-dr-aberto{overflow:hidden}
       </div>
 
       <!-- ================= CALCULADORA ATUAL CARD ================= -->
+      <div id="view-des" hidden>
+        <div class="dz">
+          <div class="dz-barra">
+            <span class="dz-campo"><span>Medidas</span><span class="dz-seg" id="dz-unid" role="group" aria-label="Unidade das medidas"><button type="button" data-u="mm">mm</button><button type="button" data-u="cm">cm</button><button type="button" data-u="m">m</button></span></span>
+            <label class="dz-campo"><span>Papel</span><select id="dz-papel" aria-label="Tamanho do papel"></select></label>
+            <span class="dz-pers" id="dz-pers" hidden><input type="text" id="dz-pw" inputmode="decimal" aria-label="Largura do papel"> × <input type="text" id="dz-ph" inputmode="decimal" aria-label="Altura do papel"> <span class="dz-un">mm</span></span>
+            <div class="dz-seg" id="dz-orient" role="group" aria-label="Orientação"><button type="button" data-o="r">Retrato</button><button type="button" data-o="p">Paisagem</button></div>
+            <label class="dz-campo"><span>Margem</span><input type="text" id="dz-margem" inputmode="decimal" aria-label="Margem de impressão"> <span class="dz-un">mm</span></label>
+            <span class="dz-sep"></span>
+            <button type="button" class="dz-bt" id="dz-add-ret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/></svg>Quadrado</button>
+            <button type="button" class="dz-bt" id="dz-add-cir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>Círculo</button>
+            <button type="button" class="dz-bt" id="dz-dup" disabled>Duplicar</button>
+            <button type="button" class="dz-bt" id="dz-montar" disabled>Montar na página</button>
+            <button type="button" class="dz-bt ico" id="dz-del" disabled aria-label="Excluir peça" title="Excluir peça"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
+            <span class="dz-sep"></span>
+            <button type="button" class="dz-bt ico" id="dz-desf" disabled aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+            <button type="button" class="dz-bt ico" id="dz-ref" disabled aria-label="Refazer" title="Refazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+            <button type="button" class="dz-bt" id="dz-limpar">Limpar folha</button>
+            <button type="button" class="dz-bt pri" id="dz-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Exportar (PDF, PNG, JPEG)</button>
+          </div>
+          <div class="dz-area">
+            <div class="dz-centro">
+              <div class="dz-palco" id="dz-palco"><svg id="dz-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia da folha"></svg></div>
+              <div class="dz-rodape"><span id="dz-info"></span><span class="dz-zoom"><button type="button" class="dz-bt ico mini" id="dz-zmenos" aria-label="Diminuir zoom">−</button><span id="dz-zinfo"></span><button type="button" class="dz-bt ico mini" id="dz-zmais" aria-label="Aumentar zoom">+</button><button type="button" class="dz-bt mini" id="dz-zfit">Ajustar</button></span></div>
+            </div>
+            <aside class="dz-prop" id="dz-prop" aria-label="Propriedades"></aside>
+          </div>
+          <input type="file" id="dz-file" accept="image/*" hidden>
+        </div>
+      </div>
       <div id="view-c3d" hidden><iframe id="c3d-frame" class="c3d-frame" title="Calculadora de impressão 3D"></iframe></div>
       <div id="view-calc" hidden>
         <p class="hint ac-lede">Digite o peso e o preço do material. A conta é feita em 4 passos: frete pelo peso, mais a taxa do entregador, mais o preço do material, e tudo isso vezes a margem de lucro. Para mudar esses valores, use o botão <b>Editar</b>.</p>
@@ -3380,7 +3487,7 @@ const shell = document.getElementById("shell");
    O histórico segue sendo gravado nos bastidores. */
 const MOSTRAR_VISAO = true;
 document.getElementById("nav-visao").hidden = !MOSTRAR_VISAO;
-const TITULOS = { mal: "Malharia", visao: "Visão Geral", rel: "Relatórios", ped: "Pedidos", prod: "Produtos", os: "O.S Camisa", orc: "Orçamento", cli: "Clientes", time: "Lista do time", recibo: "Recibo", calc: "Calculadora Atual Card", c3d: "Calculadora 3D", aud: "Auditoria", usr: "Usuários", msg: "Mensagens", uso: "Uso do banco" };
+const TITULOS = { mal: "Malharia", visao: "Visão Geral", rel: "Relatórios", ped: "Pedidos", prod: "Produtos", os: "O.S Camisa", orc: "Orçamento", cli: "Clientes", time: "Lista do time", recibo: "Recibo", calc: "Calculadora Atual Card", c3d: "Calculadora 3D", des: "Design", aud: "Auditoria", usr: "Usuários", msg: "Mensagens", uso: "Uso do banco" };
 function irPara(v) {
   document.querySelectorAll(".nav button[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   if (typeof atualizarGruposNav === "function") atualizarGruposNav();
@@ -3396,6 +3503,7 @@ function irPara(v) {
   document.getElementById("view-mal").hidden = v !== "mal";
   document.getElementById("view-calc").hidden = v !== "calc";
   document.getElementById("view-c3d").hidden = v !== "c3d";
+  document.getElementById("view-des").hidden = v !== "des";
   document.getElementById("view-aud").hidden = v !== "aud";
   document.getElementById("view-usr").hidden = v !== "usr";
   document.getElementById("view-msg").hidden = v !== "msg";
@@ -3407,8 +3515,8 @@ function irPara(v) {
   document.getElementById("top-prod").hidden = v !== "prod";
   document.getElementById("top-ped").hidden = v !== "ped";
   document.body.classList.toggle("modo-kb", v === "ped");
-  document.querySelector(".bar").hidden = v === "visao" || v === "orc" || v === "cli" || v === "ped" || v === "prod" || v === "calc" || v === "c3d" || v === "aud" || v === "usr" || v === "msg" || v === "uso";
-  document.getElementById("bar-os").hidden = v === "recibo" || v === "visao" || v === "orc" || v === "rel" || v === "mal" || v === "c3d";
+  document.querySelector(".bar").hidden = v === "visao" || v === "orc" || v === "cli" || v === "ped" || v === "prod" || v === "calc" || v === "c3d" || v === "des" || v === "aud" || v === "usr" || v === "msg" || v === "uso";
+  document.getElementById("bar-os").hidden = v === "recibo" || v === "visao" || v === "orc" || v === "rel" || v === "mal" || v === "c3d" || v === "des";
   document.getElementById("bar-recibo").hidden = v !== "recibo";
   document.getElementById("titulo").textContent = TITULOS[v];
   shell.classList.remove("open");
@@ -3430,6 +3538,7 @@ function irPara(v) {
   if (v === "mal" && window.malAoAbrir) window.malAoAbrir();
   if (v === "calc" && window.calcAoAbrir) window.calcAoAbrir();
   if (v === "c3d" && window.c3dAoAbrir) window.c3dAoAbrir();
+  if (v === "des" && window.desAoAbrir) window.desAoAbrir();
   if (window.audAoMudar) window.audAoMudar(v === "aud");
   if (v === "usr" && window.usrAoAbrir) window.usrAoAbrir();
   if (v === "msg" && window.msgAoAbrir) window.msgAoAbrir();
@@ -4847,7 +4956,7 @@ let sessao = null;                         /* { token, usuario, papel: "adm" | "
 try { const s = JSON.parse(localStorage.getItem("amz_sessao") || "null"); if (s && s.usuario && s.exp > Date.now()) sessao = s; } catch (e) {}
 try { localStorage.removeItem("amz_senha"); } catch (e) {}
 /* ---- o que cada usuário pode ver (hierarquia) ---- */
-const TODAS_ABAS = ["visao", "ped", "rel", "prod", "mal", "os", "cli", "orc", "recibo", "calc", "c3d", "aud"];
+const TODAS_ABAS = ["visao", "ped", "rel", "prod", "mal", "os", "cli", "orc", "recibo", "des", "calc", "c3d", "aud"];
 const ehAdm = () => !!sessao && sessao.papel === "adm";
 function permAtual() {
   if (!sessao) return { nome: "", abas: [], pedidos: "producao", valores: false };
@@ -4868,7 +4977,7 @@ function veFila(f) {
 }
 /* TABLET (Produção): só vê, não mexe em nada */
 const somenteVer = () => !!(sessao && permAtual().somenteVer);
-function primeiraAba() { const l = permAtual().abas; return ["ped", "os", "orc", "recibo", "cli", "prod", "mal", "rel", "calc", "c3d", "visao", "aud"].find(a => l.includes(a)) || "ped"; }
+function primeiraAba() { const l = permAtual().abas; return ["ped", "os", "orc", "recibo", "cli", "prod", "mal", "rel", "calc", "c3d", "des", "visao", "aud"].find(a => l.includes(a)) || "ped"; }
 function cabecalhoAuth() { return { "x-painel-token": (sessao && sessao.token) || "" }; }
 let senhaPainel = "";
 let fila = [];                            /* registros esperando para subir ao banco */
@@ -5550,6 +5659,631 @@ window.cliAoAbrir = () => { aplicarModoCli(false); if (modoHist === "nuvem" && !
   };
 })();
 
+/* ================= DESIGN: montagem simples de peças na folha (estilo Corel, bem simplificado) ================= */
+(function () {
+  const PAPEIS = [["a5", "A5 (14,8 × 21 cm)", 148, 210], ["a4", "A4 (21 × 29,7 cm)", 210, 297], ["a3", "A3 (29,7 × 42 cm)", 297, 420],
+    ["sa3", "Super A3 (33 × 48 cm)", 330, 480], ["sra3", "SRA3 (32 × 45 cm)", 320, 450], ["carta", "Carta (21,6 × 27,9 cm)", 216, 279],
+    ["oficio", "Ofício (21,6 × 33 cm)", 216, 330], ["pers", "Personalizado", 0, 0]];
+  const CONTORNOS = [["nenhum", "Sem contorno", null], ["corte", "Linha de corte (magenta)", [236, 0, 140]], ["preto", "Preto", [0, 0, 0]], ["cinza", "Cinza claro", [170, 170, 170]]];
+  const $d = s => document.querySelector(s);
+  const svgNS = "http://www.w3.org/2000/svg";
+  const r1 = v => Math.round(v * 10) / 10;
+  const mmFmt = v => String(r1(v)).replace(".", ",");
+  const lerMm = v => { const n = parseFloat(String(v || "").replace(",", ".")); return isFinite(n) ? n : NaN; };
+  /* unidade de exibição (mm, cm ou m); por dentro tudo continua em mm */
+  const UN = { mm: 1, cm: 10, m: 1000 }, UN_DEC = { mm: 1, cm: 2, m: 4 };
+  const un = () => (E && UN[E.unid]) ? E.unid : "mm";
+  const uFmt = v => { const d = Math.pow(10, UN_DEC[un()]); return String(Math.round(v / UN[un()] * d) / d).replace(".", ","); };
+  const uLer = v => lerMm(v) * UN[un()];
+  const uTxt = v => uFmt(v) + " " + un();
+  const uid = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  let E = null, artes = {}, sel = null, zoomMan = 0, hist = [], futuro = [], carregado = false, salvarT = 0, modoArte = false, arteMarcado = false;
+  /* onde a arte fica dentro da peça (mm): ajuste base + zoom + deslocamento */
+  function artePos(f, a) {
+    const base = f.ajuste === "caber" ? Math.min(f.w / a.w, f.h / a.h) : Math.max(f.w / a.w, f.h / a.h);
+    const k = base * (f.zoom || 1), dw = a.w * k * (f.asx || 1), dh = a.h * k * (f.asy || 1);
+    return { x: f.x + (f.w - dw) / 2 + (f.adx || 0), y: f.y + (f.h - dh) / 2 + (f.ady || 0), w: dw, h: dh };
+  }
+
+  const novoEstado = () => ({ unid: "mm", papel: "a4", pw: 210, ph: 297, orient: "r", margem: 5, contornoPdf: true, formas: [] });
+  function pagina() {
+    const p = PAPEIS.find(x => x[0] === E.papel) || PAPEIS[1];
+    let a = p[0] === "pers" ? E.pw : p[2], b = p[0] === "pers" ? E.ph : p[3];
+    a = Math.max(20, Math.min(3000, a || 210)); b = Math.max(20, Math.min(3000, b || 297));
+    const mn = Math.min(a, b), mx = Math.max(a, b);
+    return E.orient === "p" ? { W: mx, H: mn } : { W: mn, H: mx };
+  }
+  const margem = () => Math.max(0, Math.min(50, +E.margem || 0));
+  const forma = id => E.formas.find(f => f.id === id);
+  const foraDaMargem = f => { const { W, H } = pagina(), m = margem(); return f.x < m - 0.01 || f.y < m - 0.01 || f.x + f.w > W - m + 0.01 || f.y + f.h > H - m + 0.01; };
+
+  /* ---------- desfazer / salvar ---------- */
+  const foto = () => JSON.stringify(E);
+  function marca() { hist.push(foto()); if (hist.length > 60) hist.shift(); futuro = []; }
+  function desfazer() { if (!hist.length) return; futuro.push(foto()); E = JSON.parse(hist.pop()); if (sel && !forma(sel)) sel = null; tudo(); salvar(); }
+  function refazer() { if (!futuro.length) return; hist.push(foto()); E = JSON.parse(futuro.pop()); if (sel && !forma(sel)) sel = null; tudo(); salvar(); }
+  function salvar() {
+    clearTimeout(salvarT);
+    salvarT = setTimeout(() => {
+      const usadas = {}; E.formas.forEach(f => { if (f.arte && artes[f.arte]) usadas[f.arte] = artes[f.arte]; });
+      try { arteLocal.set("__design__", { E, artes: usadas }); } catch (e) {}
+    }, 500);
+  }
+
+  /* ---------- tela ---------- */
+  function montarTela() {
+    $d("#dz-papel").innerHTML = PAPEIS.map(p => '<option value="' + p[0] + '">' + p[1] + '</option>').join("");
+    $d("#dz-papel").addEventListener("change", e => { marca(); E.papel = e.target.value; if (E.papel === "pers") { const { W, H } = pagina(); E.pw = W; E.ph = H; } zoomMan = 0; tudo(); salvar(); });
+    ["dz-pw", "dz-ph"].forEach(id => $d("#" + id).addEventListener("change", e => {
+      const v = uLer(e.target.value); if (!(v >= 20)) { say("Tamanho mínimo de " + uTxt(20) + ".", "err"); tudo(); return; }
+      marca(); E[id === "dz-pw" ? "pw" : "ph"] = v; zoomMan = 0; tudo(); salvar();
+    }));
+    document.querySelectorAll("#dz-orient button").forEach(b => b.addEventListener("click", () => { if (E.orient === b.dataset.o) return; marca(); E.orient = b.dataset.o; zoomMan = 0; tudo(); salvar(); }));
+    $d("#dz-margem").addEventListener("change", e => { const v = uLer(e.target.value); marca(); E.margem = isFinite(v) ? Math.max(0, Math.min(50, v)) : 5; tudo(); salvar(); });
+    document.querySelectorAll("#dz-unid button").forEach(b => b.addEventListener("click", () => { if (E.unid === b.dataset.u) return; E.unid = b.dataset.u; tudo(); salvar(); }));
+    $d("#dz-add-ret").addEventListener("click", () => nova("ret"));
+    $d("#dz-add-cir").addEventListener("click", () => nova("cir"));
+    $d("#dz-dup").addEventListener("click", duplicar);
+    $d("#dz-montar").addEventListener("click", modalMontar);
+    $d("#dz-del").addEventListener("click", excluir);
+    $d("#dz-desf").addEventListener("click", desfazer);
+    $d("#dz-ref").addEventListener("click", refazer);
+    $d("#dz-zmenos").addEventListener("click", () => { zoomMan = Math.max(0.15, escala() / 1.25); desenhar(); });
+    $d("#dz-zmais").addEventListener("click", () => { zoomMan = Math.min(12, escala() * 1.25); desenhar(); });
+    $d("#dz-zfit").addEventListener("click", () => { zoomMan = 0; desenhar(); });
+    $d("#dz-limpar").addEventListener("click", async () => {
+      if (!E.formas.length) return;
+      if (!(await confirmar("Tirar todas as peças da folha?", { titulo: "Limpar a folha", sim: "Limpar", nao: "Cancelar" }))) return;
+      marca(); E.formas = []; sel = null; tudo(); salvar();
+    });
+    $d("#dz-pdf").addEventListener("click", exportar);
+    $d("#dz-file").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) colocarArte(f); });
+    const svg = $d("#dz-svg");
+    svg.addEventListener("pointerdown", apertar);
+    $d("#dz-palco").addEventListener("pointerdown", e => { if (e.target.id === "dz-palco" || e.target.id === "dz-svg" || e.target.dataset.fundo) { sel = null; modoArte = false; tudo(); } });
+    window.addEventListener("resize", () => { if (!$d("#view-des").hidden && !zoomMan) desenhar(); });
+    document.addEventListener("keydown", teclas);
+    $d("#dz-prop").addEventListener("change", mudouProp);
+    $d("#dz-prop").addEventListener("input", e => {
+      if (e.target.dataset.p !== "zoom") return;
+      const s = sel && forma(sel); if (!s) return;
+      if (!arteMarcado) { marca(); arteMarcado = true; }
+      s.zoom = Math.max(0.2, Math.min(5, +e.target.value / 100)); $d("#dz-zoomv").textContent = e.target.value + "%"; desenhar();
+    });
+    $d("#dz-svg").addEventListener("wheel", e => {
+      const s = sel && forma(sel); if (!modoArte || !s || !s.arte) return;
+      e.preventDefault(); marca(); s.zoom = Math.max(0.2, Math.min(5, (s.zoom || 1) * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); tudo(); salvar();
+    }, { passive: false });
+    $d("#dz-prop").addEventListener("click", cliqueProp);
+    /* arrastar uma imagem para dentro da folha */
+    $d("#dz-palco").addEventListener("dragover", e => { e.preventDefault(); });
+    $d("#dz-palco").addEventListener("drop", e => {
+      e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return;
+      const g = e.target.closest && e.target.closest("[data-id]"); if (g) sel = g.dataset.id;
+      if (!sel) nova("ret", true);
+      colocarArte(f);
+    });
+  }
+
+  function escala() {
+    if (zoomMan) return zoomMan;
+    const { W, H } = pagina(), p = $d("#dz-palco");
+    const aw = Math.max(200, p.clientWidth - 48), ah = Math.max(260, (p.clientHeight || window.innerHeight * 0.7) - 48);
+    return Math.max(0.15, Math.min(aw / W, ah / H));
+  }
+  function desenhar() {
+    const { W, H } = pagina(), m = margem(), k = escala(), svg = $d("#dz-svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", Math.round(W * k)); svg.setAttribute("height", Math.round(H * k));
+    let defs = "", corpo = "";
+    E.formas.forEach(f => {
+      const cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+      const geo = f.tipo === "cir" ? '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f.w / 2 + '" ry="' + f.h / 2 + '"' : '<rect x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '"';
+      const a = f.arte && artes[f.arte];
+      let g = '<g data-id="' + f.id + '" class="dz-f' + (foraDaMargem(f) ? " fora" : "") + '">';
+      if (a) {
+        defs += '<clipPath id="dzc-' + f.id + '">' + geo + '/></clipPath>';
+        g += geo + ' fill="#fff"/>';
+        const ap = artePos(f, a);
+        if (modoArte && f.id === sel) g += '<image href="' + a.src + '" x="' + ap.x + '" y="' + ap.y + '" width="' + ap.w + '" height="' + ap.h + '" preserveAspectRatio="none" opacity=".28"/>';
+        g += '<image href="' + a.src + '" x="' + ap.x + '" y="' + ap.y + '" width="' + ap.w + '" height="' + ap.h + '" preserveAspectRatio="none" clip-path="url(#dzc-' + f.id + ')"/>';
+      } else g += geo + ' fill="#f3f5f8"/>';
+      const c = CONTORNOS.find(x => x[0] === f.contorno);
+      if (c && c[2]) g += geo + ' fill="none" stroke="rgb(' + c[2].join(",") + ')" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+      else g += geo + ' fill="none" stroke="#9aa3ad" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>';
+      const rot = uFmt(f.w) + ' × ' + uFmt(f.h) + ' ' + un();
+      if (!a) g += '<text x="' + cx + '" y="' + cy + '" font-size="' + Math.max(1.5, Math.min(f.w * 0.85 / (rot.length * 0.56), f.h / 5)) + '" text-anchor="middle" dominant-baseline="middle" fill="#9aa3ad" font-family="Inter,system-ui,sans-serif" pointer-events="none">' + uFmt(f.w) + ' × ' + uFmt(f.h) + ' ' + un() + '</text>';
+      g += '</g>';
+      corpo += g;
+    });
+    let selHtml = "";
+    const s = sel && forma(sel);
+    if (s) {
+      const hs = 9 / k;
+      selHtml = '<rect class="dz-selbox" x="' + s.x + '" y="' + s.y + '" width="' + s.w + '" height="' + s.h + '" fill="none" stroke="#1e88e5" stroke-width="1.5" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"/>' +
+        '<rect data-alca="1" x="' + (s.x + s.w - hs / 2) + '" y="' + (s.y + s.h - hs / 2) + '" width="' + hs + '" height="' + hs + '" fill="#fff" stroke="#1e88e5" stroke-width="1.5" vector-effect="non-scaling-stroke" style="cursor:nwse-resize"/>';
+    }
+    svg.innerHTML = '<defs>' + defs + '</defs><rect data-fundo="1" x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>' +
+      (m > 0 ? '<rect x="' + m + '" y="' + m + '" width="' + Math.max(0, W - 2 * m) + '" height="' + Math.max(0, H - 2 * m) + '" fill="none" stroke="#ff7a59" stroke-width="1" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" pointer-events="none"/>' : "") +
+      corpo + selHtml;
+    $d("#dz-zinfo").textContent = Math.round(k / (96 / 25.4) * 100) + "%";
+  }
+  function info() {
+    const { W, H } = pagina(), fora = E.formas.filter(foraDaMargem).length;
+    $d("#dz-info").innerHTML = "Folha " + uFmt(W) + " × " + uFmt(H) + " " + un() + " · margem " + uTxt(margem()) + " · <b>" + E.formas.length + (E.formas.length === 1 ? " peça" : " peças") + "</b>" +
+      (fora ? ' · <span class="dz-alerta">' + fora + (fora === 1 ? " fora" : " fora") + " da margem</span>" : "");
+  }
+  function cabem(w, h, gap) {
+    const { W, H } = pagina(), m = margem(), uw = W - 2 * m, uh = H - 2 * m;
+    const cols = Math.max(0, Math.floor((uw + gap + 1e-6) / (w + gap))), lin = Math.max(0, Math.floor((uh + gap + 1e-6) / (h + gap)));
+    return { cols, lin, total: cols * lin };
+  }
+  function props() {
+    const p = $d("#dz-prop"), s = sel && forma(sel);
+    const temSel = !!s;
+    ["dz-dup", "dz-montar", "dz-del"].forEach(id => $d("#" + id).disabled = !temSel);
+    $d("#dz-desf").disabled = !hist.length; $d("#dz-ref").disabled = !futuro.length;
+    if (!s) {
+      p.innerHTML = '<h3>Como usar</h3><ol class="dz-ajuda"><li>Escolha o <b>papel</b> e a orientação lá em cima.</li><li>Toque em <b>+ Quadrado</b> ou <b>+ Círculo</b> e digite a largura e a altura em mm.</li>' +
+        '<li>Toque em <b>Colocar arte</b> para pôr a imagem dentro da peça (ou deixe em branco).</li><li>Use <b>Montar na página</b> para repetir a peça quantas vezes couber, sem passar da margem (linha laranja).</li><li>No fim, <b>Exportar PDF</b> (RGB, no tamanho real).</li></ol>' +
+        '<p class="dz-dica">Arraste as peças com o dedo ou o mouse. No teclado: setas movem 1 mm (Shift = 10 mm), Ctrl+D duplica, Delete apaga, Ctrl+Z desfaz.</p>';
+      return;
+    }
+    const a = s.arte && artes[s.arte];
+    const c = cabem(s.w, s.h, 2);
+    const mesmos = E.formas.filter(f => f.grupo === s.grupo).length;
+    p.innerHTML = '<h3>' + (s.tipo === "cir" ? "Círculo" : "Quadrado / retângulo") + '</h3>' +
+      '<div class="dz-seg" role="radiogroup" aria-label="Forma"><button type="button" data-tipo="ret" class="' + (s.tipo === "ret" ? "on" : "") + '">▢ Quadrado</button><button type="button" data-tipo="cir" class="' + (s.tipo === "cir" ? "on" : "") + '">◯ Círculo</button></div>' +
+      '<div class="dz-g2"><label class="dz-f"><span>Largura (' + un() + ')</span><input type="text" inputmode="decimal" data-p="w" value="' + uFmt(s.w) + '"></label>' +
+      '<label class="dz-f"><span>Altura (' + un() + ')</span><input type="text" inputmode="decimal" data-p="h" value="' + uFmt(s.h) + '"></label></div>' +
+      '<label class="dz-ck"><input type="checkbox" data-p="trava"' + (s.trava ? " checked" : "") + '> Manter a proporção</label>' +
+      '<div class="dz-g2"><label class="dz-f"><span>Posição X (' + un() + ')</span><input type="text" inputmode="decimal" data-p="x" value="' + uFmt(s.x) + '"></label>' +
+      '<label class="dz-f"><span>Posição Y (' + un() + ')</span><input type="text" inputmode="decimal" data-p="y" value="' + uFmt(s.y) + '"></label></div>' +
+      '<button type="button" class="dz-bt mini" data-acao="centro">Centralizar na folha</button>' +
+      (foraDaMargem(s) ? '<p class="dz-alerta">Esta peça passa da margem de impressão.</p>' : "") +
+      '<h4>Arte</h4>' +
+      (a ? '<div class="dz-arte"><img src="' + a.src + '" alt=""><div><b>' + escapa(a.nome || "arte") + '</b><small>' + a.w + ' × ' + a.h + ' px · ~' + Math.round(Math.min(a.w / (s.w / 25.4), a.h / (s.h / 25.4))) + ' dpi neste tamanho</small></div></div>' +
+        '<div class="dz-seg"><button type="button" data-ajuste="preencher" class="' + (s.ajuste !== "caber" ? "on" : "") + '">Preencher (corta sobras)</button><button type="button" data-ajuste="caber" class="' + (s.ajuste === "caber" ? "on" : "") + '">Caber inteira</button></div>' +
+        '<div class="dz-ajarte"><b class="dz-ajt">Ajustar a arte dentro da peça</b>' +
+          '<div class="dz-g2"><label class="dz-f"><span>Largura da arte (' + un() + ')</span><input type="text" inputmode="decimal" data-p="aw" value="' + uFmt(artePos(s, a).w) + '"></label>' +
+          '<label class="dz-f"><span>Altura da arte (' + un() + ')</span><input type="text" inputmode="decimal" data-p="ah" value="' + uFmt(artePos(s, a).h) + '"></label></div>' +
+          '<label class="dz-ck"><input type="checkbox" data-p="atrava"' + (s.atrava !== false ? " checked" : "") + '> Manter a proporção da arte</label>' +
+          '<button type="button" class="dz-bt mini" data-acao="artepeca" title="A arte fica exatamente do tamanho da peça (pode esticar)">Arte do mesmo tamanho da peça</button>' +
+          '<label class="dz-zoomarte"><span>Zoom</span><input type="range" min="20" max="500" step="1" data-p="zoom" value="' + Math.round((s.zoom || 1) * 100) + '" aria-label="Zoom da arte"><b id="dz-zoomv">' + Math.round((s.zoom || 1) * 100) + '%</b></label>' +
+          '<div class="dz-setas" role="group" aria-label="Mover a arte"><span></span><button type="button" data-mv="0,-1" aria-label="Arte para cima">↑</button><span></span><button type="button" data-mv="-1,0" aria-label="Arte para a esquerda">←</button><button type="button" data-acao="centroarte" title="Volta ao centro e zoom 100%">Centro</button><button type="button" data-mv="1,0" aria-label="Arte para a direita">→</button><span></span><button type="button" data-mv="0,1" aria-label="Arte para baixo">↓</button><span></span></div>' +
+          '<button type="button" class="dz-bt mini' + (modoArte ? " ativo" : "") + '" data-acao="modoarte">' + (modoArte ? "✓ Arrastando a arte · toque para terminar" : "✋ Arrastar a arte com o dedo/mouse") + '</button>' +
+          (E.formas.filter(f => f.grupo === s.grupo && f.arte === s.arte).length > 1 ? '<button type="button" class="dz-bt mini" data-acao="ajustetodas">Usar este ajuste nas cópias iguais</button>' : "") + '</div>' +
+        '<div class="dz-g2"><button type="button" class="dz-bt" data-acao="arte">Trocar arte</button><button type="button" class="dz-bt" data-acao="semarte">Deixar em branco</button></div>' +
+        (mesmos > 1 ? '<button type="button" class="dz-bt mini" data-acao="artetodas">Usar esta arte nas ' + mesmos + ' cópias</button>' : "")
+        : '<p class="dz-dica">Peça em branco.</p><button type="button" class="dz-bt pri" data-acao="arte">Colocar arte</button>') +
+      '<h4>Contorno</h4><select data-p="contorno" aria-label="Contorno">' + CONTORNOS.map(x => '<option value="' + x[0] + '"' + (x[0] === (s.contorno || "nenhum") ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
+      '<h4>Repetir</h4><p class="dz-dica">Com ' + uTxt(2) + ' entre as peças, cabem <b>' + c.total + '</b> desta na folha (' + c.cols + ' × ' + c.lin + ').' + (mesmos > 1 ? ' Agora há ' + mesmos + ' iguais.' : "") + '</p>' +
+      '<div class="dz-g2"><button type="button" class="dz-bt" data-acao="dup">Duplicar</button><button type="button" class="dz-bt pri" data-acao="montar">Montar na página</button></div>' +
+      '<button type="button" class="dz-bt perigo mini" data-acao="del">Excluir peça</button>';
+  }
+  function tudo() {
+    const p = PAPEIS.find(x => x[0] === E.papel) || PAPEIS[1];
+    $d("#dz-papel").value = p[0];
+    $d("#dz-pers").hidden = p[0] !== "pers";
+    if (p[0] === "pers") { $d("#dz-pw").value = uFmt(E.pw); $d("#dz-ph").value = uFmt(E.ph); }
+    document.querySelectorAll("#dz-unid button").forEach(b => { b.classList.toggle("on", b.dataset.u === un()); b.setAttribute("aria-pressed", String(b.dataset.u === un())); });
+    document.querySelectorAll(".dz-un").forEach(x => x.textContent = un());
+    document.querySelectorAll("#dz-orient button").forEach(b => { b.classList.toggle("on", b.dataset.o === E.orient); b.setAttribute("aria-pressed", String(b.dataset.o === E.orient)); });
+    $d("#dz-margem").value = uFmt(margem());
+    desenhar(); info(); props();
+  }
+
+  /* ---------- peças ---------- */
+  function nova(tipo, quieto) {
+    const { W, H } = pagina(), m = margem();
+    const t = Math.max(10, Math.min(50, Math.floor(Math.min(W, H) / 4)));
+    let x = m + 5, y = m + 5;
+    while (E.formas.some(f => Math.abs(f.x - x) < 0.5 && Math.abs(f.y - y) < 0.5) && y + t < H - m) { x += 5; y += 5; }
+    marca();
+    const f = { id: uid(), tipo, x, y, w: t, h: t, trava: true, ajuste: "preencher", contorno: "nenhum", arte: null, grupo: uid() };
+    E.formas.push(f); sel = f.id; tudo(); salvar();
+    if (!quieto) setTimeout(() => { const i = $d('#dz-prop [data-p="w"]'); if (i) { i.focus(); i.select(); } }, 30);
+  }
+  function duplicar() {
+    const s = sel && forma(sel); if (!s) return;
+    const { W, H } = pagina(), m = margem(), gap = 2;
+    marca();
+    const c = Object.assign({}, s, { id: uid() });
+    /* procura o primeiro lugar livre (à direita, depois embaixo) dentro da margem */
+    const livre = (x, y) => x + c.w <= W - m + 0.01 && y + c.h <= H - m + 0.01 && !E.formas.some(f => x < f.x + f.w + gap - 0.01 && x + c.w + gap - 0.01 > f.x && y < f.y + f.h + gap - 0.01 && y + c.h + gap - 0.01 > f.y);
+    let achou = false;
+    for (let y = s.y; y + c.h <= H - m + 0.01 && !achou; y += c.h + gap) {
+      for (let x = y === s.y ? s.x + s.w + gap : m; x + c.w <= W - m + 0.01; x += c.w + gap) { if (livre(x, y)) { c.x = r1(x); c.y = r1(y); achou = true; break; } }
+    }
+    if (!achou) { c.x = s.x + 5; c.y = s.y + 5; say("Não tem mais espaço livre dentro da margem: a cópia ficou por cima.", "info"); }
+    E.formas.push(c); sel = c.id; tudo(); salvar();
+  }
+  async function excluir() {
+    const s = sel && forma(sel); if (!s) return;
+    marca(); E.formas = E.formas.filter(f => f !== s); sel = null; tudo(); salvar();
+  }
+  function modalMontar() {
+    const s = sel && forma(sel); if (!s) return;
+    abrirOx({
+      titulo: "Montar na página",
+      html: '<div class="ox-card"><p class="ox-tot" style="margin:0">Peça de <b>' + uFmt(s.w) + ' × ' + uFmt(s.h) + ' ' + un() + '</b>' + (s.arte ? " com a arte" : " em branco") + '. As cópias ficam todas dentro da margem.</p>' +
+        '<div class="ox-g2"><label class="ox-f"><span>Espaço entre as peças (' + un() + ')</span><input type="text" id="dzm-gap" inputmode="decimal" value="' + uFmt(2) + '"></label>' +
+        '<label class="ox-f"><span>Quantidade</span><input type="text" id="dzm-qtd" inputmode="numeric" data-foco></label></div>' +
+        '<label class="ox-ck2"><input type="checkbox" id="dzm-centro" checked> Centralizar o bloco na folha</label>' +
+        '<label class="ox-ck2"><input type="checkbox" id="dzm-girar"> Testar girada (troca largura e altura) se couber mais</label>' +
+        '<p class="ox-tot" id="dzm-res"></p></div>',
+      montar: () => {
+        const calc = () => {
+          const gap = Math.max(0, uLer($d("#dzm-gap").value) || 0);
+          let c = cabem(s.w, s.h, gap), gira = false;
+          if ($d("#dzm-girar").checked && s.w !== s.h) { const c2 = cabem(s.h, s.w, gap); if (c2.total > c.total) { c = c2; gira = true; } }
+          return { gap, c, gira };
+        };
+        const pinta = (primeira) => {
+          const { c, gira } = calc();
+          if (primeira || !$d("#dzm-qtd").value.trim() || +$d("#dzm-qtd").value > c.total) $d("#dzm-qtd").value = c.total;
+          $d("#dzm-res").innerHTML = c.total ? "Cabem até <b>" + c.total + "</b> (" + c.cols + " colunas × " + c.lin + " linhas)" + (gira ? " com a peça girada" : "") + "." : '<span style="color:#e5484d">A peça não cabe dentro da margem. Diminua o tamanho ou a margem.</span>';
+        };
+        ["dzm-gap"].forEach(id => $d("#" + id).addEventListener("input", () => pinta(false)));
+        $d("#dzm-girar").addEventListener("change", () => pinta(true));
+        pinta(true);
+        $d("#ox-ok").textContent = "Montar";
+        oxAt._calc = calc;
+      },
+      pronto: () => {
+        const { gap, c, gira } = oxAt._calc();
+        const n = Math.min(c.total, Math.max(0, parseInt($d("#dzm-qtd").value, 10) || 0));
+        if (!n) { say(c.total ? "Digite quantas peças quer." : "A peça não cabe dentro da margem.", "err"); return false; }
+        const { W, H } = pagina(), m = margem();
+        const w = gira ? s.h : s.w, h = gira ? s.w : s.h;
+        const cols = Math.min(c.cols, n), lin = Math.ceil(n / c.cols);
+        const bw = cols * w + (cols - 1) * gap, bh = lin * h + (lin - 1) * gap;
+        const x0 = $d("#dzm-centro").checked ? (W - bw) / 2 : m, y0 = $d("#dzm-centro").checked ? (H - bh) / 2 : m;
+        marca();
+        E.formas = E.formas.filter(f => f.grupo !== s.grupo);
+        let primeiro = null;
+        for (let i = 0; i < n; i++) {
+          const col = i % c.cols, li = Math.floor(i / c.cols);
+          const f = Object.assign({}, s, { id: i === 0 ? s.id : uid(), w, h, x: r1(x0 + col * (w + gap)), y: r1(y0 + li * (h + gap)) });
+          E.formas.push(f); if (!primeiro) primeiro = f;
+        }
+        sel = primeiro.id; tudo(); salvar();
+        say(n + (n === 1 ? " peça montada" : " peças montadas") + " na folha.", "ok");
+      }
+    });
+  }
+
+  /* ---------- propriedades ---------- */
+  function mudouProp(e) {
+    const s = sel && forma(sel), k = e.target.dataset.p; if (!s || !k) return;
+    if (k === "aw" || k === "ah" || k === "atrava") {
+      const a = s.arte && artes[s.arte]; if (!a) return;
+      marca();
+      if (k === "atrava") { s.atrava = e.target.checked; tudo(); salvar(); return; }
+      const v = uLer(e.target.value), ap = artePos(s, a);
+      if (!(v >= 0.5)) { say("Valor inválido.", "err"); hist.pop(); props(); return; }
+      const fat = v / (k === "aw" ? ap.w : ap.h);
+      if (s.atrava !== false) s.zoom = (s.zoom || 1) * fat;
+      else if (k === "aw") s.asx = (s.asx || 1) * fat; else s.asy = (s.asy || 1) * fat;
+      tudo(); salvar(); return;
+    }
+    if (k === "zoom") { if (!arteMarcado) marca(); arteMarcado = false; s.zoom = Math.max(0.2, Math.min(5, +e.target.value / 100)); tudo(); salvar(); return; }
+    marca();
+    if (k === "trava") s.trava = e.target.checked;
+    else if (k === "contorno") s.contorno = e.target.value;
+    else {
+      const v = uLer(e.target.value);
+      if (!isFinite(v) || ((k === "w" || k === "h") && v < 1)) { say("Valor inválido.", "err"); hist.pop(); props(); return; }
+      if (k === "w") { if (s.trava) s.h = r1(s.h * v / s.w); s.w = r1(v); }
+      else if (k === "h") { if (s.trava) s.w = r1(s.w * v / s.h); s.h = r1(v); }
+      else s[k] = r1(v);
+      if (s.tipo === "cir" && s.trava && (k === "w" || k === "h") && Math.abs(s.w - s.h) < 0.05) s.h = s.w;
+    }
+    tudo(); salvar();
+  }
+  async function cliqueProp(e) {
+    const s = sel && forma(sel); if (!s) return;
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tipo) { if (s.tipo !== b.dataset.tipo) { marca(); E.formas.filter(f => f.grupo === s.grupo).forEach(f => f.tipo = b.dataset.tipo); tudo(); salvar(); } return; }
+    if (b.dataset.mv) { const [mx, my] = b.dataset.mv.split(",").map(Number); marca(); s.adx = r1((s.adx || 0) + mx); s.ady = r1((s.ady || 0) + my); tudo(); salvar(); return; }
+    if (b.dataset.ajuste) { marca(); E.formas.filter(f => f.grupo === s.grupo && f.arte === s.arte).forEach(f => f.ajuste = b.dataset.ajuste); tudo(); salvar(); return; }
+    const a = b.dataset.acao;
+    if (a === "arte") $d("#dz-file").click();
+    else if (a === "centroarte") { marca(); s.adx = 0; s.ady = 0; s.zoom = 1; s.asx = 1; s.asy = 1; tudo(); salvar(); }
+    else if (a === "artepeca") {
+      const ar = s.arte && artes[s.arte]; if (!ar) return;
+      marca(); s.zoom = 1; s.asx = 1; s.asy = 1; s.adx = 0; s.ady = 0;
+      const ap = artePos(s, ar); s.asx = s.w / ap.w; s.asy = s.h / ap.h; s.atrava = false;
+      tudo(); salvar(); say("A arte ficou do tamanho da peça.", "ok");
+    }
+    else if (a === "modoarte") { modoArte = !modoArte; tudo(); if (modoArte) say("Arraste dentro da peça para mover a arte; a roda do mouse dá zoom.", "info"); }
+    else if (a === "ajustetodas") { marca(); E.formas.filter(f => f.grupo === s.grupo && f.arte === s.arte).forEach(f => { f.zoom = s.zoom; f.asx = s.asx; f.asy = s.asy; f.atrava = s.atrava; f.adx = s.adx; f.ady = s.ady; f.ajuste = s.ajuste; }); tudo(); salvar(); say("Ajuste aplicado nas cópias.", "ok"); }
+    else if (a === "semarte") { marca(); s.arte = null; tudo(); salvar(); }
+    else if (a === "artetodas") { marca(); E.formas.filter(f => f.grupo === s.grupo).forEach(f => { f.arte = s.arte; f.ajuste = s.ajuste; }); tudo(); salvar(); say("Arte aplicada em todas as cópias.", "ok"); }
+    else if (a === "centro") { const { W, H } = pagina(); marca(); s.x = r1((W - s.w) / 2); s.y = r1((H - s.h) / 2); tudo(); salvar(); }
+    else if (a === "dup") duplicar();
+    else if (a === "montar") modalMontar();
+    else if (a === "del") excluir();
+  }
+  async function colocarArte(file) {
+    const s = sel && forma(sel); if (!s) return;
+    if (!/^image\//.test(file.type)) { say("Use uma imagem (JPG, PNG, WEBP ou SVG). Para PDF ou CDR, exporte como PNG/JPG antes.", "err"); return; }
+    if (file.size > 40 * 1024 * 1024) { say("Imagem muito grande (máx. 40 MB).", "err"); return; }
+    say("Carregando a arte…");
+    try {
+      const src = await new Promise((ok, falha) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = falha; r.readAsDataURL(file); });
+      const dim = await new Promise((ok, falha) => { const im = new Image(); im.onload = () => ok({ w: im.naturalWidth || 1000, h: im.naturalHeight || 1000 }); im.onerror = falha; im.src = src; });
+      const id = "a" + uid();
+      artes[id] = { src, w: dim.w, h: dim.h, nome: file.name || "arte" };
+      marca();
+      const antes = s.arte;
+      /* se as cópias usavam a mesma arte (ou nenhuma), todas recebem a nova */
+      const copias = E.formas.filter(f => f.grupo === s.grupo && f.arte === antes);
+      copias.forEach(f => f.arte = id);
+      tudo(); salvar();
+      say(copias.length > 1 ? "Arte colocada nas " + copias.length + " peças iguais." : "Arte colocada.", "ok");
+    } catch (e) { say("Não consegui abrir essa imagem.", "err"); }
+  }
+
+  /* ---------- arrastar e redimensionar ---------- */
+  let arr = null;
+  function ptMm(ev) { const svg = $d("#dz-svg"), pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); return { x: p.x, y: p.y }; }
+  function apertar(ev) {
+    const alca = ev.target.closest("[data-alca]"), g = ev.target.closest("[data-id]");
+    if (!alca && !g) return;
+    ev.preventDefault();
+    if (g && !alca) { sel = g.dataset.id; }
+    const s = forma(sel); if (!s) return;
+    const p = ptMm(ev);
+    arr = { modo: alca ? "tam" : modoArte && s.arte ? "arte" : "mover", x0: p.x, y0: p.y, f0: Object.assign({}, s), foto: foto(), mexeu: false };
+    $d("#dz-svg").setPointerCapture(ev.pointerId);
+    desenhar(); props();
+    const mover = e => {
+      if (!arr) return;
+      const q = ptMm(e), dx = q.x - arr.x0, dy = q.y - arr.y0;
+      if (!arr.mexeu && Math.abs(dx) + Math.abs(dy) < 0.4) return;
+      arr.mexeu = true;
+      const { W, H } = pagina(), m = margem(), f = forma(sel); if (!f) return;
+      if (arr.modo === "arte") { f.adx = r1((arr.f0.adx || 0) + dx); f.ady = r1((arr.f0.ady || 0) + dy); }
+      else if (arr.modo === "mover") {
+        let nx = arr.f0.x + dx, ny = arr.f0.y + dy;
+        /* gruda na margem e nas outras peças (1,5 mm) */
+        const im = 1.5 * Math.max(1, 3 / escala());
+        const xs = [m, W - m - f.w], ys = [m, H - m - f.h];
+        E.formas.forEach(o => { if (o.id === f.id) return; xs.push(o.x, o.x + o.w + 2, o.x - f.w - 2); ys.push(o.y, o.y + o.h + 2, o.y - f.h - 2); });
+        xs.forEach(v => { if (Math.abs(nx - v) < im) nx = v; }); ys.forEach(v => { if (Math.abs(ny - v) < im) ny = v; });
+        f.x = r1(nx); f.y = r1(ny);
+      } else {
+        let nw = Math.max(2, arr.f0.w + dx), nh = Math.max(2, arr.f0.h + dy);
+        if (f.trava) { const k = Math.max(nw / arr.f0.w, nh / arr.f0.h); nw = arr.f0.w * k; nh = arr.f0.h * k; }
+        f.w = r1(nw); f.h = r1(nh);
+      }
+      desenhar();
+    };
+    const soltar = () => {
+      $d("#dz-svg").removeEventListener("pointermove", mover); $d("#dz-svg").removeEventListener("pointerup", soltar); $d("#dz-svg").removeEventListener("pointercancel", soltar);
+      if (arr && arr.mexeu) { hist.push(arr.foto); futuro = []; salvar(); }
+      arr = null; info(); props();
+    };
+    $d("#dz-svg").addEventListener("pointermove", mover); $d("#dz-svg").addEventListener("pointerup", soltar); $d("#dz-svg").addEventListener("pointercancel", soltar);
+  }
+  function teclas(e) {
+    if ($d("#view-des").hidden || !$d("#ox-modal").hidden || !$d("#conf-modal").hidden) return;
+    if (e.target.closest && e.target.closest("input,textarea,select")) return;
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? refazer() : desfazer(); return; }
+    if (ctrl && e.key.toLowerCase() === "y") { e.preventDefault(); refazer(); return; }
+    const s = sel && forma(sel); if (!s) return;
+    if (ctrl && e.key.toLowerCase() === "d") { e.preventDefault(); duplicar(); return; }
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); excluir(); return; }
+    if (e.key === "Escape") { if (modoArte) { modoArte = false; tudo(); return; } sel = null; tudo(); return; }
+    const d = e.shiftKey ? 10 : 1;
+    const mv = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[e.key];
+    if (mv && modoArte && s.arte) { e.preventDefault(); marca(); s.adx = r1((s.adx || 0) + mv[0]); s.ady = r1((s.ady || 0) + mv[1]); tudo(); salvar(); return; }
+    if (mv) { e.preventDefault(); marca(); s.x = r1(s.x + mv[0]); s.y = r1(s.y + mv[1]); tudo(); salvar(); }
+  }
+
+  /* ---------- PDF (RGB, tamanho real, vetorial + imagens sem perda) ---------- */
+  const b64bytes = b64 => { const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; };
+  function infoJpeg(a) {
+    let i = 2;
+    while (i < a.length) {
+      if (a[i] !== 0xFF) { i++; continue; }
+      const m = a[i + 1], len = (a[i + 2] << 8) | a[i + 3];
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { h: (a[i + 5] << 8) | a[i + 6], w: (a[i + 7] << 8) | a[i + 8], comp: a[i + 9], prog: m === 0xC2 };
+      i += 2 + len;
+    }
+    return null;
+  }
+  async function zlib(bytes) {
+    const cs = new CompressionStream("deflate"), w = cs.writable.getWriter();
+    w.write(bytes); w.close();
+    return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+  }
+  async function imagemPdf(a) {
+    /* JPEG colorido: vai do jeito que está, sem recomprimir */
+    const m = /^data:image\/jpe?g;base64,(.*)$/i.exec(a.src);
+    if (m) { const bytes = b64bytes(m[1]), inf = infoJpeg(bytes); if (inf && inf.comp === 3) return { w: inf.w, h: inf.h, filtro: "DCTDecode", dados: bytes }; }
+    const im = await new Promise((ok, falha) => { const x = new Image(); x.onload = () => ok(x); x.onerror = falha; x.src = a.src; });
+    let w = im.naturalWidth || a.w, h = im.naturalHeight || a.h;
+    const ehSvg = /^data:image\/svg/i.test(a.src);
+    const alvo = ehSvg ? 3000 : 6000, k = Math.min(1, alvo / Math.max(w, h), ehSvg ? 99 : 1);
+    if (ehSvg) { const k2 = alvo / Math.max(w, h); w = Math.round(w * k2); h = Math.round(h * k2); } else { w = Math.round(w * k); h = Math.round(h * k); }
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const g = cv.getContext("2d"); g.drawImage(im, 0, 0, w, h);
+    if (typeof CompressionStream === "function") {
+      const px = g.getImageData(0, 0, w, h).data, rgb = new Uint8Array(w * h * 3), al = new Uint8Array(w * h);
+      let temAlfa = false;
+      for (let i = 0, j = 0, t = 0; i < px.length; i += 4, j += 3, t++) { rgb[j] = px[i]; rgb[j + 1] = px[i + 1]; rgb[j + 2] = px[i + 2]; al[t] = px[i + 3]; if (px[i + 3] !== 255) temAlfa = true; }
+      return { w, h, filtro: "FlateDecode", dados: await zlib(rgb), mascara: temAlfa ? await zlib(al) : null };
+    }
+    const fundo = document.createElement("canvas"); fundo.width = w; fundo.height = h;
+    const fg = fundo.getContext("2d"); fg.fillStyle = "#fff"; fg.fillRect(0, 0, w, h); fg.drawImage(cv, 0, 0);
+    return { w, h, filtro: "DCTDecode", dados: b64bytes(fundo.toDataURL("image/jpeg", 0.95).split(",")[1]) };
+  }
+  async function montarPdf(lista, W, H) {
+    lista = lista || E.formas; if (!W) { const pg = pagina(); W = pg.W; H = pg.H; }
+    const MM = 72 / 25.4, Wp = W * MM, Hp = H * MM;
+    const n = v => (Math.round(v * 1000) / 1000).toString();
+    const enc = new TextEncoder();
+    const objs = []; /* cada um: array de partes (string ou Uint8Array) */
+    const novoObj = partes => { objs.push(partes); return objs.length; };
+    const catalogo = novoObj(null), paginas = novoObj(null);
+    const imgsUsadas = [...new Set(lista.map(f => f.arte).filter(id => id && artes[id]))];
+    const nomes = {};
+    for (let i = 0; i < imgsUsadas.length; i++) {
+      const im = await imagemPdf(artes[imgsUsadas[i]]);
+      let sm = "";
+      if (im.mascara) {
+        const smId = novoObj(["<< /Type /XObject /Subtype /Image /Width " + im.w + " /Height " + im.h + " /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length " + im.mascara.length + " >>\nstream\n", im.mascara, "\nendstream"]);
+        sm = " /SMask " + smId + " 0 R";
+      }
+      const id = novoObj(["<< /Type /XObject /Subtype /Image /Width " + im.w + " /Height " + im.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /" + im.filtro + sm + " /Length " + im.dados.length + " >>\nstream\n", im.dados, "\nendstream"]);
+      nomes[imgsUsadas[i]] = { nome: "Im" + (i + 1), obj: id, w: im.w, h: im.h };
+    }
+    const caminho = f => {
+      const x = f.x * MM, y = Hp - (f.y + f.h) * MM, w = f.w * MM, h = f.h * MM;
+      if (f.tipo !== "cir") return n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re\n";
+      const cx = x + w / 2, cy = y + h / 2, rx = w / 2, ry = h / 2, k = 0.5522847498;
+      return n(cx + rx) + " " + n(cy) + " m\n" +
+        n(cx + rx) + " " + n(cy + k * ry) + " " + n(cx + k * rx) + " " + n(cy + ry) + " " + n(cx) + " " + n(cy + ry) + " c\n" +
+        n(cx - k * rx) + " " + n(cy + ry) + " " + n(cx - rx) + " " + n(cy + k * ry) + " " + n(cx - rx) + " " + n(cy) + " c\n" +
+        n(cx - rx) + " " + n(cy - k * ry) + " " + n(cx - k * rx) + " " + n(cy - ry) + " " + n(cx) + " " + n(cy - ry) + " c\n" +
+        n(cx + k * rx) + " " + n(cy - ry) + " " + n(cx + rx) + " " + n(cy - k * ry) + " " + n(cx + rx) + " " + n(cy) + " c\nh\n";
+    };
+    let cs = "";
+    lista.forEach(f => {
+      const a = f.arte && nomes[f.arte];
+      if (a) {
+        const ap = artePos(f, artes[f.arte]), dw = ap.w, dh = ap.h, dx = ap.x, dy = ap.y;
+        cs += "q\n" + caminho(f) + "W n\n" + n(dw * MM) + " 0 0 " + n(dh * MM) + " " + n(dx * MM) + " " + n(Hp - (dy + dh) * MM) + " cm\n/" + a.nome + " Do\nQ\n";
+      }
+      const c = CONTORNOS.find(x => x[0] === f.contorno);
+      if (c && c[2]) cs += "q\n" + c[2].map(v => n(v / 255)).join(" ") + " RG\n0.5 w\n" + caminho(f) + "S\nQ\n";
+      else if (!a) cs += "q\n0.6 0.6 0.6 RG\n0.25 w\n" + caminho(f) + "S\nQ\n";   /* peça em branco: sai o contorno fino para servir de gabarito */
+    });
+    const conteudo = enc.encode(cs || "q\nQ\n");
+    const contId = novoObj(["<< /Length " + conteudo.length + " >>\nstream\n", conteudo, "\nendstream"]);
+    const xo = Object.values(nomes).map(a => "/" + a.nome + " " + a.obj + " 0 R").join(" ");
+    const pagId = novoObj(["<< /Type /Page /Parent " + paginas + " 0 R /MediaBox [0 0 " + n(Wp) + " " + n(Hp) + "] /TrimBox [0 0 " + n(Wp) + " " + n(Hp) + "] /CropBox [0 0 " + n(Wp) + " " + n(Hp) + "] /Rotate 0 /Resources << /ProcSet [/PDF /ImageC]" + (xo ? " /XObject << " + xo + " >>" : "") + " >> /Contents " + contId + " 0 R >>"]);
+    const infoId = novoObj(["<< /Producer (Painel Amazonia Grafica) /Creator (Painel Amazonia Grafica) /Title (Design) >>"]);
+    objs[catalogo - 1] = ["<< /Type /Catalog /Pages " + paginas + " 0 R >>"];
+    objs[paginas - 1] = ["<< /Type /Pages /Kids [" + pagId + " 0 R] /Count 1 >>"];
+    const partes = [new Uint8Array([37, 80, 68, 70, 45, 49, 46, 52, 10, 37, 226, 227, 207, 211, 10])];   /* %PDF-1.4 + linha binária */
+    let pos = partes[0].length; const offs = [];
+    objs.forEach((o, i) => {
+      offs.push(pos);
+      const pp = [enc.encode((i + 1) + " 0 obj\n")].concat(o.map(x => typeof x === "string" ? enc.encode(x) : x), [enc.encode("\nendobj\n")]);
+      pp.forEach(x => { partes.push(x); pos += x.length; });
+    });
+    const xref = "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n" + offs.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") +
+      "trailer\n<< /Size " + (objs.length + 1) + " /Root " + catalogo + " 0 R /Info " + infoId + " 0 R >>\nstartxref\n" + pos + "\n%%EOF\n";
+    partes.push(enc.encode(xref));
+    return new Blob(partes, { type: "application/pdf" });
+  }
+  /* ---------- PNG / JPEG ---------- */
+  const imgCache = {};
+  const carregaImg = src => imgCache[src] || (imgCache[src] = new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = src; }));
+  let crcT = null;
+  function crc32(b) { if (!crcT) { crcT = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crcT[n] = c >>> 0; } } let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  /* grava o DPI no arquivo para o Corel/Photoshop abrir no tamanho certo */
+  async function comDpi(blob, tipo, dpi) {
+    const a = new Uint8Array(await blob.arrayBuffer());
+    if (tipo === "png") {
+      const ppm = Math.round(dpi / 0.0254), ch = new Uint8Array(21), dv = new DataView(ch.buffer);
+      dv.setUint32(0, 9); ch.set([112, 72, 89, 115], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); ch[16] = 1;
+      dv.setUint32(17, crc32(ch.subarray(4, 17)));
+      const out = new Uint8Array(a.length + 21); out.set(a.subarray(0, 33)); out.set(ch, 33); out.set(a.subarray(33), 54);
+      return new Blob([out], { type: "image/png" });
+    }
+    if (a[2] === 0xFF && a[3] === 0xE0 && a[6] === 0x4A && a[7] === 0x46) { a[13] = 1; a[14] = dpi >> 8; a[15] = dpi & 255; a[16] = dpi >> 8; a[17] = dpi & 255; }
+    return new Blob([a], { type: "image/jpeg" });
+  }
+  async function montarImagem(lista, W, H, dpi, tipo, transparente) {
+    const MAXPX = 16e6;
+    let d = dpi; const px = v => v / 25.4 * d;
+    while (px(W) * px(H) > MAXPX || px(W) > 16000 || px(H) > 16000) d = Math.floor(d * 0.9);
+    const cw = Math.max(1, Math.round(px(W))), chh = Math.max(1, Math.round(px(H)));
+    const cv = document.createElement("canvas"); cv.width = cw; cv.height = chh;
+    const g = cv.getContext("2d"), k = cw / W;
+    if (!(tipo === "png" && transparente)) { g.fillStyle = "#fff"; g.fillRect(0, 0, cw, chh); }
+    const caminho = f => { g.beginPath(); if (f.tipo === "cir") g.ellipse((f.x + f.w / 2) * k, (f.y + f.h / 2) * k, f.w / 2 * k, f.h / 2 * k, 0, 0, Math.PI * 2); else g.rect(f.x * k, f.y * k, f.w * k, f.h * k); };
+    for (const f of lista) {
+      const a = f.arte && artes[f.arte];
+      if (a) {
+        const im = await carregaImg(a.src), ap = artePos(f, a);
+        g.save(); caminho(f); g.clip(); g.imageSmoothingQuality = "high"; g.drawImage(im, ap.x * k, ap.y * k, ap.w * k, ap.h * k); g.restore();
+      }
+      const c = CONTORNOS.find(x => x[0] === f.contorno);
+      if ((c && c[2]) || !a) { g.save(); caminho(f); g.strokeStyle = c && c[2] ? "rgb(" + c[2].join(",") + ")" : "#999"; g.lineWidth = Math.max(1, (c && c[2] ? 0.5 : 0.25) / 72 * d); g.stroke(); g.restore(); }
+    }
+    const blob = await new Promise(ok => cv.toBlob(ok, tipo === "png" ? "image/png" : "image/jpeg", 0.95));
+    return { blob: await comDpi(blob, tipo, d), dpi: d, w: cw, h: chh };
+  }
+  /* ---------- exportar: folha inteira ou só a peça selecionada ---------- */
+  function exportar() {
+    if (!E.formas.length) { say("Coloque pelo menos uma peça na folha.", "err"); return; }
+    const s = sel && forma(sel);
+    let oque = "folha", fmt = "pdf";
+    abrirOx({
+      titulo: "Exportar",
+      html: '<div class="ox-card"><span class="ox-f">O que exportar</span><div class="ox-seg dz-exp" id="dze-oque"><button type="button" data-v="folha">Folha inteira</button><button type="button" data-v="peca"' + (s ? "" : " disabled") + '>Só o adesivo selecionado</button></div>' +
+        (s ? "" : '<p class="ox-tot" style="margin:0">Para exportar um adesivo sozinho, toque nele na folha antes.</p>') +
+        '<span class="ox-f">Formato</span><div class="ox-seg dz-exp" id="dze-fmt"><button type="button" data-v="pdf">PDF (RGB)</button><button type="button" data-v="png">PNG</button><button type="button" data-v="jpg">JPEG</button></div>' +
+        '<div id="dze-ras"><label class="ox-f"><span>Resolução</span><select id="dze-dpi"><option value="150">150 dpi (leve)</option><option value="300" selected>300 dpi (impressão)</option><option value="600">600 dpi (máxima)</option></select></label>' +
+        '<label class="ox-ck2" id="dze-transp-w"><input type="checkbox" id="dze-transp" checked> Fundo transparente (fora da peça)</label></div>' +
+        '<p class="ox-tot" id="dze-res" style="margin:0"></p></div>',
+      montar: () => {
+        const pinta = () => {
+          document.querySelectorAll("#dze-oque button").forEach(b => b.classList.toggle("on", b.dataset.v === oque));
+          document.querySelectorAll("#dze-fmt button").forEach(b => b.classList.toggle("on", b.dataset.v === fmt));
+          $d("#dze-ras").hidden = fmt === "pdf"; $d("#dze-transp-w").hidden = fmt !== "png";
+          const { W, H } = oque === "peca" && s ? { W: s.w, H: s.h } : pagina();
+          const dpi = +$d("#dze-dpi").value;
+          $d("#dze-res").textContent = (oque === "peca" ? "Adesivo de " : "Folha de ") + uFmt(W) + " × " + uFmt(H) + " " + un() +
+            (fmt === "pdf" ? " · vetorial, tamanho real" : " · " + Math.round(W / 25.4 * dpi) + " × " + Math.round(H / 25.4 * dpi) + " px");
+          $d("#ox-ok").textContent = "Exportar";
+        };
+        document.querySelectorAll("#dze-oque button").forEach(b => b.addEventListener("click", () => { oque = b.dataset.v; pinta(); }));
+        document.querySelectorAll("#dze-fmt button").forEach(b => b.addEventListener("click", () => { fmt = b.dataset.v; pinta(); }));
+        $d("#dze-dpi").addEventListener("change", pinta);
+        pinta();
+      },
+      pronto: async () => {
+        let lista = E.formas, { W, H } = pagina();
+        if (oque === "peca" && s) { lista = [Object.assign({}, s, { x: 0, y: 0 })]; W = s.w; H = s.h; }
+        else {
+          const fora = E.formas.filter(foraDaMargem).length;
+          if (fora && !(await confirmar(fora + (fora === 1 ? " peça passa" : " peças passam") + " da margem de impressão e pode" + (fora === 1 ? "" : "m") + " sair cortada" + (fora === 1 ? "" : "s") + ".", { titulo: "Exportar mesmo assim?", sim: "Exportar", nao: "Voltar e arrumar", perigo: false }))) return false;
+        }
+        const bt = $d("#ox-ok"); bt.disabled = true; say(fmt === "pdf" ? "Montando o PDF…" : "Montando a imagem…");
+        try {
+          const p = PAPEIS.find(x => x[0] === E.papel) || PAPEIS[1];
+          const base = oque === "peca" ? "Adesivo " + mmFmt(W) + "x" + mmFmt(H) + "mm" : "Design " + (p[0] === "pers" ? mmFmt(W) + "x" + mmFmt(H) + "mm" : p[1].replace(/\s*\(.*\)/, "")) + " - " + E.formas.length + " pecas";
+          if (fmt === "pdf") await salvarLocal(await montarPdf(lista, W, H), base + " - " + iso(new Date()) + ".pdf");
+          else {
+            const r = await montarImagem(lista, W, H, +$d("#dze-dpi").value, fmt, $d("#dze-transp").checked);
+            if (r.dpi < +$d("#dze-dpi").value) say("A imagem ficou grande demais: saiu em " + r.dpi + " dpi.", "info");
+            await salvarLocal(r.blob, base + " - " + r.dpi + "dpi - " + iso(new Date()) + "." + (fmt === "png" ? "png" : "jpg"));
+          }
+        } catch (e) { console.error(e); say("Não consegui exportar: " + (e.message || e) + ".", "err"); bt.disabled = false; return false; }
+        bt.disabled = false;
+      }
+    });
+  }
+  window.dzMontarImagem = montarImagem;
+  window.dzMontarPdf = montarPdf;
+
+  window.desAoAbrir = async () => {
+    if (!carregado) {
+      carregado = true;
+      E = novoEstado(); montarTela();
+      try { const g = await arteLocal.get("__design__"); if (g && g.E && Array.isArray(g.E.formas)) { E = Object.assign(novoEstado(), g.E); artes = g.artes || {}; } } catch (e) {}
+    }
+    requestAnimationFrame(tudo);
+  };
+})();
+
 /* ================= ORÇAMENTO ================= */
 const EMPRESA = {
   nome: "AMAZÔNIA GRÁFICA LTDA",
@@ -5918,7 +6652,8 @@ const ICO_O = {
   anexo: OI('<path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/>'),
   linhas: OI('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>'),
   engr: OI('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),
-  info: OI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')
+  info: OI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+  pontos: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'
 };
 
 /* ---------- blocos de "Informações básicas" ---------- */
@@ -5941,7 +6676,7 @@ function htmlBloco(k, titulo) {
       ((it.detalhe || "").trim() ? '<small>' + escapa(it.detalhe.trim()) + '</small>' : "") +
       '<span>' + fmtQtd(parseReal(it.qtd)) + ' ' + escapa(it.unid || "und") + ' × ' + fmtReal(parseReal(it.preco)) + (parseReal(it.descv) ? ' · desconto ' + fmtReal(parseReal(it.descv)) : "") + '</span></div>' +
       '<b class="ob-item-v">' + fmtReal(valItem(it)) + '</b>' +
-      '<button type="button" class="ob-del" data-del="' + i + '" aria-label="Tirar ' + escapa(it.desc || "item") + '">' + ICO_O.lixo + '</button></div>').join("");
+      '<button type="button" class="ob-pontos" data-obmenu="' + i + '" aria-haspopup="menu" aria-expanded="false" aria-label="Opções de ' + escapa(it.desc || "item") + '">' + ICO_O.pontos + '</button></div>').join("");
     if (its.length > 1) corpo += '<div class="ob-sub"><span>Subtotal</span><b>' + fmtReal(k === "serv" ? t.subServ : t.subProd) + '</b></div>';
   } else if (k === "desc") {
     cheio = t.desc > 0 || parseReal(x.desconto.valor) > 0;
@@ -5978,6 +6713,19 @@ function renderBlocos() {
   atualizaTotaisOrc();
 }
 $("#od-blocos").addEventListener("click", async ev => {
+  const mb = ev.target.closest("[data-obmenu]");
+  if (mb) {
+    const i = +mb.dataset.obmenu, it = orcItens[i]; if (!it) return;
+    menuItemOrc(mb, it.tipo === "servico", async op => {
+      if (op === "dup") { orcItens.splice(i + 1, 0, Object.assign({}, it)); mexeu(); renderBlocos(); say("Item duplicado.", "ok"); }
+      else if (op === "trocar") abrirItemOrc(i, null, true);
+      else if (op === "del") {
+        if ((it.desc || "").trim() && !(await confirmar("Tirar “" + it.desc.trim() + "” do orçamento?", { titulo: "Tirar item", sim: "Tirar", nao: "Cancelar" }))) return;
+        orcItens.splice(i, 1); mexeu(); renderBlocos();
+      }
+    });
+    return;
+  }
   const alvo = ev.target.closest("[data-del],[data-delimg],[data-delanx],[data-limpa],[data-item],[data-abre]");
   if (!alvo || ev.target.closest("textarea")) return;
   const d = alvo.dataset;
@@ -6071,6 +6819,27 @@ $("#ox-corpo").addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.matches("input[type=text],input:not([type])") && !e.target.closest(".oc-nova,.oc-ed")) { e.preventDefault(); $("#ox-ok").click(); }
 });
 
+/* menu de três pontinhos dos itens: Duplicar / Trocar / Excluir */
+function menuItemOrc(bt, serv, acao) {
+  document.querySelectorAll(".oi-menu").forEach(m => m.remove());
+  const m = document.createElement("div");
+  m.className = "oi-menu"; m.setAttribute("role", "menu");
+  m.innerHTML = '<button type="button" role="menuitem" data-m="dup">' + OI('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>') + 'Duplicar item</button>' +
+    '<button type="button" role="menuitem" data-m="trocar">' + OI('<path d="M4 8h13l-3-3M20 16H7l3 3"/>') + 'Trocar por outro ' + (serv ? "serviço" : "produto") + '</button>' +
+    '<button type="button" role="menuitem" data-m="del" class="perigo">' + ICO_O.lixo + 'Excluir</button>';
+  document.body.appendChild(m);
+  const r = bt.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth;
+  m.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + "px";
+  m.style.top = (r.bottom + mh + 8 > window.innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + "px";
+  bt.setAttribute("aria-expanded", "true");
+  const fechar = () => { m.remove(); bt.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", fora, true); document.removeEventListener("keydown", esc, true); };
+  const fora = e => { if (!m.contains(e.target) && e.target !== bt && !bt.contains(e.target)) fechar(); };
+  const esc = e => { if (e.key === "Escape") { e.stopPropagation(); fechar(); bt.focus(); } };
+  setTimeout(() => { document.addEventListener("pointerdown", fora, true); document.addEventListener("keydown", esc, true); }, 0);
+  m.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; fechar(); acao(b.dataset.m); });
+  m.querySelector("button").focus();
+}
+
 /* ---------- tela de serviços / produtos (lista + formulário embaixo) ---------- */
 const valItem = it => Math.max(0, parseReal(it.preco) * parseReal(it.qtd) - parseReal(it.descv));
 const UNIDADES_ORC = ["Unidade", "m²", "Metro", "Metro linear", "Par", "Caixa", "Kit", "Pacote", "Cento", "Milheiro", "Folha", "Hora", "Diária", "Serviço"];
@@ -6094,7 +6863,7 @@ function ligarMoeda(inp, ativo) {
   inp.addEventListener("click", pos);
 }
 let oiEstado = null;
-function abrirItemOrc(i, tipo) {
+function abrirItemOrc(i, tipo, trocar) {
   const tp = i != null ? (orcItens[i] && orcItens[i].tipo === "servico" ? "servico" : "produto") : tipo === "servico" ? "servico" : "produto";
   const serv = tp === "servico", nome = serv ? "serviço" : "produto", nomes = serv ? "serviços" : "produtos";
   /* trabalha numa cópia: só vale quando tocar no ✓ */
@@ -6169,13 +6938,15 @@ function abrirItemOrc(i, tipo) {
       '<div class="oi-it-t"><b>' + escapa(it.desc) + '</b>' + (it.detalhe ? '<small>' + escapa(it.detalhe) + '</small>' : "") +
       '<span>' + fmtQtd(parseReal(it.qtd)) + ' ' + escapa(it.unid || "Unidade") + ' × ' + fmtReal(parseReal(it.preco)) + (parseReal(it.descv) ? ' · desconto ' + fmtReal(parseReal(it.descv)) : "") + '</span></div>' +
       '<b class="oi-it-v">' + fmtReal(valItem(it)) + '</b>' +
-      '<button type="button" class="ob-del" data-tira="' + k + '" aria-label="Tirar ' + escapa(it.desc) + '">' + ICO_O.lixo + '</button></div>').join("") +
+      '<button type="button" class="ob-pontos" data-menu="' + k + '" aria-haspopup="menu" aria-expanded="false" aria-label="Opções de ' + escapa(it.desc) + '">' + ICO_O.pontos + '</button></div>').join("") +
       '<div class="oi-soma"><span>' + oiEstado.lista.length + ' ' + (oiEstado.lista.length === 1 ? nome : nomes) + '</span><b>' + fmtReal(tot) + '</b></div>';
   };
   const pintaCatalogo = () => {
     const m = $("#oi-meio");
     const prods = typeof produtos !== "undefined" ? produtos : [];
-    m.innerHTML = '<input type="search" id="oi-busca" class="oi-busca" placeholder="Buscar no cadastro de Produtos" autocomplete="off" aria-label="Buscar no cadastro">' +
+    const tr = oiEstado.trocar != null && oiEstado.lista[oiEstado.trocar];
+    m.innerHTML = (tr ? '<p class="oi-trocando">Escolha o que vai no lugar de <b>' + escapa(tr.desc) + '</b>. <button type="button" id="oi-trocar-x">Cancelar</button></p>' : "") +
+      '<input type="search" id="oi-busca" class="oi-busca" placeholder="Buscar no cadastro de Produtos" autocomplete="off" aria-label="Buscar no cadastro">' +
       '<div id="oi-cat-lista" class="oi-cat-lista"></div>';
     const pinta = () => {
       const q = semAcentoTxt($("#oi-busca").value.trim());
@@ -6184,9 +6955,20 @@ function abrirItemOrc(i, tipo) {
         : '<p class="oi-cat-vazio">' + (prods.length ? "Nada encontrado." : modoHist === "nuvem" && !oiEstado.catTentou ? "Carregando o cadastro…" : "Nenhum produto cadastrado ainda. Cadastre na aba Produtos ou escreva embaixo.") + '</p>';
     };
     $("#oi-busca").addEventListener("input", pinta);
+    if (tr) $("#oi-trocar-x").addEventListener("click", () => { oiEstado.trocar = null; oiEstado.catalogo = false; $("#oi-cat").textContent = serv ? "Selecionar serviços" : "Escolher do estoque"; pintaLista(); });
     $("#oi-cat-lista").addEventListener("click", ev => {
       const b = ev.target.closest(".oi-cat"); if (!b) return;
       const p = prods.find(x => String(x.id) === b.dataset.id); if (!p) return;
+      if (oiEstado.trocar != null) {
+        const k = oiEstado.trocar, it = oiEstado.lista[k];
+        if (it) {
+          oiEstado.lista[k] = Object.assign({}, it, { desc: p.nome, preco: parseReal(p.preco) ? reais(parseReal(p.preco)) : it.preco, detalhe: [p.descricao, p.tamanho].filter(Boolean).join(" · "), unid: p.unidade && p.unidade !== "un." ? p.unidade : "Unidade" });
+          oiEstado.mudou = true; if (oiEstado.edit === k) limparForm();
+          say("Trocado por “" + p.nome + "” (a quantidade e o desconto continuam).", "ok");
+        }
+        oiEstado.trocar = null; oiEstado.catalogo = false; $("#oi-cat").textContent = serv ? "Selecionar serviços" : "Escolher do estoque";
+        pintaLista(); return;
+      }
       if (oiEstado.edit < 0) limparForm();
       encher({ desc: p.nome, preco: p.preco, qtd: "1", detalhe: [p.descricao, p.tamanho].filter(Boolean).join(" · "), unid: p.unidade && p.unidade !== "un." ? p.unidade : "Unidade", descv: "" });
       oiEstado.catalogo = false; $("#oi-cat").textContent = serv ? "Selecionar serviços" : "Escolher do estoque";
@@ -6197,7 +6979,12 @@ function abrirItemOrc(i, tipo) {
     if (!prods.length && modoHist === "nuvem" && !oiEstado.catTentou && typeof carregarProdutos === "function") carregarProdutos().catch(() => {}).then(() => { if (oiEstado) { oiEstado.catTentou = true; if (oiEstado.catalogo && $("#oi-busca")) pintaCatalogo(); } });
     setTimeout(() => { const b = $("#oi-busca"); if (b) b.focus(); }, 40);
   };
+  function trocarItem(k) {
+    oiEstado.trocar = k; oiEstado.catalogo = true;
+    $("#oi-cat").textContent = "Voltar para a lista"; pintaLista();
+  }
   $("#oi-cat").addEventListener("click", () => {
+    oiEstado.trocar = null;
     oiEstado.catalogo = !oiEstado.catalogo;
     $("#oi-cat").textContent = oiEstado.catalogo ? "Voltar para a lista" : serv ? "Selecionar serviços" : "Escolher do estoque";
     pintaLista();
@@ -6214,8 +7001,16 @@ function abrirItemOrc(i, tipo) {
   $("#oi-cancela-ed").addEventListener("click", () => { limparForm(); pintaLista(); });
   tela.querySelectorAll(".oi-form input").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addOuSalva(); } }));
   $("#oi-meio").addEventListener("click", ev => {
-    const tira = ev.target.closest("[data-tira]");
-    if (tira) { const k = +tira.dataset.tira; oiEstado.lista.splice(k, 1); oiEstado.mudou = true; if (oiEstado.edit === k) limparForm(); else if (oiEstado.edit > k) oiEstado.edit--; pintaLista(); return; }
+    const mb = ev.target.closest("[data-menu]");
+    if (mb) {
+      const k = +mb.dataset.menu;
+      menuItemOrc(mb, serv, op => {
+        if (op === "del") { oiEstado.lista.splice(k, 1); oiEstado.mudou = true; if (oiEstado.edit === k) limparForm(); else if (oiEstado.edit > k) oiEstado.edit--; pintaLista(); }
+        else if (op === "dup") { oiEstado.lista.splice(k + 1, 0, Object.assign({}, oiEstado.lista[k])); oiEstado.mudou = true; if (oiEstado.edit > k) oiEstado.edit++; pintaLista(); say("Item duplicado.", "ok"); }
+        else if (op === "trocar") trocarItem(k);
+      });
+      return;
+    }
     const row = ev.target.closest(".oi-it"); if (!row) return;
     editar(+row.dataset.k);
   });
@@ -6241,7 +7036,8 @@ function abrirItemOrc(i, tipo) {
     fechar();
   });
   limparForm(); pintaLista();
-  if (editIni >= 0) editar(editIni); else setTimeout(() => $("#oi-desc").focus(), 60);
+  if (trocar && editIni >= 0) trocarItem(editIni);
+  else if (editIni >= 0) editar(editIni); else setTimeout(() => $("#oi-desc").focus(), 60);
 }
 
 /* desconto: valor em R$ ou % (não vale para o deslocamento) */
@@ -12784,7 +13580,7 @@ window.renderVisao=renderVisao;
   let lista = [], eu = "", editando = null;   /* editando: null = novo · { usuario, modo: "senha" } */
   let hierarquias = [];
   const NOME_ABA = { visao: "Visão geral", ped: "Pedidos", rel: "Relatórios", prod: "Produtos", mal: "Malharia", os: "O.S Camisa",
-    cli: "Clientes", orc: "Orçamento", recibo: "Recibo", calc: "Calculadora Atual Card", c3d: "Calculadora 3D", aud: "Auditoria" };
+    cli: "Clientes", orc: "Orçamento", recibo: "Recibo", calc: "Calculadora Atual Card", c3d: "Calculadora 3D", des: "Design", aud: "Auditoria" };
   const nomeHier = id => id === "adm" ? "ADM" : ((hierarquias.find(h => h.id === id) || {}).nome || id);
   async function apiHier(metodo, query, corpo) {
     const r = await fetch("/api/hierarquias" + (query || ""), {
@@ -13121,8 +13917,8 @@ window.renderVisao=renderVisao;
     if (shellEl) shellEl.inert = false;
     aplicarPapel();
     modoHist = "verificando";
-    const v = lido("amz_view");
-    irPara(TITULOS[v] && podeAba(v) && (v !== "visao" || MOSTRAR_VISAO) ? v : primeiraAba());
+    /* ao entrar, sempre começa em Pedidos (ou na primeira aba liberada) */
+    irPara(podeAba("ped") ? "ped" : primeiraAba());
     carregarNuvem();
     say("Olá, " + sessao.usuario + "!", "ok");
   }
