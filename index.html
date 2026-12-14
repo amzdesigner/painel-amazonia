@@ -541,6 +541,8 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .usr-card.off{opacity:.6}
 .usr-apv{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
 .usr-apv input{width:18px;height:18px;accent-color:#3b82f6}
+.usr-tab{margin-top:8px;width:100%;border-color:rgba(34,197,94,.45)}
+.usr-tab input{accent-color:#22c55e}
 .usr-tag.apv{background:#3b82f622;color:#60a5fa}
 .usr-cab{display:flex;align-items:center;gap:12px}
 .usr-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:var(--card-2);border:1.5px solid var(--line-2);flex:none}
@@ -13618,6 +13620,7 @@ window.renderVisao=renderVisao;
           (adm ? "" : '<label class="usr-apv"><input type="checkbox" data-a="aprova"' + (u.aprovaArte ? " checked" : "") + (((hierarquias.find(h => h.id === u.papel) || {}).aprovaArte) ? " checked disabled title=\"Já liberado pela hierarquia\"" : "") + '><span>Pode aprovar artes</span></label>') +
           '<button class="btn" type="button" data-a="ativo">' + (u.ativo ? "Desativar" : "Reativar") + '</button>' +
           '<button class="btn danger" type="button" data-a="apagar">Apagar</button>') +
+        '<label class="usr-apv usr-tab" title="Aparece na lista do “Trocar usuário” do TABLET (Produção)"><input type="checkbox" data-a="tablet"' + (u.tablet ? " checked" : "") + '><span>📱 Aparece no “Trocar usuário” do tablet</span></label>' +
         '<div class="usr-notif"><span>🔔 Notificar no celular quando um pedido chegar em:</span>' +
           FILAS.map(f => '<button type="button" data-nf="' + escapa(f.id) + '" class="' + ((u.notifFilas || []).includes(f.id) ? "on" : "") + '"><i style="background:' + escapa(f.cor) + '"></i>' + escapa(f.nome) + '</button>').join("") +
           '<small>' + (u.aparelhos ? "📱 " + u.aparelhos + (u.aparelhos === 1 ? " aparelho ativado" : " aparelhos ativados") : "nenhum aparelho ativado ainda") + '</small></div>' +
@@ -13635,7 +13638,7 @@ window.renderVisao=renderVisao;
     })));
     $u("usr-lista").querySelectorAll(".usr-card").forEach(c => c.querySelectorAll("[data-a]").forEach(b => {
       if (b.tagName === "SELECT") b.addEventListener("change", () => acao(c.dataset.u, "papel", b.value, b));
-      else if (b.type === "checkbox") b.addEventListener("change", () => acao(c.dataset.u, "aprova", b.checked, b));
+      else if (b.type === "checkbox") b.addEventListener("change", () => acao(c.dataset.u, b.dataset.a === "tablet" ? "tablet" : "aprova", b.checked, b));
       else b.addEventListener("click", () => acao(c.dataset.u, b.dataset.a));
     }));
   }
@@ -13802,6 +13805,9 @@ window.renderVisao=renderVisao;
         if (!(await confirmar("Colocar " + nome + " na hierarquia " + nomeHier(novo) + "?", { titulo: "Mudar hierarquia", detalhe: det + " Se estiver logado, ele vai precisar entrar de novo.", sim: "Mudar", nao: "Voltar" }))) { if (sel) sel.value = u.papel; return; }
         await apiUsr("PATCH", "?usuario=" + encodeURIComponent(nome), { papel: novo });
         say(nome + " agora é " + nomeHier(novo) + ".", "ok");
+      } else if (a === "tablet") {
+        await apiUsr("PATCH", "?usuario=" + encodeURIComponent(nome), { tablet: !!valor });
+        say(valor ? nome + " agora aparece no “Trocar usuário” do tablet." : nome + " não aparece mais no tablet.", "ok");
       } else if (a === "aprova") {
         await apiUsr("PATCH", "?usuario=" + encodeURIComponent(nome), { aprovaArte: !!valor });
         say(valor ? nome + " agora pode aprovar artes (aparece “Artes para revisar” para ele ao entrar de novo ou recarregar)." : nome + " não aprova mais artes.", "ok");
@@ -13988,7 +13994,7 @@ window.renderVisao=renderVisao;
       const j = await r.json();
       if (!r.ok) throw new Error(j.erro || "");
       const nomes = (j.nomes || []).filter(n => n !== (sessao && sessao.usuario));
-      tNomes.innerHTML = nomes.length ? "" : "<p>Nenhum outro usuário na hierarquia PRODUÇÃO.</p>";
+      tNomes.innerHTML = nomes.length ? "" : "<p>Nenhum usuário liberado para o tablet. O ADM libera em Usuários.</p>";
       nomes.forEach(n => {
         const b = document.createElement("button"); b.type = "button"; b.textContent = n;
         b.addEventListener("click", () => escolher(n));
