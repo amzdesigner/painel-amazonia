@@ -4,7 +4,8 @@
  * POST /api/login  { usuario, senha }  → { token, usuario, papel, exp }
  * GET  /api/login  (com o cabeçalho x-painel-token) → { usuario, papel } se a sessão ainda vale
  * GET  /api/login?equipe=1 → { nomes } usuários ativos que não são ADM (quem faz o acabamento)
- * GET  /api/login?producao=1 (TABLET/produção/ADM logado) → { nomes } usuários da hierarquia PRODUÇÃO
+ * GET  /api/login?producao=1 (TABLET/produção/ADM logado) → { nomes } usuários liberados no "Trocar usuário" do tablet
+ *      (marcados em Usuários; quem não foi marcado segue a regra antiga: hierarquia PRODUÇÃO)
  * Entradas e senhas erradas vão para a auditoria.
  */
 import { conferirLogin, criarToken, lerSessao, papelDe, limpaNome, permissoes, sqlUsuarios as sql, prepararUsuarios, USUARIO_TABLET, PAPEL_TABLET, TABLET_HORAS, PERM_TABLET } from "./_auth.js";
@@ -29,7 +30,7 @@ export default async function handler(req, res) {
       if (req.query && req.query.producao === "1") {
         if (!(s.adm || s.papel === "tablet" || s.papel === "producao")) return res.status(403).json({ erro: "Sem acesso." });
         await prepararUsuarios();
-        const l = await sql`SELECT usuario FROM usuarios WHERE ativo AND papel = 'producao' ORDER BY usuario`;
+        const l = await sql`SELECT usuario FROM usuarios WHERE ativo AND COALESCE(tablet, papel = 'producao') ORDER BY usuario`;
         return res.status(200).json({ nomes: l.map(r => r.usuario) });
       }
       return res.status(200).json({ usuario: s.usuario, papel: s.papel, perm: { nome: s.nomePapel, abas: s.abas, pedidos: s.pedidos, valores: s.valores, filas: s.filas, aprovaArte: s.aprovaArte, somenteVer: !!s.somenteVer, verAtendimento: !!s.verAtendimento } });
@@ -51,8 +52,11 @@ export default async function handler(req, res) {
         await new Promise(r => setTimeout(r, 600)); /* atrasa quem tenta adivinhar */
         return res.status(401).json({ erro: "Usuário ou senha incorretos." });
       }
-      /* troca de usuário no tablet: só quem é da hierarquia PRODUÇÃO */
-      if (b.soProducao === true && ok.papel !== "producao") return res.status(403).json({ erro: "Por aqui só entram usuários da hierarquia PRODUÇÃO." });
+      /* troca de usuário no tablet: só quem está liberado para o tablet (em Usuários) */
+      if (b.soProducao === true) {
+        const [t] = await sql`SELECT COALESCE(tablet, papel = 'producao') AS ok FROM usuarios WHERE usuario = ${ok.usuario}::text`;
+        if (!t || !t.ok) return res.status(403).json({ erro: "Este usuário não está liberado para entrar pelo tablet. O ADM libera em Usuários." });
+      }
       const perm = await permissoes(ok.papel);
       if (!perm) return res.status(403).json({ erro: "A hierarquia deste usuário foi apagada. Fale com o ADM." });
       if (ok.aprovaArte && !perm.aprovaArte) perm.aprovaArte = true;   /* liberado só para este usuário */

@@ -93,6 +93,8 @@ export function prepararUsuarios() {
       await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS aprova_arte BOOLEAN NOT NULL DEFAULT FALSE`;
       /* notificações no celular: filas que avisam este usuário e os aparelhos dele */
       await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS notif_filas JSONB`;
+      /* aparece no "Trocar usuário" do TABLET (vazio = segue a hierarquia: só PRODUÇÃO) */
+      await sql`ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS tablet BOOLEAN`;
       await sql`CREATE TABLE IF NOT EXISTS push_subs (
         endpoint  TEXT PRIMARY KEY,
         usuario   TEXT NOT NULL,

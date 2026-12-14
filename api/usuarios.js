@@ -3,7 +3,7 @@
  *
  * GET    /api/usuarios                      → { itens: [{ usuario, papel, ativo, criadoEm, ultimoLogin }] }
  * POST   /api/usuarios  { usuario, senha, papel }          → cria
- * PATCH  /api/usuarios?usuario=GIL  { senha?, papel?, ativo? } → troca senha / nível / ativa ou desativa
+ * PATCH  /api/usuarios?usuario=GIL  { senha?, papel?, ativo?, tablet? } → troca senha / nível / ativa ou desativa / aparece no tablet
  * DELETE /api/usuarios?usuario=GIL                         → apaga
  *
  * Proteções: sempre fica pelo menos um ADM ativo, e ninguém apaga, desativa ou rebaixa a si mesmo.
@@ -18,6 +18,7 @@ const nomePapel = async p => p === "adm" ? "ADM" : ((await permissoes(p)) || {})
 const formata = r => ({
   usuario: r.usuario, papel: r.papel, ativo: r.ativo, aprovaArte: !!r.aprova_arte,
   notifFilas: Array.isArray(r.notif_filas) ? r.notif_filas : [], aparelhos: Number(r.aparelhos) || 0,
+  tablet: r.tablet == null ? r.papel === "producao" : !!r.tablet,
   criadoEm: r.criado_em ? new Date(r.criado_em).toISOString() : "",
   ultimoLogin: r.ultimo_login ? new Date(r.ultimo_login).toISOString() : ""
 });
@@ -77,6 +78,12 @@ export default async function handler(req, res) {
       let aprova = !!atual.aprova_arte;
       if (b.aprovaArte != null && !!b.aprovaArte !== aprova) { aprova = !!b.aprovaArte; mud.push(aprova ? "liberou aprovar artes" : "tirou aprovar artes"); }
       /* filas que mandam notificação para o celular dele */
+      /* aparece (ou não) no "Trocar usuário" do tablet: não derruba a sessão dele */
+      if (b.tablet != null) {
+        const [r1] = await sql`UPDATE usuarios SET tablet = ${!!b.tablet}::boolean, atualizado_em = now() WHERE usuario = ${alvo}::text RETURNING *`;
+        await auditar(sql, sessao, "usuarios", { detalhe: "Usuário " + alvo + ": " + (b.tablet ? "aparece" : "não aparece mais") + " no Trocar usuário do tablet" });
+        if (b.papel == null && b.ativo == null && b.senha == null && b.aprovaArte == null && !Array.isArray(b.notifFilas)) return res.status(200).json({ item: formata(r1) });
+      }
       if (Array.isArray(b.notifFilas)) {
         const nf = [...new Set(b.notifFilas.map(x => String(x).slice(0, 40)).filter(x => /^[a-z0-9_]{2,40}$/.test(x)))].slice(0, 40);
         const [r0] = await sql`UPDATE usuarios SET notif_filas = ${nf.length ? JSON.stringify(nf) : null}::jsonb, atualizado_em = now() WHERE usuario = ${alvo}::text RETURNING *`;
