@@ -757,6 +757,9 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .det-zap-onde:hover{background:var(--card-2)}
 .det-zap-pronto{background:#128c4a;box-shadow:0 2px 8px rgba(18,140,74,.35)}
 .det-avisado{flex-basis:100%;font-size:12.5px;font-weight:700;color:#25d366}
+.kc-recibo{margin:8px 0 0;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:12px;font-weight:800;letter-spacing:.03em;color:#fff;background:#0b8f45;border:0;border-radius:9px;padding:8px 10px;cursor:pointer}
+.kc-recibo:hover{background:#0a7a3b}.kc-recibo:disabled{opacity:.6;cursor:wait}
+.kc-recibo svg{width:16px;height:16px}
 .kc-avisado{margin:7px 0 0;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#fff;background:#1fa855;border-radius:999px;padding:3px 10px 3px 7px;letter-spacing:.01em}
 .kc-avisado svg{width:13px;height:13px;flex:none}
 .kb-filtro-bt,.kb-cel{display:none}
@@ -2845,7 +2848,7 @@ body.orc-dr-aberto{overflow:hidden}
               <label class="f"><span>Valor (R$)</span><input type="text" id="r-valor" inputmode="decimal" placeholder="0,00"></label>
               <label class="f"><span>Data</span><input type="date" id="r-data"></label>
             </div>
-            <label class="f"><span>A quantia de</span><textarea id="r-quantia" placeholder="duzentos e cinquenta reais"></textarea></label>
+            <label class="f"><span>A quantia de</span><textarea id="r-quantia" placeholder="Preenche sozinho ao digitar o valor"></textarea></label>
             <label class="f"><span>Referente a</span><textarea id="r-referente" placeholder="Serviços gráficos"></textarea></label>
             <label class="f"><span>Recibo feito por</span><input type="text" id="r-feitopor" placeholder="Quem está preenchendo" autocomplete="off"></label>
             <div class="acts">
@@ -4837,11 +4840,47 @@ function paginasTime(s, iLogo, logoW, logoH) {
   const CAMPOS = ["r-nome","r-valor","r-quantia","r-referente","r-data","r-feitopor"];
   let list = [], active = -1;
 
-  function money(v){let s=String(v||"").replace(/R\$/gi,"").replace(/\s/g,"");if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(",",".");return Number(s)||0}
+  function money(v){let s=String(v||"").replace(/R\$/gi,"").replace(/\s/g,"");if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");else if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(",",".");return Number(s)||0}
   function fmt(v){return money(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
   function splitText(t,max1,max2){t=String(t||"").replace(/\s+/g," ").trim();let w=t.split(" "),a="",b="";for(let x of w){if((a+" "+x).trim().length<=max1)a=(a+" "+x).trim();else b=(b+" "+x).trim()}return[a,b.slice(0,max2)]}
   function hoje(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  /* valor por extenso: 55 -> "Cinquenta e Cinco Reais" */
+  const UN=["","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
+  const DZ=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
+  const CN=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
+  function ate999(n){
+    if(n===100)return "cem";
+    const c=Math.floor(n/100),r=n%100,p=[];
+    if(c)p.push(CN[c]);
+    if(r){ if(r<20)p.push(UN[r]); else { p.push(DZ[Math.floor(r/10)]+(r%10?" e "+UN[r%10]:"")); } }
+    return p.join(" e ");
+  }
+  function inteiroExtenso(n){
+    if(n===0)return "zero";
+    const grupos=[["",""],["mil","mil"],["milhão","milhões"],["bilhão","bilhões"]];
+    const partes=[];let i=0;const nums=[];
+    while(n>0){nums.push(n%1000);n=Math.floor(n/1000);}
+    for(i=nums.length-1;i>=0;i--){
+      const g=nums[i]; if(!g)continue;
+      let t = (i===1&&g===1) ? "mil" : ate999(g)+(i? " "+(g===1?grupos[i][0]:grupos[i][1]):"");
+      partes.push({t,g,i});
+    }
+    return partes.map((x,k)=>{
+      if(k===0)return x.t;
+      const ult=k===partes.length-1;
+      return (ult && (x.g<100 || x.g%100===0) ? " e " : " ")+x.t;
+    }).join("");
+  }
+  function porExtenso(v){
+    const total=Math.round(money(v)*100); if(!total)return "";
+    const r=Math.floor(total/100),c=total%100,p=[];
+    if(r){ const t=inteiroExtenso(r); const milhao=r>=1000000&&r%1000000===0; p.push(t+(milhao?" de":"")+(r===1?" real":" reais")); }
+    if(c)p.push(inteiroExtenso(c)+(c===1?" centavo":" centavos"));
+    const txt=p.join(" e ");
+    return txt.split(" ").map(w=>(w==="e"||w==="de")?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
+  }
+  window.porExtenso = porExtenso;
   function doForm(){const d=$r("r-data").value?new Date($r("r-data").value+"T12:00:00"):new Date();return{nome:$r("r-nome").value.trim(),valor:$r("r-valor").value.trim(),quantia:$r("r-quantia").value.trim(),referente:$r("r-referente").value.trim(),dia:String(d.getDate()),mes:months[d.getMonth()],ano:String(d.getFullYear())}}
 
   function reciboHTML(o){
@@ -4888,6 +4927,12 @@ function paginasTime(s, iLogo, logoW, logoH) {
     render(); renderLista();
   }
 
+  /* quem digita o valor já ganha a quantia por extenso (dá para editar depois) */
+  let ultimoAuto = "";
+  $r("r-valor").addEventListener("input",()=>{
+    const q=$r("r-quantia"), atual=q.value.trim();
+    if(!atual || atual===ultimoAuto){ ultimoAuto=porExtenso($r("r-valor").value); q.value=ultimoAuto; }
+  });
   CAMPOS.forEach(id=>$r(id).addEventListener("input",()=>{ if(active>=0){list[active]=doForm();renderLista()} render(); guardarRascunho(); }));
   $r("r-limpar").addEventListener("click",()=>{["r-nome","r-valor","r-quantia","r-referente"].forEach(x=>$r(x).value="");$r("r-data").value=hoje();active=-1;render();renderLista()});
   $r("r-add").addEventListener("click",()=>{list.push(doForm());active=list.length-1;renderLista();say("Recibo adicionado à lista.","ok")});
@@ -5023,6 +5068,21 @@ function paginasTime(s, iLogo, logoW, logoH) {
     $r("printPages").innerHTML=arr.map(reciboHTML).join("");
     setTimeout(()=>{ try{ window.print() }catch(e){ say("A impressão não abriu aqui. Use Baixar PDF.","err") } },250);
   });
+
+  /* recibo pronto a partir de um pedido: só gera e abre para imprimir (não entra na lista) */
+  window.gerarReciboPedido = async (pd) => {
+    try{
+      const its = typeof itensDoPedido==="function" ? itensDoPedido(pd) : [];
+      let total = its.reduce((a,i)=>a+parseReal(i.preco),0); if(!total) total=parseReal(pd.preco);
+      const valor = total ? total.toFixed(2).replace(".",",") : "";
+      const mats = [...new Set(its.map(i=>String(i.material||"").trim().toUpperCase()).filter(Boolean))];
+      const ref = "Pedido nº "+pd.numero+(mats.length?" - "+mats.join(", "):(pd.descricao?" - "+pd.descricao:""));
+      const d=new Date();
+      const o={nome:String(pd.cliente||"").trim(),valor,quantia:porExtenso(valor),referente:ref,dia:String(d.getDate()),mes:months[d.getMonth()],ano:String(d.getFullYear())};
+      const blob=montarPdf([o]);
+      await verPdf(new Uint8Array(await blob.arrayBuffer()), "Recibo · pedido nº "+pd.numero+(o.nome?" · "+o.nome:""), nomeArq([o]));
+    }catch(err){ console.error(err); say("Não consegui gerar o recibo deste pedido.","err") }
+  };
 
   /* ---- rascunho no aparelho ---- */
   const CHAVE="amz_recibos_v1";
@@ -9115,6 +9175,7 @@ function cardPedido(p, fila, idxFila) {
           (p.designer ? '<button type="button" role="menuitem" data-d="" class="tira">Tirar designer</button>' : "") + '</div></div>'
       : (p.designer ? '<p class="kc-contato kc-des-tag">' + ICO_PINCEL + '<span>Designer: <b>' + escapa(p.designer) + '</b></span></p>' : "")) +
     (fila.id === "acabamento" ? htmlAcabamento(p) : "") +
+    (fila.id === "pronto" && !semValores() ? '<button type="button" class="kc-recibo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>GERAR RECIBO</button>' : "") +
     '<div class="kc-pe"><label class="kc-ok"><input type="checkbox" aria-label="' + (ultimo ? "Arquivar pedido " + escapa(p.numero) : "OK: mandar pedido " + escapa(p.numero) + " para " + escapa(FILAS[idxFila + 1].nome)) + '">' + (ultimo ? "ARQUIVAR" : "OK") + '</label>' +
     '<div class="kc-des kc-mover"><button type="button" class="kc-prox kc-mover-bt" aria-haspopup="true" aria-expanded="false" title="Escolher para qual fila enviar">' +
       '<span>' + (ultimo ? "Enviar para…" : "→ " + escapa(FILAS[idxFila + 1].nome)) + '</span><i aria-hidden="true">▾</i></button>' +
@@ -9137,6 +9198,11 @@ function cardPedido(p, fila, idxFila) {
       });
     });
     mostra();
+  }
+  const recBt = el.querySelector(".kc-recibo");
+  if (recBt) {
+    recBt.addEventListener("pointerdown", ev => ev.stopPropagation());
+    recBt.addEventListener("click", async ev => { ev.stopPropagation(); recBt.disabled = true; try { await window.gerarReciboPedido(p); } finally { recBt.disabled = false; } });
   }
   /* escolher o designer da arte */
   ligarAcabamento(el, p);
