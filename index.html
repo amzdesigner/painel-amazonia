@@ -757,6 +757,34 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .det-zap-onde:hover{background:var(--card-2)}
 .det-zap-pronto{background:#128c4a;box-shadow:0 2px 8px rgba(18,140,74,.35)}
 .det-avisado{flex-basis:100%;font-size:12.5px;font-weight:700;color:#25d366}
+.kb-selbt{display:inline-flex;align-items:center;gap:7px}.kb-selbt svg{width:17px;height:17px}
+.kb-selbt.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.kb.sel-modo .kc{cursor:pointer;user-select:none;-webkit-user-select:none}
+.kb.sel-modo .kc::before{content:"";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.25);z-index:3}
+.kb.sel-modo .kc.sel{outline:3px solid #0a84ff;outline-offset:-1px}
+.kb.sel-modo .kc.sel::before{background:#0a84ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/15px no-repeat;border-color:#0a84ff}
+.kb.sel-modo .kc .kc-pe,.kb.sel-modo .kc .kc-recibo,.kb.sel-modo .kc .kc-des{pointer-events:none;opacity:.45}
+.kb.sel-modo .kc .kc-thumb{pointer-events:none}
+.kb-seltodos{margin-left:auto;font:inherit;font-size:11px;font-weight:800;letter-spacing:.02em;border:1px solid #0a84ff;color:#0a84ff;background:transparent;border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.kb-seltodos.on{background:#0a84ff;color:#fff}
+.sel-barra{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:110;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--panel,#1b1b1f);border:1px solid var(--line,#333);border-radius:16px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.45);max-width:calc(100vw - 20px)}
+.sel-barra .btn{display:inline-flex;align-items:center;gap:6px}.sel-barra svg{width:16px;height:16px}
+.sel-n{font-size:14px;padding:0 6px;white-space:nowrap}.sel-n b{font-size:18px;color:#0a84ff}
+body.com-selbarra .kb{padding-bottom:90px}
+.sel-filas{display:grid;gap:8px}
+.sel-fila{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;font-weight:700;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#333);background:transparent;color:inherit;cursor:pointer}
+.sel-fila:hover{border-color:#0a84ff;background:rgba(10,132,255,.08)}
+.sel-fila i{width:12px;height:12px;border-radius:50%;flex:none}
+.sel-fila small{margin-left:auto;font-size:12px;font-weight:600;opacity:.55}
+.somente-ver .kb-selbt{display:none}
+.nov-btn{position:relative;padding:0 10px}.nov-btn svg{width:18px;height:18px}
+.nov-ponto{position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px var(--panel,#111)}
+.nov-grupo+.nov-grupo{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#333)}
+.nov-data{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.nov-lista{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.nov-lista li{display:grid;gap:2px;padding-left:16px;position:relative}
+.nov-lista li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:#22c55e}
+.nov-lista b{font-size:14.5px}.nov-lista span{font-size:13.5px;opacity:.8;line-height:1.4}
 .kc-recibo{margin:8px 0 0;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:12px;font-weight:800;letter-spacing:.03em;color:#fff;background:#0b8f45;border:0;border-radius:9px;padding:8px 10px;cursor:pointer}
 .kc-recibo:hover{background:#0a7a3b}.kc-recibo:disabled{opacity:.6;cursor:wait}
 .kc-recibo svg{width:16px;height:16px}
@@ -2119,6 +2147,7 @@ body.orc-dr-aberto{overflow:hidden}
             </div>
           </div>
         </span>
+        <button class="btn nov-btn" type="button" id="nov-btn" title="Novidades do painel" aria-label="Novidades do painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><i class="nov-ponto" id="nov-ponto" hidden></i></button>
         <button class="btn" type="button" id="sair">Sair</button>
       </div>
       <button class="btn fs-btn" type="button" id="tela-cheia" hidden title="Tela cheia" aria-label="Tela cheia"><svg class="fs-entra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-sai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
@@ -2187,6 +2216,7 @@ body.orc-dr-aberto{overflow:hidden}
           <div class="kb-emp kb-modo" id="ped-modo" role="group" aria-label="Como ver as filas">
             <button type="button" data-modo="todos" title="Visualizar todos os cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Todos os cards</span></button><button type="button" data-modo="barras" title="Visualizar com as barrinhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M20 5v14"/><path d="M20 8v3" stroke-width="3.4"/></svg><span>Com barrinhas</span></button>
           </div>
+          <button type="button" class="btn kb-selbt" id="ped-sel" title="Selecionar vários cards para mover ou arquivar de uma vez"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="m5 7 1.5 1.5L9.5 5.5"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 7h8M3 17h8"/></svg><span>Selecionar</span></button>
           </div>
           <p class="kb-resumo" id="ped-resumo"></p>
         </div>
@@ -3248,6 +3278,12 @@ body.orc-dr-aberto{overflow:hidden}
     </form>
   </div>
 
+  <div class="sel-barra" id="sel-barra" hidden role="toolbar" aria-label="Pedidos selecionados">
+    <span class="sel-n"><b id="sel-n">0</b> <span id="sel-n-tx">selecionados</span></span>
+    <button class="btn primary" type="button" id="sel-mover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Mover para…</button>
+    <button class="btn" type="button" id="sel-arquivar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg>Arquivar</button>
+    <button class="btn" type="button" id="sel-sair">Cancelar</button>
+  </div>
   <div class="atualizacao" id="atualizacao" hidden role="alertdialog" aria-live="assertive" aria-labelledby="atu-tit">
     <span class="atu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>
     <div class="atu-tx"><b id="atu-tit">Atualização disponível no painel</b><small id="atu-sub">Recarregue a página para usar a versão nova.</small></div>
@@ -3522,6 +3558,7 @@ function irPara(v) {
   document.getElementById("view-os").hidden = v !== "os";
   document.getElementById("view-time").hidden = v !== "time";
   document.getElementById("view-recibo").hidden = v !== "recibo";
+  if (typeof atualizarBarraSel === "function") setTimeout(atualizarBarraSel, 0);
   document.getElementById("view-orc").hidden = v !== "orc";
   document.getElementById("view-cli").hidden = v !== "cli";
   document.getElementById("view-ped").hidden = v !== "ped";
@@ -5110,6 +5147,7 @@ function paginasTime(s, iLogo, logoW, logoH) {
 
 /* view guardada */
 if (lido("amz_view") === "recibo") irPara("recibo");
+window.addEventListener("load", () => setTimeout(() => { if (typeof conferirNovidades === "function") conferirNovidades(); }, 800));
 
 
 /* ================= HISTÓRICO E VISÃO GERAL ================= */
@@ -6973,6 +7011,57 @@ function abrirOx(o) {
   setTimeout(() => { const f = $("#ox-corpo").querySelector("[data-foco]"); if (f) { f.focus(); if (f.select && f.value) f.select(); } }, 50);
 }
 function fecharOx() { oxAt = null; fecharModal($("#ox-modal")); }
+
+/* ================= NOVIDADES: o que mudou em cada atualização =================
+   A cada atualização do painel, coloque uma entrada NOVA NO TOPO (id diferente).
+   Só pontos importantes, frases curtas. "aba" (opcional) = só mostra para quem tem essa aba. */
+const NOVIDADES = [
+  { id: "2026-12-18c", data: "18/12/2026", itens: [
+    { t: "Selecionar vários cards", d: "Em Pedidos, toque em Selecionar, marque os cards (ou Selecionar todos na fila) e use Mover para… ou Arquivar de uma vez.", aba: "ped" }
+  ] },
+  { id: "2026-12-18b", data: "18/12/2026", itens: [
+    { t: "GERAR RECIBO no card", d: "Pedidos na fila Pedido pronto têm o botão GERAR RECIBO: já sai preenchido e pronto para imprimir.", aba: "ped", valores: true },
+    { t: "Valor por extenso no Recibo", d: "Digite o valor (ex.: 55,00) e A quantia de se escreve sozinha: Cinquenta e Cinco Reais.", aba: "recibo" },
+    { t: "Aviso de novidades", d: "Depois de cada atualização, esta janela mostra o que mudou. Para ver de novo, toque na estrelinha ao lado de Sair." }
+  ] },
+  { id: "2026-12-17", data: "17/12/2026", itens: [
+    { t: "Editar O.S. pela visualização", d: "Ao visualizar uma O.S., o botão Editar O.S. leva direto para o formulário dela.", aba: "os" },
+    { t: "Gola batida na venda de camisa", d: "Escolha SIM ou NÃO na venda; vai junto para a O.S.", aba: "ped" },
+    { t: "Tamanho só nesta O.S.", d: "Inclua tamanhos como 02 ANOS só na O.S. que precisa, sem mexer no padrão das outras.", aba: "os" }
+  ] }
+];
+function novidadesPara(lista) {
+  const ok = i => (!i.aba || podeAba(i.aba)) && (!i.valores || !semValores());
+  return lista.map(n => Object.assign({}, n, { itens: n.itens.filter(ok) })).filter(n => n.itens.length);
+}
+function chaveNov() { return "amz_novidade_" + ((sessao && sessao.usuario) || ""); }
+function mostrarNovidades(forcar) {
+  if (!sessao || !NOVIDADES.length) return;
+  const vista = lido(chaveNov());
+  let lista;
+  if (forcar) lista = NOVIDADES.slice(0, 3);
+  else {
+    const k = NOVIDADES.findIndex(n => n.id === vista);
+    lista = (k < 0 ? NOVIDADES.slice(0, 1) : NOVIDADES.slice(0, k)).slice(0, 3);
+  }
+  guardar(chaveNov(), NOVIDADES[0].id);
+  document.getElementById("nov-ponto").hidden = true;
+  lista = novidadesPara(lista);
+  if (!lista.length) { if (forcar) say("Nenhuma novidade para mostrar."); return; }
+  if (!forcar && document.querySelector(".modal:not([hidden])")) { guardar(chaveNov(), vista || ""); document.getElementById("nov-ponto").hidden = false; return; }
+  abrirOx({
+    titulo: "O que há de novo no painel", ok: "Entendi", semCancelar: true,
+    html: lista.map(n => '<div class="nov-grupo"><p class="nov-data">Atualização de ' + escapa(n.data) + '</p><ul class="nov-lista">' +
+      n.itens.map(i => '<li><b>' + escapa(i.t) + '</b><span>' + escapa(i.d) + '</span></li>').join("") + '</ul></div>').join("")
+  });
+}
+document.getElementById("nov-btn").addEventListener("click", () => mostrarNovidades(true));
+function conferirNovidades() {
+  if (!sessao) return;
+  const novo = lido(chaveNov()) !== NOVIDADES[0].id;
+  document.getElementById("nov-ponto").hidden = !novo;
+  if (novo) setTimeout(() => mostrarNovidades(false), 1500);
+}
 $("#ox-ok").addEventListener("click", async () => {
   if (!oxAt) return;
   const at = oxAt, r = at.pronto ? await at.pronto() : true;
@@ -9143,7 +9232,7 @@ function marcaEmpresa(v) {
 document.querySelectorAll("#pm-empresa [data-emp]").forEach(b => b.addEventListener("click", () => marcaEmpresa(b.dataset.emp)));
 function cardPedido(p, fila, idxFila) {
   const el = document.createElement("article");
-  el.className = "kc" + (p.prioridade === "urgente" ? " urg" : "") + (pedChegou === p.id ? " chegou" : "") + (p.empresa === "soares" ? " soares" : "");
+  el.className = "kc" + (p.prioridade === "urgente" ? " urg" : "") + (pedChegou === p.id ? " chegou" : "") + (p.empresa === "soares" ? " soares" : "") + (pedSel && pedSel.has(p.id) ? " sel" : "");
   el.dataset.id = p.id; el.tabIndex = 0;
   el.style.setProperty("--cor", fila.cor);
   el.setAttribute("aria-label", "Pedido " + p.numero + ", " + (p.cliente || ""));
@@ -9275,11 +9364,12 @@ function cardPedido(p, fila, idxFila) {
     }, 240);
   });
   el.addEventListener("click", ev => {
+    if (pedSel) { ev.preventDefault(); ev.stopPropagation(); alternarSel(p.id); return; }
     if (ev.target.closest(".kc-apv") && !somenteVer()) { ev.stopPropagation(); abrirAprov(p.id); return; }
     if (ev.target.closest(".kc-ok") || ev.target.closest(".kc-seta") || ev.target.closest(".kc-des") || Date.now() - pedSoltouEm < 300) return;
     abrirDetalhe(p, el);
   });
-  el.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target === el) { ev.preventDefault(); abrirDetalhe(p, el); } });
+  el.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target === el) { ev.preventDefault(); if (pedSel) alternarSel(p.id); else abrirDetalhe(p, el); } });
   return el;
 }
 /* ordem dos cards: pelo número do pedido, do mais antigo (menor) para o mais novo — quem chegou primeiro fica em cima */
@@ -9316,6 +9406,13 @@ function renderKB() {
     col.innerHTML = '<div class="kb-cab"><span class="kb-dot"></span><h3>' + escapa(f.nome) + '</h3><span class="kb-n">' + (q ? itens.length + "/" : "") + naFila + '</span></div><div class="kb-lista" data-fila="' + f.id + '"></div>';
     const lista = col.querySelector(".kb-lista");
     itens.forEach(p => lista.appendChild(cardPedido(p, f, i)));
+    if (pedSel && itens.length) {
+      const todos = itens.every(p => pedSel.has(p.id));
+      const sb = document.createElement("button"); sb.type = "button"; sb.className = "kb-seltodos" + (todos ? " on" : "");
+      sb.textContent = todos ? "Desmarcar todos" : "Selecionar todos";
+      sb.addEventListener("click", () => { itens.forEach(p => todos ? pedSel.delete(p.id) : pedSel.add(p.id)); renderKB(); });
+      col.querySelector(".kb-cab").appendChild(sb);
+    }
     if (!itens.length) {
       const v = document.createElement("div"); v.className = "kb-vazio";
       v.textContent = q ? "Nada nessa busca." : i === 0 ? "Nenhum pedido. Clique em “+ Novo pedido”." : "Arraste um pedido para cá ou marque OK na fila anterior.";
@@ -9335,6 +9432,9 @@ function renderKB() {
   kb.scrollLeft = scroll;
   kb.querySelectorAll(".kb-lista").forEach(l => { if (rolagens[l.dataset.fila]) l.scrollTop = rolagens[l.dataset.fila]; });
   pedChegou = null;
+  if (pedSel) { [...pedSel].forEach(id => { if (!pedidos.some(p => p.id === id)) pedSel.delete(id); }); }
+  kb.classList.toggle("sel-modo", !!pedSel);
+  atualizarBarraSel();
   ajustarAlturaKB();
 }
 /* o quadro ocupa só a altura da tela: cada fila rola por dentro, com a barrinha para arrastar para cima e para baixo */
@@ -9417,10 +9517,86 @@ $("#ped-busca").addEventListener("input", renderKB);
 
 /* ---------- arrastar e soltar (mouse e toque) ---------- */
 let pedDrag = null, pedSoltouEm = 0;
+/* ---------- seleção de vários cards: mover ou arquivar de uma vez ---------- */
+let pedSel = null;   /* Set com os ids quando o modo seleção está ligado */
+function ligarSel(on) {
+  if (on && !podeGravarPed()) return;
+  pedSel = on ? new Set() : null;
+  $("#ped-sel").classList.toggle("on", !!pedSel);
+  $("#ped-sel span").textContent = pedSel ? "Selecionando…" : "Selecionar";
+  document.querySelectorAll(".kc-des-menu:not([hidden])").forEach(m => { m.hidden = true; });
+  renderKB();
+  if (on) say("Toque nos cards para selecionar. Depois escolha Mover para… ou Arquivar.");
+}
+function alternarSel(id) {
+  if (!pedSel) return;
+  if (pedSel.has(id)) pedSel.delete(id); else pedSel.add(id);
+  const c = document.querySelector('.kc[data-id="' + CSS.escape(String(id)) + '"]');
+  if (c) c.classList.toggle("sel", pedSel.has(id));
+  atualizarBarraSel();
+  document.querySelectorAll(".kb-col").forEach(col => {
+    const sb = col.querySelector(".kb-seltodos"); if (!sb) return;
+    const ids = [...col.querySelectorAll(".kc")].map(k => k.dataset.id);
+    const todos = ids.length && ids.every(x => pedSel.has(x) || pedSel.has(Number(x)));
+    sb.classList.toggle("on", !!todos); sb.textContent = todos ? "Desmarcar todos" : "Selecionar todos";
+  });
+}
+function atualizarBarraSel() {
+  const bar = $("#sel-barra"); if (!bar) return;
+  bar.hidden = !pedSel || !$("#view-ped") || $("#view-ped").hidden;
+  document.body.classList.toggle("com-selbarra", !bar.hidden);
+  if (!pedSel) return;
+  const n = pedSel.size;
+  $("#sel-n").textContent = n; $("#sel-n-tx").textContent = n === 1 ? "selecionado" : "selecionados";
+  $("#sel-mover").disabled = $("#sel-arquivar").disabled = !n;
+}
+function selecionados() { return pedidos.filter(p => pedSel && pedSel.has(p.id)); }
+$("#ped-sel").addEventListener("click", () => ligarSel(!pedSel));
+$("#sel-sair").addEventListener("click", () => ligarSel(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pedSel && !document.querySelector(".modal:not([hidden])")) ligarSel(false); });
+$("#sel-mover").addEventListener("click", () => {
+  const lista = selecionados(); if (!lista.length || !podeGravarPed()) return;
+  const opcoes = FILAS.filter(f => veFila(f.id) && !(pedRestrito() && f.id === "atendimento"));
+  abrirOx({
+    titulo: "Mover " + lista.length + (lista.length === 1 ? " pedido" : " pedidos") + " para", ok: "Fechar", semCancelar: true,
+    html: '<div class="sel-filas">' + opcoes.map(f => '<button type="button" class="sel-fila" data-f="' + escapa(f.id) + '"><i style="background:' + escapa(f.cor) + '"></i>' + escapa(f.nome) +
+      '<small>' + lista.filter(p => p.fila === f.id).length + ' já aqui</small></button>').join("") + '</div>',
+    montar: c => c.querySelectorAll(".sel-fila").forEach(b => b.addEventListener("click", async () => {
+      fecharOx();
+      const destino = b.dataset.f;
+      let ok = 0, presos = 0, iguais = 0;
+      for (const p of lista.sort(porNumero)) {
+        if (p.fila === destino) { iguais++; continue; }
+        if (artePrende(p, destino)) { presos++; continue; }
+        pedChegou = p.id;
+        if (await atualizarPedido(p.id, { fila: destino, ordem: ordemFinal(destino, p.id) })) ok++;
+      }
+      ligarSel(false);
+      say((ok ? ok + (ok === 1 ? " pedido movido" : " pedidos movidos") + " para " + filaInfo(destino).nome + "." : "Nenhum pedido foi movido.") +
+        (presos ? " " + presos + " ficou(aram) presos esperando a aprovação da arte." : ""), ok ? "ok" : "err");
+    }))
+  });
+});
+$("#sel-arquivar").addEventListener("click", async () => {
+  const lista = selecionados(); if (!lista.length || !podeGravarPed()) return;
+  const ultima = FILAS[FILAS.length - 1].id;
+  const podem = pedRestrito() ? lista.filter(p => p.fila === ultima) : lista;
+  if (!podem.length) { say("Você só pode arquivar pedidos que estão em " + filaInfo(ultima).nome + ".", "err"); return; }
+  const fora = lista.length - podem.length;
+  const ok = await confirmar("Arquivar " + podem.length + (podem.length === 1 ? " pedido?" : " pedidos?"), {
+    titulo: "Arquivar", sim: "Arquivar", nao: "Voltar",
+    detalhe: "Eles saem do quadro e ficam guardados em “Arquivados”." + (fora ? " " + fora + " pedido(s) fora de " + filaInfo(ultima).nome + " não serão arquivados." : "")
+  });
+  if (!ok) return;
+  let n = 0;
+  for (const p of podem) if (await atualizarPedido(p.id, { arquivado: true })) n++;
+  ligarSel(false);
+  say(n + (n === 1 ? " pedido arquivado." : " pedidos arquivados.") + " Ficam guardados em “Arquivados”.", "ok");
+});
 document.addEventListener("touchmove", e => { if (pedDrag) e.preventDefault(); }, { passive: false });
 $("#kb").addEventListener("pointerdown", e => {
   const card = e.target.closest(".kc");
-  if (!card || e.button > 0 || e.target.closest(".kc-ok") || e.target.closest(".kc-seta") || e.target.closest(".kc-des") || somenteVer()) return;
+  if (!card || pedSel || e.button > 0 || e.target.closest(".kc-ok") || e.target.closest(".kc-seta") || e.target.closest(".kc-des") || somenteVer()) return;
   const toque = e.pointerType === "touch";
   const x0 = e.clientX, y0 = e.clientY;
   let ultimo = e, timer = null;
@@ -14140,6 +14316,7 @@ window.renderVisao=renderVisao;
     irPara(podeAba("ped") ? "ped" : primeiraAba());
     carregarNuvem();
     say("Olá, " + sessao.usuario + "!", "ok");
+    conferirNovidades();
   }
 
   document.getElementById("login-form").addEventListener("submit", async ev => {
