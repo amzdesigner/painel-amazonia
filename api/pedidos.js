@@ -9,6 +9,9 @@
  * POST   /api/pedidos               → cria um pedido
  * PATCH  /api/pedidos?id=12         → muda fila, ordem, arquivado e/ou dados
  * DELETE /api/pedidos?id=12         → exclui um pedido
+ * GET    /api/pedidos?entregues=1&de=AAAA-MM-DD&ate=AAAA-MM-DD&q=texto&emp=amazonia|soares → pedidos entregues com filtros
+ * GET    /api/pedidos?entregues7=1  → quantos pedidos entregues (arquivados) nos últimos 7 dias
+ * DELETE /api/pedidos?entregues7=1  { senha } → exclui os entregues dos últimos 7 dias (só ADM, com a senha do usuário ADM master)
  *
  * Toda chamada precisa estar logada (cabeçalho "x-painel-token", ver api/login.js).
  * Usuários da produção (não ADM): só veem os pedidos que já saíram do atendimento, sem nenhum valor,
@@ -30,7 +33,7 @@
  *             · reabrir · exigir · dispensar (só ADM)
  */
 import { neon } from "@neondatabase/serverless";
-import { exigirSessao, pode } from "./_auth.js";
+import { exigirSessao, pode, conferirLogin } from "./_auth.js";
 import { auditar, NOMES_FILA } from "./_auditoria.js";
 import { filasAtuais } from "./_filas.js";
 import { avisarFila, enviarPara } from "./_push.js";
@@ -289,6 +292,27 @@ export default async function handler(req, res) {
           itens: mudou.filter(r => veFila(r.fila)).map(saida)
         });
       }
+      if (req.query.entregues7 === "1") {
+        if (!sessao.adm) return res.status(403).json({ erro: "Só o ADM pode fazer isso." });
+        const [{ n }] = await sql`SELECT count(*)::int AS n FROM pedidos WHERE arquivado AND atualizado_em >= now() - interval '7 days'`;
+        return res.status(200).json({ n });
+      }
+      if (req.query.entregues === "1") {
+        const dt = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : null;
+        const de = dt(req.query.de), ate = dt(req.query.ate);
+        const q = String(req.query.q || "").trim().slice(0, 60) || null;
+        const like = q ? "%" + q.replace(/[%_\\]/g, "") + "%" : null;
+        const emp = req.query.emp === "soares" || req.query.emp === "amazonia" ? req.query.emp : null;
+        const [{ agora }] = await sql`SELECT now() AS agora`;
+        const linhas = await sql`SELECT id, numero, fila, ordem, arquivado, dados, criado_em, atualizado_em, miniatura, (arte IS NOT NULL) AS tem_arte
+          FROM pedidos WHERE arquivado
+            AND (${de}::date IS NULL OR (atualizado_em AT TIME ZONE 'America/Manaus')::date >= ${de}::date)
+            AND (${ate}::date IS NULL OR (atualizado_em AT TIME ZONE 'America/Manaus')::date <= ${ate}::date)
+            AND (${like}::text IS NULL OR numero ILIKE ${like}::text OR dados->>'cliente' ILIKE ${like}::text OR dados->>'material' ILIKE ${like}::text OR dados->>'telefone' ILIKE ${like}::text)
+            AND (${emp}::text IS NULL OR (CASE WHEN ${emp}::text = 'soares' THEN dados->>'empresa' = 'soares' ELSE COALESCE(dados->>'empresa', '') <> 'soares' END))
+          ORDER BY atualizado_em DESC LIMIT 400`;
+        return res.status(200).json({ agora: new Date(agora).toISOString(), itens: linhas.filter(r => veFila(r.fila)).map(saida) });
+      }
       /* a lista não traz as imagens, só se o pedido tem arte */
       const [{ agora }] = await sql`SELECT now() AS agora`;
       const linhas = req.query.entregues === "1"
@@ -539,6 +563,18 @@ export default async function handler(req, res) {
       return res.status(200).json({ item: saida(linha) });
     }
 
+    if (req.method === "DELETE" && req.query.entregues7 === "1") {
+      if (!sessao.adm) return res.status(403).json({ erro: "Só o ADM pode excluir os pedidos entregues." });
+      const b = corpo();
+      const ok = await conferirLogin("ADM", String(b.senha || ""));
+      if (!ok || ok.papel !== "adm") {
+        await auditar(sql, sessao, "senha errada", { detalhe: "Tentou excluir os pedidos entregues dos últimos 7 dias com a senha do ADM errada" });
+        return res.status(403).json({ erro: "Senha do ADM incorreta." });
+      }
+      const apagados = await sql`DELETE FROM pedidos WHERE arquivado AND atualizado_em >= now() - interval '7 days' RETURNING id, numero`;
+      await auditar(sql, sessao, "excluiu", { detalhe: "Excluiu " + apagados.length + " pedido(s) entregue(s) dos últimos 7 dias: " + apagados.map(r => "#" + (r.numero || r.id)).slice(0, 60).join(", ") });
+      return res.status(200).json({ ok: true, excluidos: apagados.length });
+    }
     if (req.method === "DELETE") {
       const id = parseInt(req.query.id, 10);
       if (!id) return res.status(400).json({ erro: "Informe o id." });
