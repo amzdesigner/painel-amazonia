@@ -757,6 +757,37 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .det-zap-onde:hover{background:var(--card-2)}
 .det-zap-pronto{background:#128c4a;box-shadow:0 2px 8px rgba(18,140,74,.35)}
 .det-avisado{flex-basis:100%;font-size:12.5px;font-weight:700;color:#25d366}
+.ent-box{max-width:1080px;width:min(1080px,calc(100vw - 24px))}
+.ent-filtros{display:grid;gap:10px;margin-bottom:12px}
+.ent-busca{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card-2)}
+.ent-busca svg{width:18px;height:18px;opacity:.6;flex:none}
+.ent-busca input{flex:1;border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;padding:11px 0;outline:none;min-width:0}
+.ent-emp{justify-self:start;flex-wrap:wrap}
+.ent-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.ent-linha .f{margin:0;min-width:120px;flex:1 1 120px}
+.ent-linha .btn{flex:none}
+.ent-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.ent-info{margin:0;font-size:14px;opacity:.85}
+#ent-excluir7{display:inline-flex;align-items:center;gap:7px}#ent-excluir7 svg{width:16px;height:16px}
+#ent-excluir7[hidden]{display:none}
+.ent-tbl tbody tr{cursor:pointer}.ent-tbl tbody tr:hover td{background:var(--accent-soft)}
+.ent-tbl .abre{width:130px;white-space:nowrap}
+.ent-gr{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:rgba(34,140,230,.15);color:#3b9cf0;white-space:nowrap}
+.ent-gr.sz{background:rgba(150,30,60,.22);color:#e0607e}
+.ent-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:start}
+#ox-modal .ox-box:has(.ent-prev){width:min(780px,calc(100vw - 24px));max-width:none}
+@media (max-width:640px){.ent-prev{grid-template-columns:1fr}}
+.ent-card .kc{pointer-events:none;cursor:default}
+.ent-card .kc .kc-pe,.ent-card .kc .kc-recibo{display:none}
+.ent-dados{display:grid;gap:7px}
+.ent-dado{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.ent-dado span{opacity:.65}.ent-dado b{text-align:right}
+.ent-mats{display:grid;gap:6px;margin-top:4px}
+.ent-mats div{display:grid;grid-template-columns:1fr auto;gap:0 10px;background:var(--card-2);border-radius:9px;padding:8px 10px}
+.ent-mats b{font-size:13.5px}.ent-mats span{grid-column:1;font-size:12.5px;opacity:.75}.ent-mats em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800}
+.ent-total{display:flex;justify-content:space-between;font-size:16px;padding:6px 2px}
+.ent-aviso{background:rgba(224,72,72,.12);border:1px solid rgba(224,72,72,.4);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.ent-erro{color:#e04848;font-size:13px;font-weight:700;margin:6px 0 0;min-height:1em}
 .kb-selbt{display:inline-flex;align-items:center;gap:7px}.kb-selbt svg{width:17px;height:17px}
 .kb-selbt.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
 .kb.sel-modo .kc{cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -2091,7 +2122,7 @@ body.orc-dr-aberto{overflow:hidden}
         <button class="btn" type="button" id="ped-rasc" hidden title="Meus rascunhos" aria-label="Meus rascunhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>Rascunhos</span><span class="n" id="ped-rasc-n">0</span></button>
         <button class="btn" type="button" id="ped-revisar" hidden title="Artes para revisar" aria-label="Artes para revisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m9 12 2 2 4-4"/></svg><span>Artes para revisar</span><span class="n" id="ped-revisar-n">0</span></button>
         <button class="btn" type="button" id="ped-filas" hidden title="Filas" aria-label="Filas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><path d="M19.5 8v8M15.5 12h8"/></svg><span>Filas</span></button>
-        <button class="btn" type="button" id="ped-entregues-btn" title="Arquivados" aria-label="Arquivados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="m9 13 2 2 4-4"/></svg><span>Arquivados</span></button>
+        <button class="btn" type="button" id="ped-entregues-btn" title="Pedidos entregues" aria-label="Pedidos entregues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="m9 13 2 2 4-4"/></svg><span>Pedidos entregues</span></button>
         <button class="btn primary" type="button" id="ped-novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Novo pedido</span></button>
       </div>
       <div class="top-acoes" id="top-rel" hidden>
@@ -3329,17 +3360,34 @@ body.orc-dr-aberto{overflow:hidden}
   </div>
 
   <div class="modal" id="ent-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ent-titulo">
-    <div class="modal-box">
-      <div class="modal-cab"><h2 id="ent-titulo">Pedidos arquivados</h2><button class="btn-x" type="button" id="ent-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-box ent-box">
+      <div class="modal-cab"><h2 id="ent-titulo">Pedidos entregues</h2><button class="btn-x" type="button" id="ent-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="modal-corpo">
+        <div class="ent-filtros">
+          <label class="ent-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ent-q" placeholder="Nº do pedido, cliente ou material" autocomplete="off"></label>
+          <div class="kb-emp ent-emp" id="ent-emp" role="group" aria-label="Gráfica que criou o pedido">
+            <button type="button" data-emp="" class="on">Todas</button><button type="button" data-emp="amazonia">Amazônia Gráfica</button><button type="button" data-emp="soares"><i class="dot-vinho"></i>Gráfica Soares</button>
+          </div>
+          <div class="ent-linha">
+            <label class="f"><span>Data de</span><input type="date" id="ent-de"></label>
+            <label class="f"><span>até</span><input type="date" id="ent-ate"></label>
+            <label class="f"><span>Hora de</span><input type="time" id="ent-hde"></label>
+            <label class="f"><span>até</span><input type="time" id="ent-hate"></label>
+            <button class="btn" type="button" id="ent-limpar">Limpar filtros</button>
+          </div>
+        </div>
+        <div class="ent-topo">
+          <p class="ent-info" id="ent-info"></p>
+          <button class="btn danger" type="button" id="ent-excluir7" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Excluir entregues dos últimos 7 dias</button>
+        </div>
         <div class="tblwrap">
-          <table class="tbl hist">
-            <thead><tr><th>Nº</th><th>Cliente</th><th>Material</th><th>Qtd.</th><th>Arquivado em</th><th class="abre"></th></tr></thead>
+          <table class="tbl hist ent-tbl">
+            <thead><tr><th>Nº</th><th>Gráfica</th><th>Cliente</th><th>Material</th><th>Entregue em</th><th class="abre"></th></tr></thead>
             <tbody id="ent-lista"></tbody>
           </table>
-          <div class="vazio" id="ent-vazio">Nenhum pedido arquivado ainda.</div>
+          <div class="vazio" id="ent-vazio">Nenhum pedido entregue ainda.</div>
         </div>
-        <p class="hint">Marque “Arquivar” no card da fila Pedido entregue para ele sair do quadro e vir para cá. “Voltar” devolve o pedido para a fila Pedido entregue.</p>
+        <p class="hint">Marque “Arquivar” no card da fila Pedido entregue para ele sair do quadro e vir para cá. Toque no pedido para ver o card. “Voltar” devolve o pedido para a fila Pedido entregue.</p>
       </div>
     </div>
   </div>
@@ -7016,6 +7064,11 @@ function fecharOx() { oxAt = null; fecharModal($("#ox-modal")); }
    A cada atualização do painel, coloque uma entrada NOVA NO TOPO (id diferente).
    Só pontos importantes, frases curtas. "aba" (opcional) = só mostra para quem tem essa aba. */
 const NOVIDADES = [
+  { id: "2026-12-18d", data: "18/12/2026", itens: [
+    { t: "Arquivados agora é Pedidos entregues", d: "Busca por nº, cliente ou material e filtros de data, hora e gráfica (Amazônia ou Soares).", aba: "ped" },
+    { t: "Ver o pedido entregue", d: "Toque no pedido da lista para ver o card e os detalhes dele.", aba: "ped" },
+    { t: "Excluir entregues dos últimos 7 dias", d: "Botão só do ADM, pede a senha do ADM master.", adm: true }
+  ] },
   { id: "2026-12-18c", data: "18/12/2026", itens: [
     { t: "Selecionar vários cards", d: "Em Pedidos, toque em Selecionar, marque os cards (ou Selecionar todos na fila) e use Mover para… ou Arquivar de uma vez.", aba: "ped" }
   ] },
@@ -7031,7 +7084,7 @@ const NOVIDADES = [
   ] }
 ];
 function novidadesPara(lista) {
-  const ok = i => (!i.aba || podeAba(i.aba)) && (!i.valores || !semValores());
+  const ok = i => (!i.aba || podeAba(i.aba)) && (!i.valores || !semValores()) && (!i.adm || ehAdm());
   return lista.map(n => Object.assign({}, n, { itens: n.itens.filter(ok) })).filter(n => n.itens.length);
 }
 function chaveNov() { return "amz_novidade_" + ((sessao && sessao.usuario) || ""); }
@@ -9354,7 +9407,7 @@ function cardPedido(p, fila, idxFila) {
     setTimeout(() => {
       if (ultimo) {
         atualizarPedido(p.id, { arquivado: true });
-        say("Pedido #" + p.numero + " arquivado. Ele fica guardado em “Arquivados”.", "ok");
+        say("Pedido #" + p.numero + " arquivado. Ele fica guardado em “Pedidos entregues”.", "ok");
       } else {
         const prox = FILAS[idxFila + 1].id;
         pedChegou = p.id;
@@ -9585,13 +9638,13 @@ $("#sel-arquivar").addEventListener("click", async () => {
   const fora = lista.length - podem.length;
   const ok = await confirmar("Arquivar " + podem.length + (podem.length === 1 ? " pedido?" : " pedidos?"), {
     titulo: "Arquivar", sim: "Arquivar", nao: "Voltar",
-    detalhe: "Eles saem do quadro e ficam guardados em “Arquivados”." + (fora ? " " + fora + " pedido(s) fora de " + filaInfo(ultima).nome + " não serão arquivados." : "")
+    detalhe: "Eles saem do quadro e ficam guardados em “Pedidos entregues”." + (fora ? " " + fora + " pedido(s) fora de " + filaInfo(ultima).nome + " não serão arquivados." : "")
   });
   if (!ok) return;
   let n = 0;
   for (const p of podem) if (await atualizarPedido(p.id, { arquivado: true })) n++;
   ligarSel(false);
-  say(n + (n === 1 ? " pedido arquivado." : " pedidos arquivados.") + " Ficam guardados em “Arquivados”.", "ok");
+  say(n + (n === 1 ? " pedido arquivado." : " pedidos arquivados.") + " Ficam guardados em “Pedidos entregues”.", "ok");
 });
 document.addEventListener("touchmove", e => { if (pedDrag) e.preventDefault(); }, { passive: false });
 $("#kb").addEventListener("pointerdown", e => {
@@ -9904,30 +9957,142 @@ $("#pm-excluir").addEventListener("click", async () => {
 ["pm-fechar", "pm-cancelar"].forEach(id => $("#" + id).addEventListener("click", () => tentarFecharPedido()));
 $("#ped-novo").addEventListener("click", () => abrirPedidoModal(null, "atendimento"));
 
-/* ---------- entregues ---------- */
-async function abrirEntregues() {
-  if (!podeGravarPed()) return;
+/* ---------- pedidos entregues (arquivados): busca, filtros, card e exclusão ---------- */
+let entLista = [], entEmp = "", entTimer = null, entVez = 0;
+const entEmpresa = p => p.empresa === "soares" ? "soares" : "amazonia";
+function entLocalDT(iso) { const d = new Date(iso); return { dia: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), hora: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") }; }
+function entFiltrados() {
+  const q = semAcentoTxt($("#ent-q").value.trim()), de = $("#ent-de").value, ate = $("#ent-ate").value, hde = $("#ent-hde").value, hate = $("#ent-hate").value;
+  return entLista.filter(p => {
+    if (entEmp && entEmpresa(p) !== entEmp) return false;
+    if (q && !semAcentoTxt([p.numero, p.cliente, p.material, p.telefone, p.contato, p.descricao, (itensDoPedido(p) || []).map(i => i.material).join(" ")].join(" ")).includes(q)) return false;
+    if (!p.atualizado) return !(de || ate || hde || hate);
+    const t = entLocalDT(p.atualizado);
+    if (de && t.dia < de) return false;
+    if (ate && t.dia > ate) return false;
+    if (hde && t.hora < hde) return false;
+    if (hate && t.hora > hate) return false;
+    return true;
+  });
+}
+function entRender() {
+  const l = entFiltrados();
+  $("#ent-lista").innerHTML = l.map(p => {
+    const sz = entEmpresa(p) === "soares";
+    const mats = (itensDoPedido(p) || []).map(i => i.material).filter(Boolean);
+    return '<tr class="ent-tr" data-id="' + escapa(p.id) + '"><td class="num">#' + escapa(p.numero) + '</td>' +
+      '<td><span class="ent-gr' + (sz ? " sz" : "") + '">' + (sz ? "Gráfica Soares" : "Amazônia Gráfica") + '</span></td>' +
+      '<td class="cli">' + escapa(p.cliente || "—") + '</td>' +
+      '<td class="quem">' + escapa(mats.length ? mats.slice(0, 2).join(", ") + (mats.length > 2 ? " +" + (mats.length - 2) : "") : (p.material || "—")) + '</td>' +
+      '<td class="qnd">' + (p.atualizado ? dataHora(p.atualizado) : "—") + '</td>' +
+      '<td class="abre"><button type="button" data-ver>Ver</button> <button type="button" data-voltar>Voltar</button></td></tr>';
+  }).join("");
+  $("#ent-vazio").hidden = l.length > 0;
+  $("#ent-vazio").textContent = entLista.length ? "Nenhum pedido entregue com esses filtros." : "Nenhum pedido entregue ainda.";
+  const filtrando = $("#ent-q").value.trim() || entEmp || $("#ent-de").value || $("#ent-ate").value || $("#ent-hde").value || $("#ent-hate").value;
+  $("#ent-info").innerHTML = "<b>" + l.length + "</b> " + (l.length === 1 ? "pedido entregue" : "pedidos entregues") + (filtrando ? " com esses filtros" : "") + (entLista.length >= 400 ? " · mostrando os 400 mais recentes, use os filtros para achar os mais antigos" : "");
+  $("#ent-lista").querySelectorAll("tr").forEach(tr => {
+    const p = entLista.find(x => String(x.id) === tr.dataset.id);
+    tr.addEventListener("click", ev => { if (ev.target.closest("[data-voltar]")) return; entVer(p); });
+    tr.querySelector("[data-voltar]").addEventListener("click", ev => { ev.stopPropagation(); entVoltar(p); });
+  });
+}
+async function entCarregar() {
+  const vez = ++entVez;
   let lista = [];
   if (modoHist === "nuvem") {
-    try { lista = (await apiPed("GET", "?entregues=1")).itens || []; }
-    catch (e) { say("Não consegui carregar os arquivados: " + (e.msg || "sem conexão") + ".", "err"); return; }
+    const qs = new URLSearchParams({ entregues: "1" });
+    if ($("#ent-q").value.trim()) qs.set("q", $("#ent-q").value.trim());
+    if (entEmp) qs.set("emp", entEmp);
+    if ($("#ent-de").value) qs.set("de", $("#ent-de").value);
+    if ($("#ent-ate").value) qs.set("ate", $("#ent-ate").value);
+    try { lista = (await apiPed("GET", "?" + qs.toString())).itens || []; }
+    catch (e) { if (vez === entVez) say("Não consegui carregar os pedidos entregues: " + (e.msg || "sem conexão") + ".", "err"); return false; }
   } else lista = pedLocal.filter(p => p.arquivado).sort((a, b) => (b.atualizado || "").localeCompare(a.atualizado || ""));
-  $("#ent-lista").innerHTML = lista.map(p =>
-    '<tr><td class="num">#' + escapa(p.numero) + '</td><td class="cli">' + escapa(p.cliente || "—") + '</td>' +
-    '<td class="quem">' + escapa(p.material || "—") + '</td><td class="num">' + escapa(p.quantidade || "—") + '</td>' +
-    '<td class="qnd">' + (p.atualizado ? dataHora(p.atualizado) : "—") + '</td>' +
-    '<td class="abre"><button type="button" data-id="' + escapa(p.id) + '">Voltar</button></td></tr>').join("");
-  $("#ent-vazio").hidden = lista.length > 0;
-  $("#ent-lista").querySelectorAll("button").forEach(b => b.addEventListener("click", async () => {
-    const p = lista.find(x => x.id === b.dataset.id);
-    if (!pedidos.some(x => x.id === p.id)) pedidos.push(Object.assign({}, p));
-    pedChegou = p.id;
-    const ok = await atualizarPedido(p.id, { arquivado: false, fila: "entregue", ordem: ordemFinal("entregue", p.id) });
-    if (ok) { b.closest("tr").remove(); if (!$("#ent-lista").children.length) $("#ent-vazio").hidden = false; say("Pedido #" + p.numero + " voltou para Pedido entregue.", "ok"); }
-  }));
+  if (vez !== entVez) return false;
+  entLista = lista; entRender(); return true;
+}
+function entAgendar() { clearTimeout(entTimer); entRender(); entTimer = setTimeout(entCarregar, 400); }
+async function entVoltar(p) {
+  if (!p || !podeGravarPed()) return false;
+  if (!pedidos.some(x => x.id === p.id)) pedidos.push(Object.assign({}, p));
+  pedChegou = p.id;
+  const ok = await atualizarPedido(p.id, { arquivado: false, fila: "entregue", ordem: ordemFinal("entregue", p.id) });
+  if (ok) { entLista = entLista.filter(x => x.id !== p.id); entRender(); say("Pedido #" + p.numero + " voltou para Pedido entregue.", "ok"); }
+  return ok;
+}
+function entVer(p) {
+  if (!p) return;
+  const its = itensDoPedido(p) || [], sz = entEmpresa(p) === "soares";
+  const linha = (r, v) => v ? '<div class="ent-dado"><span>' + r + '</span><b>' + escapa(v) + '</b></div>' : "";
+  const total = its.reduce((a, i) => a + parseReal(i.preco), 0) || parseReal(p.preco);
+  abrirOx({
+    titulo: "Pedido #" + p.numero + " · entregue", ok: "Fechar", semCancelar: true, extra: "Voltar para Pedido entregue", largo: true,
+    aoExtra: async () => { if (await entVoltar(p)) fecharOx(); },
+    html: '<div class="ent-prev"><div class="ent-card"></div><div class="ent-dados">' +
+      linha("Gráfica", sz ? "Gráfica Soares" : "Amazônia Gráfica") +
+      linha("Criado em", p.criado ? dataHora(p.criado) : "") +
+      linha("Entregue em", p.atualizado ? dataHora(p.atualizado) : "") +
+      linha("Atendente", p.atendente || "") + linha("Designer", p.designer || "") +
+      linha("Contato", [p.contato, p.telefone].filter(Boolean).join(" · ")) +
+      (its.length ? '<div class="ent-mats">' + its.map(i => '<div><b>' + escapa(String(i.material || "").toUpperCase()) + '</b><span>' +
+        escapa([i.descricao, i.medidas, i.quantidade ? i.quantidade + (/^\d+$/.test(String(i.quantidade)) ? " un." : "") : ""].filter(Boolean).join(" · ")) + '</span>' +
+        (!semValores() && parseReal(i.preco) ? '<em>' + fmtReal(parseReal(i.preco)) + '</em>' : "") + '</div>').join("") + '</div>' : "") +
+      (!semValores() && total ? '<div class="ent-total"><span>Total</span><b>' + fmtReal(total) + '</b></div>' : "") +
+      (p.obs ? linha("Observação", p.obs) : "") + '</div></div>',
+    montar: c => {
+      const ult = FILAS.length - 1;
+      const card = cardPedido(p, FILAS[ult] || filaInfo("entregue"), ult);
+      card.classList.add("ent-kc"); card.tabIndex = -1;
+      c.querySelector(".ent-card").appendChild(card);
+    }
+  });
+}
+async function abrirEntregues() {
+  if (!podeGravarPed()) return;
+  $("#ent-excluir7").hidden = !ehAdm() || modoHist !== "nuvem";
   abrirModal($("#ent-modal"));
+  $("#ent-info").textContent = "Carregando…";
+  if (!(await entCarregar())) entRender();
 }
 $("#ped-entregues-btn").addEventListener("click", abrirEntregues);
+$("#ent-q").addEventListener("input", entAgendar);
+["ent-de", "ent-ate"].forEach(id => $("#" + id).addEventListener("change", entAgendar));
+["ent-hde", "ent-hate"].forEach(id => $("#" + id).addEventListener("input", entRender));
+document.querySelectorAll("#ent-emp [data-emp]").forEach(b => b.addEventListener("click", () => {
+  entEmp = b.dataset.emp;
+  document.querySelectorAll("#ent-emp [data-emp]").forEach(x => x.classList.toggle("on", x === b));
+  entAgendar();
+}));
+$("#ent-limpar").addEventListener("click", () => {
+  ["ent-q", "ent-de", "ent-ate", "ent-hde", "ent-hate"].forEach(id => $("#" + id).value = "");
+  entEmp = ""; document.querySelectorAll("#ent-emp [data-emp]").forEach(x => x.classList.toggle("on", !x.dataset.emp));
+  entAgendar();
+});
+$("#ent-excluir7").addEventListener("click", async () => {
+  if (!ehAdm()) return;
+  let n = 0;
+  try { n = (await apiPed("GET", "?entregues7=1")).n || 0; } catch (e) { say("Não consegui contar os pedidos: " + (e.msg || "sem conexão") + ".", "err"); return; }
+  if (!n) { say("Nenhum pedido foi entregue nos últimos 7 dias.", "info"); return; }
+  abrirOx({
+    titulo: "Excluir pedidos entregues", ok: "Excluir " + n + (n === 1 ? " pedido" : " pedidos"),
+    html: '<div class="ent-aviso"><b>' + n + (n === 1 ? " pedido entregue" : " pedidos entregues") + ' nos últimos 7 dias</b> serão excluídos de vez, com artes e tudo. Não dá para desfazer.</div>' +
+      '<label class="f"><span>Senha do ADM master</span><input type="password" id="ent-senha" autocomplete="current-password" data-foco></label><p class="ent-erro" id="ent-erro"></p>',
+    pronto: async () => {
+      const senha = $("#ent-senha").value;
+      if (!senha) { $("#ent-erro").textContent = "Digite a senha do ADM."; return false; }
+      $("#ox-ok").disabled = true;
+      try {
+        const r = await apiPed("DELETE", "?entregues7=1", { senha });
+        say(r.excluidos + (r.excluidos === 1 ? " pedido entregue excluído." : " pedidos entregues excluídos."), "ok");
+        entCarregar();
+        return true;
+      } catch (e) { $("#ent-erro").textContent = e.msg || "Não consegui excluir."; $("#ent-senha").select(); return false; }
+      finally { $("#ox-ok").disabled = false; }
+    }
+  });
+});
+
 
 /* ---------- notificações no celular (push) ---------- */
 const pushSuportado = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && (location.protocol === "https:" || location.hostname === "localhost") && !(window.claude && window.claude.use);
@@ -12859,7 +13024,7 @@ function renderRelatorio() {
     const rm = ev.target.closest("[data-rm]");
     if (rm) { ev.stopPropagation(); excluirVenda(rm.dataset.rm); return; }
     if (e.vendaId) abrirVenda(historico.find(h => (h.id || h.quando) === e.vendaId));
-    else if (e.pedidoId) { const p = pedidos.find(x => x.id === e.pedidoId); if (p) { irPara("ped"); abrirDetalhe(p); } else say("Esse pedido está arquivado. Veja em Pedidos → Arquivados."); }
+    else if (e.pedidoId) { const p = pedidos.find(x => x.id === e.pedidoId); if (p) { irPara("ped"); abrirDetalhe(p); } else say("Esse pedido já foi entregue. Veja em Pedidos → Pedidos entregues."); }
   }));
 }
 function mudarDia(n) { const d = new Date(relDia + "T12:00:00"); d.setDate(d.getDate() + n); relDia = iso(d); carregarRelatorio(); }
