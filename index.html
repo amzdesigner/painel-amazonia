@@ -788,6 +788,8 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .ent-total{display:flex;justify-content:space-between;font-size:16px;padding:6px 2px}
 .ent-aviso{background:rgba(224,72,72,.12);border:1px solid rgba(224,72,72,.4);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}
 .ent-erro{color:#e04848;font-size:13px;font-weight:700;margin:6px 0 0;min-height:1em}
+.cm-sub{font-weight:600;text-transform:none;letter-spacing:0;opacity:.6;margin-left:4px}
+.cm-semmin{margin:6px 0 2px;font-weight:700}
 .kb-selbt{display:inline-flex;align-items:center;gap:7px}.kb-selbt svg{width:17px;height:17px}
 .kb-selbt.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
 .kb.sel-modo .kc{cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -1037,8 +1039,13 @@ body.kb-arrastando .kb{scroll-snap-type:none}
 @media (max-width:820px){.det-corpo{grid-template-columns:1fr}}
 .det-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .det-sec h3{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.det-mat{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.det-mat:first-child{padding-top:0}
+.det-mat{display:flex;gap:12px;align-items:flex-start;padding:10px 10px;border-bottom:1px solid var(--line);border-radius:10px;cursor:pointer;transition:box-shadow .2s,background .2s;margin:0 -10px}
+.det-mat:first-child{padding-top:10px}
+.det-mat:hover{background:rgba(30,80,180,.07)}
+.det-mat.on{background:rgba(20,60,160,.16);box-shadow:0 0 0 2px #1d4ed8,0 6px 22px rgba(15,45,140,.55);border-bottom-color:transparent}
+.det-mat-n{font-style:normal;color:#3b82f6;font-weight:900;margin-right:2px}
+.det-mat.on .det-mat-n{color:#60a5fa}
+.det-cap-n{font-style:normal;margin-left:8px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:#1d4ed8;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:1px}
 .det-mat-txt{flex:1;min-width:0}
 .det-mat-txt b{display:block;font-size:14.5px}
 .det-mat-txt span{display:block;color:var(--muted);font-size:13px;margin-top:2px;word-break:break-word}
@@ -3228,6 +3235,7 @@ body.orc-dr-aberto{overflow:hidden}
           <div class="pm-camisa-cab"><h3>Venda de camisa</h3><button class="btn-x" type="button" id="cm-fechar" aria-label="Fechar venda de camisa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
           <div class="f"><span>Tabela de preços</span><div class="seg cm-seg" id="cm-tabela"></div></div>
           <div class="f"><span>Tipo de camisa</span><div class="seg cm-seg" id="cm-tipo"></div></div>
+          <div class="f"><span>Mesclar com outro tipo <small class="cm-sub">ex.: polo com manga longa</small></span><div class="cm-arte-linha"><div class="seg cm-seg" id="cm-mescla"></div><label class="cm-taxa" id="cm-mescla-box" hidden><span>Acréscimo por peça + R$</span><input type="text" id="cm-mescla-add" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div></div>
           <div class="f"><span>Tecido</span><div class="seg cm-seg" id="cm-tecido"></div></div>
           <div class="f"><span>Tipo de gola</span><div class="seg cm-seg" id="cm-gola"></div></div>
           <div class="grid-c">
@@ -3240,6 +3248,7 @@ body.orc-dr-aberto{overflow:hidden}
           </div>
           <button class="btn cm-tam-extra" type="button" id="cm-tam-extra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar tamanho extra (ex.: infantil)</button>
           <p class="cm-aviso" id="cm-aviso" hidden></p>
+          <label class="pg-check cm-semmin" id="cm-semmin-box" hidden><input type="checkbox" id="cm-semmin"> Ignorar o pedido mínimo nesta venda</label>
           <div class="cm-rodape">
             <div class="cm-total"><span>Total da camisa · <em id="cm-qtd">0 peças</em></span><b id="cm-total">R$ 0,00</b></div>
             <div class="cm-bts"><button class="btn" type="button" id="cm-cancelar">Cancelar</button><button class="btn primary" type="button" id="cm-ok">Adicionar ao pedido</button></div>
@@ -7064,6 +7073,11 @@ function fecharOx() { oxAt = null; fecharModal($("#ox-modal")); }
    A cada atualização do painel, coloque uma entrada NOVA NO TOPO (id diferente).
    Só pontos importantes, frases curtas. "aba" (opcional) = só mostra para quem tem essa aba. */
 const NOVIDADES = [
+  { id: "2026-12-22", data: "22/12/2026", itens: [
+    { t: "Mesclar tipo de camisa", d: "Na venda de camisa, Mesclar com outro tipo: ex.: Polo + Manga longa, com o acréscimo por peça (já vem + R$ 10,00, dá para mudar).", aba: "ped" },
+    { t: "Ignorar o pedido mínimo", d: "Na venda de camisa com mínimo (ex.: polo, 10 peças), marque Ignorar o pedido mínimo para vender menos.", aba: "ped" },
+    { t: "Arte ligada ao material", d: "No pedido aberto, os materiais vêm numerados (1., 2.…). A arte aberta acende em azul o material dela; tocar no material mostra a arte dele.", aba: "ped" }
+  ] },
   { id: "2026-12-18d", data: "18/12/2026", itens: [
     { t: "Arquivados agora é Pedidos entregues", d: "Busca por nº, cliente ou material e filtros de data, hora e gráfica (Amazônia ou Soares).", aba: "ped" },
     { t: "Ver o pedido entregue", d: "Toque no pedido da lista para ver o card e os detalhes dele.", aba: "ped" },
@@ -8888,7 +8902,7 @@ async function completarMiniaturas() {
         let artes = artesCompletasLocais(p);
         if (!artes.length && modoHist === "nuvem") artes = ((await apiPed("GET", "?id=" + encodeURIComponent(p.id) + "&arte=1")).artes || []).filter(a => a && a.img);
         if (!artes.length) continue;
-        const minis = await gerarMinis(artes.map(a => ({ img: a.img, rotulo: a.material || (a.item ? "" : "Pedido todo") })));
+        const minis = await gerarMinis(artes.map(a => ({ img: a.img, item: a.item || "", rotulo: a.material || (a.item ? "" : "Pedido todo") })));
         if (!minis.length) continue;
         if (modoHist === "nuvem") {
           const r = await apiPed("PATCH", "?id=" + encodeURIComponent(p.id), { miniaturas: minis });
@@ -11052,7 +11066,7 @@ ligarZonaColar($("#pm-colar"), f => anexarArtePedido(f, -1));
 ligarBotaoColar($("#pm-colar-bt"), $("#pm-colar"), f => anexarArtePedido(f, -1));
 /* miniaturas leves de todas as artes, para o card e o resumo */
 async function miniaturasArtes() {
-  return gerarMinis(pmArtes.map(a => ({ img: a.img, rotulo: a.item ? nomeItemArte(a.item) : "Pedido todo" })));
+  return gerarMinis(pmArtes.map(a => ({ img: a.img, item: a.item || "", rotulo: a.item ? nomeItemArte(a.item) : "Pedido todo" })));
 }
 async function gerarMinis(lista) {
   const out = [];
@@ -11065,7 +11079,7 @@ async function gerarMinis(lista) {
       const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
       let q = 0.72, img = c.toDataURL("image/jpeg", q);
       while (img.length > 80000 && q > 0.4) { q -= 0.1; img = c.toDataURL("image/jpeg", q); }
-      out.push({ img, rotulo: a.rotulo || "" });
+      out.push(Object.assign({ img, rotulo: a.rotulo || "" }, a.item ? { item: String(a.item) } : {}));
     } catch (e) {}
   }
   return out;
@@ -11540,6 +11554,7 @@ function renderViewerDet() {
   if (!lista.length) {
     box.innerHTML = '<div class="det-sem">' + (detCarregando ? "Carregando as artes…" : "Nenhuma arte anexada neste pedido.") + '</div>' + htmlOriginais(detPed);
     ligarOriginais(box, detPed);
+    marcarMatDet();
     return;
   }
   detIdx = ((detIdx % lista.length) + lista.length) % lista.length;
@@ -11555,6 +11570,47 @@ function renderViewerDet() {
   box.querySelector(".det-view img").src = a.img;
   box.querySelectorAll(".det-thumbs button").forEach(b => { const x = (detMinis[+b.dataset.k] || lista[+b.dataset.k]); b.querySelector("img").src = x.img; b.addEventListener("click", () => { detIdx = +b.dataset.k; renderViewerDet(); }); });
   box.querySelectorAll(".det-view .kc-seta").forEach(b => b.addEventListener("click", () => { detIdx += b.classList.contains("dir") ? 1 : -1; renderViewerDet(); }));
+  marcarMatDet();
+}
+/* ---- arte <-> material: a arte aberta acende (sombra azul) o material dela, e tocar no material mostra a arte dele ---- */
+function itemDaArteDet(k) {
+  const lista = detArtes || detMinis, a = lista[k]; if (!a || !detPed) return "";
+  const its = itensDoPedido(detPed) || [];
+  const uid = (detArtes && detArtes[k] && detArtes[k].item) || a.item || (detMinis[k] && detMinis[k].item) || "";
+  if (uid && its.some(i => String(i.uid) === String(uid))) return String(uid);
+  const nome = semAcentoTxt(String(a.rotulo != null && a.rotulo !== "" ? a.rotulo : (a.material || "")).trim());
+  if (!nome || nome === "pedido todo") return "";
+  const achou = its.find(i => semAcentoTxt(String(i.material || "").trim()) === nome) || its.find(i => nome.startsWith(semAcentoTxt(String(i.material || "").trim())) && String(i.material || "").trim());
+  return achou ? String(achou.uid) : "";
+}
+function marcarMatDet() {
+  const box = document.getElementById("det-materiais"); if (!box) return;
+  const lista = detArtes || detMinis;
+  const uid = lista.length ? itemDaArteDet(detIdx) : "";
+  box.querySelectorAll(".det-mat").forEach(m => m.classList.toggle("on", !!uid && m.dataset.uid === uid));
+  const cap = document.querySelector("#det-viewer .det-cap");
+  if (cap) {
+    const m = uid && box.querySelector('.det-mat[data-uid="' + CSS.escape(uid) + '"]');
+    let tag = cap.querySelector(".det-cap-n"); if (tag) tag.remove();
+    if (m) { tag = document.createElement("i"); tag.className = "det-cap-n"; tag.textContent = "material " + m.dataset.n; cap.appendChild(tag); }
+  }
+}
+function ligarMatsDet(its) {
+  document.querySelectorAll("#det-materiais .det-mat").forEach(m => {
+    const ir = ev => {
+      if (ev.target.closest("button, a, input, select, label")) return;
+      const uid = m.dataset.uid, lista = detArtes || detMinis;
+      const k = lista.findIndex((x, j) => itemDaArteDet(j) === uid);
+      if (k >= 0) { detIdx = k; renderViewerDet(); }
+      else {
+        document.querySelectorAll("#det-materiais .det-mat").forEach(x => x.classList.toggle("on", x === m));
+        say("O material " + m.dataset.n + " não tem arte própria" + (lista.length ? " (as artes deste pedido são de outros materiais ou do pedido todo)." : "."), "info");
+      }
+    };
+    m.addEventListener("click", ir);
+    m.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ir(ev); } });
+  });
+  marcarMatDet();
 }
 /* ================= ARTES ORIGINAIS NO GOOGLE DRIVE =================
  * O arquivo vai direto do navegador para o Google Drive (pasta "PEDIDO #N"), sem passar pelo banco.
@@ -12017,11 +12073,13 @@ function renderDetalhe() {
   $("#det-materiais").innerHTML = its.length ? its.map(i => {
     const q = String(i.quantidade || ""), un = parseReal(i.precoUnit);
     const det = [i.medidas, q ? q + (/^\d+$/.test(q) ? " un." : "") + (un && !i.camisa ? " × " + fmtReal(un) : "") : ""].filter(Boolean).join(" · ");
-    return '<div class="det-mat"><div class="det-mat-txt"><b>' + escapa(String(i.material || "Sem material").toUpperCase()) + '</b>' +
+    const nOrd = its.indexOf(i) + 1;
+    return '<div class="det-mat" data-uid="' + escapa(i.uid || "") + '" data-n="' + nOrd + '" tabindex="0" title="Ver a arte deste material"><div class="det-mat-txt"><b><i class="det-mat-n">' + nOrd + '.</i> ' + escapa(String(i.material || "Sem material").toUpperCase()) + '</b>' +
       (i.descricao ? '<span>' + escapa(i.descricao) + '</span>' : "") + (det ? '<span>' + escapa(det) + '</span>' : "") + '</div>' +
       '<div class="det-mat-val">' + (parseReal(i.preco) ? fmtReal(parseReal(i.preco)) : "—") + '</div></div>';
   }).join("") + '<div class="det-total"><span>Total do pedido</span><b>' + fmtReal(total) + '</b></div>'
     : '<p class="hint" style="margin:0">Nenhum material informado.</p>';
+  ligarMatsDet(its);
   its.forEach(i => {
     let c = i.camisa; if (typeof c === "string") { try { c = JSON.parse(c); } catch (e) { c = null; } }
     if (!c || c.osId || !c.semOS) return;
@@ -12183,7 +12241,27 @@ const nomeArteCamisa = v => NOMES_ARTE[v] || "";
 const taxaArteCamisa = c => c && c.arte === "criar" ? (Number(c.taxaArte) || 0) : 0;
 
 /* preço unitário da venda: o editado à mão (lápis) ou o da tabela */
-function unitCm(tm, total) { return cm.precoManual && cm.precoManual[tm] != null ? cm.precoManual[tm] : precoUnitCamisa(cm.tipo, tm, total, cm.tecido, cm.gola); }
+function unitCm(tm, total) {
+  if (cm.precoManual && cm.precoManual[tm] != null) return cm.precoManual[tm];
+  const t = CAMISA[cm.tipo] || {};
+  /* pedido mínimo ignorado: abaixo da 1ª faixa usa o preço da 1ª faixa */
+  if (cm.semMinimo && t.faixas && t.faixas.length && !t.faixas.some(([de, ate]) => total >= de && total <= ate)) total = Math.max(total, Math.min(...t.faixas.map(f => f[0])));
+  const base = precoUnitCamisa(cm.tipo, tm, total, cm.tecido, cm.gola);
+  return base ? base + (cm.mescla ? (Number(cm.mesclaAdd) || 0) : 0) : 0;
+}
+/* nome do tipo mesclado: CAMISA POLO + MANGA LONGA = "CAMISA POLO MANGA LONGA" */
+function nomeMescla(tipo, mescla) {
+  const t = CAMISA[tipo] || {}; if (!mescla || !CAMISA[mescla]) return t.nome || "";
+  const extra = String(CAMISA[mescla].nome || "").replace(/^CAMISA\s+/, "");
+  return (t.nome || "") + (extra && !String(t.nome || "").includes(extra) ? " " + extra : "");
+}
+function addMesclaPadrao(mescla, total) {
+  const ref = CAMISA.curta ? "curta" : CAMISA_TIPOS[0][0];
+  const n = Math.max(total || 0, 1);
+  const a = precoUnitCamisa(mescla, "M", n, "", ""), b = precoUnitCamisa(ref, "M", n, "", "");
+  return a && b && a > b ? a - b : 10;
+}
+const minimoAtivo = t => !!(t && t.minimo) && !(cm && cm.semMinimo);
 /* tamanhos da tabela + os que vieram de fora dela (ex.: camisa lançada em Materiais) */
 const tamsCm = t => {
   const ex = (cm && cm.extras) || [];
@@ -12216,7 +12294,19 @@ function renderCamisa() {
   segCamisa("cm-tabela", EMPRESAS_MAL, cm.tabela, v => { cm.tabela = v; renderCamisa(); });
   if (!CAMISA[cm.tipo]) cm.tipo = CAMISA_TIPOS[0][0];
   const t = CAMISA[cm.tipo];
-  segCamisa("cm-tipo", CAMISA_TIPOS, cm.tipo, v => { cm.tipo = v; renderCamisa(); });
+  segCamisa("cm-tipo", CAMISA_TIPOS, cm.tipo, v => { cm.tipo = v; if (cm.mescla === v) cm.mescla = ""; renderCamisa(); });
+  const mesclas = CAMISA_TIPOS.filter(([v]) => v !== cm.tipo && CAMISA[v] && !CAMISA[v].porTamanho && !t.porTamanho);
+  if (cm.mescla && !mesclas.some(([v]) => v === cm.mescla)) cm.mescla = "";
+  $("#cm-mescla").closest(".f").hidden = !mesclas.length;
+  segCamisa("cm-mescla", [["", "Não"]].concat(mesclas), cm.mescla || "", v => {
+    cm.mescla = v;
+    if (v) cm.mesclaAdd = addMesclaPadrao(v, cm.total || 10);
+    renderCamisa();
+  });
+  $("#cm-mescla-box").hidden = !cm.mescla;
+  if (document.activeElement !== $("#cm-mescla-add")) $("#cm-mescla-add").value = cm.mescla && cm.mesclaAdd ? reais(cm.mesclaAdd) : "";
+  $("#cm-semmin-box").hidden = !t.minimo;
+  $("#cm-semmin").checked = !!cm.semMinimo;
   const golas = GOLAS_CAMISA.slice();
   if (cm.gola && !golas.some(g => g[0] === cm.gola)) golas.push([cm.gola, 0]);
   if (!cm.gola && golas.length) cm.gola = golas[0][0];
@@ -12290,12 +12380,13 @@ function renderCamisa() {
   $("#cm-total").textContent = fmtReal(cm.valor);
   const av = $("#cm-aviso");
   let msg = "";
-  if (t.minimo && total > 0 && total < t.minimo) msg = (t.rotulo || "Esse tipo") + " tem pedido mínimo de " + t.minimo + " unidades.";
+  if (minimoAtivo(t) && total > 0 && total < t.minimo) msg = (t.rotulo || "Esse tipo") + " tem pedido mínimo de " + t.minimo + " unidades. Para vender menos, marque “Ignorar o pedido mínimo”.";
+  else if (t.minimo && cm.semMinimo && total > 0 && total < t.minimo) msg = "Pedido mínimo ignorado: " + total + (total === 1 ? " peça" : " peças") + " com o preço da primeira faixa.";
   else if (t.faixas && total) { const f = t.faixas.find(([de, ate]) => total >= de && total <= ate); if (f) msg = total + " peças: preço da faixa " + (f[1] === Infinity ? "acima de " + (f[0] - 1) : f[0] + " a " + f[1]) + " unidades (" + fmtReal(f[2]) + " por peça" + (t.acrescimo !== false && Object.keys(ACRESCIMO_TAM).length ? ", mais o acréscimo de " + Object.keys(ACRESCIMO_TAM).join("/") : "") + ")."; }
   msg = "Tabela " + nomeTabelaMal(cm.tabela) + (msg ? " · " + msg : ".");
   av.textContent = msg; av.hidden = !msg;
-  av.style.background = t.minimo && total > 0 && total < t.minimo ? "" : "var(--card-2)";
-  av.style.color = t.minimo && total > 0 && total < t.minimo ? "" : "var(--muted)";
+  av.style.background = minimoAtivo(t) && total > 0 && total < t.minimo ? "" : "var(--card-2)";
+  av.style.color = minimoAtivo(t) && total > 0 && total < t.minimo ? "" : "var(--muted)";
   $("#cm-ok").textContent = cm.uid ? "Atualizar no pedido" : "Adicionar ao pedido";
 }
 $("#cm-tam-extra").addEventListener("click", () => {
@@ -12308,6 +12399,9 @@ $("#cm-tam-extra").addEventListener("click", () => {
     say("Tamanho " + extras.map(e => e.t).join(", ") + " só nesta venda (vai junto para a O.S.). O preço vem da tabela; ajuste no lápis se precisar.", "ok");
   });
 });
+$("#cm-mescla-add").addEventListener("input", () => { if (!cm) return; cm.mesclaAdd = parseReal($("#cm-mescla-add").value) || 0; renderCamisa(); });
+$("#cm-mescla-add").addEventListener("blur", () => { if (cm) $("#cm-mescla-add").value = cm.mescla && cm.mesclaAdd ? reais(cm.mesclaAdd) : ""; });
+$("#cm-semmin").addEventListener("change", () => { if (!cm) return; cm.semMinimo = $("#cm-semmin").checked; renderCamisa(); });
 $("#cm-taxa").addEventListener("input", () => { if (!cm) return; cm.taxaArte = parseReal($("#cm-taxa").value) || 0; renderCamisa(); });
 $("#cm-taxa").addEventListener("blur", () => { if (cm) $("#cm-taxa").value = cm.taxaArte ? reais(cm.taxaArte) : ""; });
 $("#cm-taxa-zero").addEventListener("click", ev => { ev.preventDefault(); if (!cm) return; cm.taxaArte = 0; $("#cm-taxa").value = ""; renderCamisa(); });
@@ -12338,11 +12432,12 @@ function adicionarCamisa(semOS) {
   renderCamisa();
   const t = CAMISA[cm.tipo];
   if (!cm.total) { say("Informe a quantidade de pelo menos um tamanho.", "err"); return null; }
-  if (t.minimo && cm.total < t.minimo) { say((t.rotulo || "Esse tipo") + " tem pedido mínimo de " + t.minimo + " unidades.", "err"); return null; }
+  if (minimoAtivo(t) && cm.total < t.minimo) { say((t.rotulo || "Esse tipo") + " tem pedido mínimo de " + t.minimo + " unidades. Marque “Ignorar o pedido mínimo” para vender menos.", "err"); return null; }
   const tams = tamsCm(t).filter(tm => parseInt(cm.qtd[tm], 10) > 0);
   const rotTam = {}, precoManual = {};
   tams.forEach(tm => { if (cm.rotTam[tm]) rotTam[tm] = cm.rotTam[tm]; if (cm.precoManual[tm] != null) precoManual[tm] = cm.precoManual[tm]; });
-  const camisa = { tabela: cm.tabela, tipo: cm.tipo, nome: t.nome, tecido: cm.tecido, gola: cm.gola || "", corgola: cm.corgola || "", golaBatida: cm.golaBatida === "SIM" ? "SIM" : "NÃO", arte: cm.arte, taxaArte: taxaArteCamisa(cm),
+  const nomeCam = nomeMescla(cm.tipo, cm.mescla);
+  const camisa = { tabela: cm.tabela, tipo: cm.tipo, nome: nomeCam, mescla: cm.mescla || "", mesclaAdd: cm.mescla ? (Number(cm.mesclaAdd) || 0) : 0, semMinimo: !!cm.semMinimo, tecido: cm.tecido, gola: cm.gola || "", corgola: cm.corgola || "", golaBatida: cm.golaBatida === "SIM" ? "SIM" : "NÃO", arte: cm.arte, taxaArte: taxaArteCamisa(cm),
     qtd: tams.reduce((o, tm) => (o[rotuloTam(tm)] = (o[rotuloTam(tm)] || 0) + parseInt(cm.qtd[tm], 10), o), {}),
     unit: tams.reduce((o, tm) => (o[rotuloTam(tm)] = unitCm(tm, cm.total), o), {}),
     rotTam, precoManual, extras: (cm.extras || []).filter(e => tams.includes(e.t)) };
@@ -12356,7 +12451,7 @@ function adicionarCamisa(semOS) {
   }
   Object.assign(it, {
     camisa, prod: null, produtoId: "", precoUnit: "", unit: "", precoManual: true,
-    material: t.nome,
+    material: nomeCam,
     descricao: [cm.tecido, cm.gola ? "gola " + cm.gola + (cm.corgola ? " " + cm.corgola : "") : "", cm.golaBatida === "SIM" ? "gola batida" : "", "arte: " + nomeArteCamisa(cm.arte).toLowerCase()].filter(Boolean).join(" · "),
     medidas: tams.map(tm => rotuloTam(tm) + " " + parseInt(cm.qtd[tm], 10)).join(" · "),
     quantidade: String(cm.total),
@@ -12386,7 +12481,7 @@ $("#cm-ok").addEventListener("click", async () => {
   renderCamisa();
   const t = CAMISA[cm.tipo];
   if (!cm.total) { say("Informe a quantidade de pelo menos um tamanho.", "err"); return; }
-  if (t.minimo && cm.total < t.minimo) { say((t.rotulo || "Esse tipo") + " tem pedido mínimo de " + t.minimo + " unidades.", "err"); return; }
+  if (minimoAtivo(t) && cm.total < t.minimo) { say((t.rotulo || "Esse tipo") + " tem pedido mínimo de " + t.minimo + " unidades. Marque “Ignorar o pedido mínimo” para vender menos.", "err"); return; }
   const sim = await confirmar("Deseja enviar para O.S de camisa?", { titulo: "O.S de camisa", detalhe: "Sim: salva o pedido e abre a O.S de camisa já preenchida com arte, tamanhos, tecido e gola. Não: a camisa fica só no pedido, com o botão “Enviar para O.S de camisa” para usar depois.", sim: "Sim, enviar", nao: "Não", perigo: false });
   const uid = adicionarCamisa(!sim);
   if (!uid) return;
