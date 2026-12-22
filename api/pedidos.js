@@ -138,7 +138,7 @@ function artesDoBanco(txt) {
   return [{ img: txt, item: "", material: "" }];
 }
 /* miniaturas das artes (pequenas), para o card do quadro passar de uma para outra.
-   Guardadas como JSON na coluna "miniatura": [{ img, rotulo }] */
+   Guardadas como JSON na coluna "miniatura": [{ img, rotulo, item? }] (item = uid do material da arte) */
 const MAX_MINI = 90000, MAX_MINIS = 600000;
 function lerMiniatura(b) {
   let lista = b.miniaturas;
@@ -146,7 +146,7 @@ function lerMiniatura(b) {
   if (lista === undefined) return undefined;
   if (!Array.isArray(lista) || lista.length > MAX_QTD_ARTES) return false;
   if (!lista.length) return null;
-  const limpas = lista.map(m => ({ img: m && m.img, rotulo: String((m && m.rotulo) || "").slice(0, 200) }));
+  const limpas = lista.map(m => Object.assign({ img: m && m.img, rotulo: String((m && m.rotulo) || "").slice(0, 200) }, m && m.item ? { item: String(m.item).slice(0, 60) } : {}));
   if (!limpas.every(m => imgOk(m.img) && m.img.length <= MAX_MINI)) return false;
   const txt = JSON.stringify(limpas);
   return txt.length > MAX_MINIS ? false : txt;
