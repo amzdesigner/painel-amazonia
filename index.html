@@ -790,6 +790,7 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .ent-erro{color:#e04848;font-size:13px;font-weight:700;margin:6px 0 0;min-height:1em}
 .cm-sub{font-weight:600;text-transform:none;letter-spacing:0;opacity:.6;margin-left:4px}
 .cm-semmin{margin:6px 0 2px;font-weight:700}
+.os-pedtag{display:block;font-size:10.5px;font-weight:800;color:#3b9cf0;white-space:nowrap;margin-top:2px}
 .kb-selbt{display:inline-flex;align-items:center;gap:7px}.kb-selbt svg{width:17px;height:17px}
 .kb-selbt.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
 .kb.sel-modo .kc{cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -2687,6 +2688,7 @@ body.orc-dr-aberto{overflow:hidden}
                 <option value="">Todos</option><option value="producao">Em produção</option><option value="pronta">Prontas</option><option value="entregue">Entregues</option><option value="atrasadas">Atrasadas</option>
               </select></label>
               <label class="f o-busca"><span>Buscar</span><input type="search" id="os-busca" placeholder="Cliente, nº da O.S., material ou quem fez" autocomplete="off"></label>
+              <label class="f o-busca-ped"><span>Pedido nº</span><input type="search" id="os-busca-ped" placeholder="Ex.: 76 ou 76/2026" inputmode="text" autocomplete="off"></label>
               <label class="f"><span>Modelo</span><select id="os-mod" class="sel"><option value="">Todos</option><option value="camisa">O.S. de camisa</option><option value="servico">Ordem de serviço</option></select></label>
             </div>
             <p class="o-resumo" id="os-resumo"></p>
@@ -7073,6 +7075,11 @@ function fecharOx() { oxAt = null; fecharModal($("#ox-modal")); }
    A cada atualização do painel, coloque uma entrada NOVA NO TOPO (id diferente).
    Só pontos importantes, frases curtas. "aba" (opcional) = só mostra para quem tem essa aba. */
 const NOVIDADES = [
+  { id: "2026-12-22b", data: "22/12/2026", itens: [
+    { t: "ESC fecha qualquer janela", d: "Aperte ESC para fechar a janela que está na frente. Na O.S., o X e o ESC perguntam antes se quer fechar ou continuar digitando." },
+    { t: "Buscar O.S. pelo nº do pedido", d: "Na lista de O.S., campo Pedido nº (ex.: 76 ou 76/2026).", aba: "os" },
+    { t: "O.S. já vinculada ao pedido", d: "Se já existe uma O.S. de camisa com o nº do pedido, o painel avisa e oferece visualizar, sem criar outra.", aba: "ped" }
+  ] },
   { id: "2026-12-22", data: "22/12/2026", itens: [
     { t: "Mesclar tipo de camisa", d: "Na venda de camisa, Mesclar com outro tipo: ex.: Polo + Manga longa, com o acréscimo por peça (já vem + R$ 10,00, dá para mudar).", aba: "ped" },
     { t: "Ignorar o pedido mínimo", d: "Na venda de camisa com mínimo (ex.: polo, 10 peças), marque Ignorar o pedido mínimo para vender menos.", aba: "ped" },
@@ -8483,7 +8490,14 @@ $("#os-escolha-x").addEventListener("click", fecharEscolha);
 $("#os-escolha").addEventListener("mousedown", e => { if (e.target.id === "os-escolha") fecharEscolha(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#os-escolha").hidden) fecharEscolha(); });
 $("#os-consultar").addEventListener("click", () => { mostrarListaOs(); setTimeout(() => $("#os-busca").focus(), 60); });
-$("#os-fechar").addEventListener("click", mostrarListaOs);
+$("#os-fechar").addEventListener("click", async () => {
+  if (osTemConteudo()) {
+    const ok = await confirmar("Deseja fechar a O.S.?", { titulo: osTipo === "servico" ? "Fechar a ordem de serviço" : "Fechar a O.S. de camisa", sim: "Fechar", nao: "Continuar digitando", perigo: false,
+      detalhe: "O que você digitou fica guardado aqui. Para voltar a esta O.S., use “Nova O.S.” ou abra ela na lista." });
+    if (!ok) return;
+  }
+  mostrarListaOs();
+});
 /* Limpar começa uma O.S. nova */
 $("#clear").addEventListener("click", () => { osEditId = null; osArteMudou = false; ["sv-material", "sv-quantidade", "sv-tecido", "os-pedido"].forEach(i => $("#" + i).value = ""); guardarOsEdit(); mostraModoOs(); });
 
@@ -8680,15 +8694,29 @@ document.querySelectorAll("#os-periodo button").forEach(b => b.addEventListener(
 }));
 $("#os-st").addEventListener("change", renderOsHist);
 $("#os-busca").addEventListener("input", renderOsHist);
+$("#os-busca-ped").addEventListener("input", renderOsHist);
 $("#os-mod").addEventListener("change", renderOsHist);
 
+/* nº do pedido escrito na O.S. ("O.S. referente ao pedido nº") */
+function pedNumDaOS(h) { const d = (h && h.dados) || {}; return String(d.pedidoNumero || (/Pedido #(\d+(?:\/\d+)?)/.exec(d.obs || "") || [])[1] || "").trim(); }
+/* 76 = 076 = #76 = 76/2026 (se um dos dois não tem o ano, compara só o número) */
+function mesmoPedidoNum(a, b) {
+  const pa = String(a || "").replace(/^#/, "").trim(), pb = String(b || "").replace(/^#/, "").trim();
+  if (!pa || !pb) return false;
+  const [na, aa] = pa.split("/"), [nb, ab] = pb.split("/");
+  if (!/^\d+$/.test(na || "") || !/^\d+$/.test(nb || "")) return pa.toLowerCase() === pb.toLowerCase();
+  if (parseInt(na, 10) !== parseInt(nb, 10)) return false;
+  return !aa || !ab || aa === ab;
+}
 function renderOsHist() {
   const de = $("#os-de").value ? new Date($("#os-de").value) : null;
   const ate = $("#os-ate").value ? new Date($("#os-ate").value + ":59") : null;
   const st = $("#os-st").value;
   const q = semAcentoTxt(($("#os-busca").value || "").trim());
+  const qPed = ($("#os-busca-ped").value || "").trim();
   const todos = historico.filter(h => h.tipo === "os");
   const lista = todos.filter(h => {
+    if (qPed && !mesmoPedidoNum(pedNumDaOS(h), qPed)) return false;
     const d = new Date(h.quando);
     if (de && d < de) return false;
     if (ate && d > ate) return false;
@@ -8706,7 +8734,7 @@ function renderOsHist() {
   $("#os-hist").innerHTML = lista.slice(0, 200).map(h => {
     const s = h.status || "producao";
     return '<tr class="' + (atrasada(h) ? "atrasada " : "") + (s === "entregue" ? "entregue" : "") + '">' +
-      '<td class="num">' + escapa(h.numero) + '</td>' +
+      '<td class="num">' + escapa(h.numero) + (pedNumDaOS(h) ? '<span class="os-pedtag">Pedido #' + escapa(pedNumDaOS(h)) + '</span>' : "") + '</td>' +
       '<td class="cli">' + escapa(h.cliente || "Sem cliente") + (h.dados && h.dados.modelo === "servico" ? '<span class="modelo">Serviço</span>' + (h.dados.material ? ' <span class="quem">· ' + escapa(h.dados.material) + '</span>' : "") : "") + (h.time ? ' <span class="quem">· time</span>' : "") + (h.pendente ? ' <span class="quem">· aguardando envio</span>' : "") + '</td>' +
       '<td class="num">' + (h.pecas || 0) + '</td>' +
       '<td class="ent">' + dataCurta(h.entrega) + (atrasada(h) ? " · atrasada" : "") + '</td>' +
@@ -10623,10 +10651,43 @@ $("#fl-salvar").addEventListener("click", async () => {
 });
 $("#ent-fechar").addEventListener("click", () => fecharModal($("#ent-modal")));
 document.querySelectorAll(".modal:not(.modal-conf):not(.pdf-modal)").forEach(m => m.addEventListener("mousedown", e => { if (e.target === m) { if (m.id === "ped-modal") tentarFecharPedido(); else fecharModal(m); } }));
-document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
-  const m = [...document.querySelectorAll(".modal:not(.modal-conf):not(.pdf-modal)")].find(x => !x.hidden);
-  if (m) { if (m.id === "ped-modal" && $("#pm-camisa").hidden) tentarFecharPedido(); else if (m.id !== "ped-modal") fecharModal(m); }
+/* ===== ESC fecha qualquer janela: sempre a de cima, uma por vez =====
+   Antes de tudo (captura) guarda o que está aberto; no fim, se nenhuma outra parte do painel tratou o ESC,
+   fecha a janela de cima tocando no X dela (assim valem as confirmações de cada uma). */
+const ESC_JANELAS = '.modal, [role="dialog"], .oi-tela, #orc-dr, .pm-camisa';
+const escVisivel = el => !el.hidden && !el.closest("[hidden]") && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+function escZ(el) { let z = 0; for (let x = el; x && x !== document.body; x = x.parentElement) { const v = parseInt(getComputedStyle(x).zIndex, 10); if (!isNaN(v) && v > z) z = v; } return z; }
+function escAbertas() { return [...document.querySelectorAll(ESC_JANELAS)].filter(el => !el.classList.contains("modal-conf") && el.id !== "pdf-modal" && escVisivel(el)); }
+function escDeCima() {
+  const abertas = escAbertas();
+  const folhas = abertas.filter(a => !abertas.some(b => b !== a && a.contains(b)));
+  folhas.sort((a, b) => (escZ(a) - escZ(b)) || (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  return folhas[folhas.length - 1] || null;
+}
+function escFechar(el) {
+  if (el.id === "ped-modal") { tentarFecharPedido(); return true; }
+  const dona = b => b.closest(ESC_JANELAS) === el;
+  const sels = ["[data-fechar]", ".btn-x", ".ox-x", '[id$="-fechar"]', '[id$="-x"]', 'button[aria-label^="Fechar"]', '[id$="-cancelar"]'];
+  for (const sel of sels) {
+    const b = [...el.querySelectorAll(sel)].find(x => dona(x) && escVisivel(x) && !x.disabled);
+    if (b) { b.click(); return true; }
+  }
+  const t = [...el.querySelectorAll("button")].find(x => dona(x) && escVisivel(x) && /^(fechar|cancelar|voltar)$/i.test(x.textContent.trim()));
+  if (t) { t.click(); return true; }
+  if (el.classList.contains("modal")) { fecharModal(el); return true; }
+  el.hidden = true; return true;
+}
+let escAntes = null;
+window.addEventListener("keydown", e => { if (e.key === "Escape") escAntes = escAbertas(); }, true);
+window.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+  if (!$("#conf-modal").hidden || !$("#pdf-modal").hidden) return;
+  const agora = escAbertas(), antes = escAntes || [];
+  if (agora.length !== antes.length || agora.some(x => !antes.includes(x))) return;   /* outra parte do painel já cuidou */
+  const el = escDeCima();
+  if (el) { e.preventDefault(); escFechar(el); return; }
+  /* sem janela aberta: na O.S. aberta, o ESC faz o mesmo que o X (com confirmação) */
+  if (!$("#view-os").hidden && osModo === "form") { e.preventDefault(); $("#os-fechar").click(); }
 });
 
 
@@ -12464,8 +12525,13 @@ function adicionarCamisa(semOS) {
   return it.uid;
 }
 /* manda uma camisa do pedido aberto para a O.S.: salva o pedido e abre a O.S. preenchida */
-function enviarCamisaParaOS(uid) {
+async function enviarCamisaParaOS(uid) {
   const it = pmItens.find(i => i.uid === uid); if (!it || !it.camisa) return;
+  const pAtual = pedEditId ? pedidos.find(x => x.id === pedEditId) : null;
+  if (pAtual && !it.camisa.osId && osAvulsasDoPedido(pAtual).length) {
+    fecharModal($("#ped-modal"));
+    if (await avisarOSJaVinculada(pAtual)) return;
+  }
   delete it.camisa.semOS;
   renderItensPed();
   if (!$("#pm-cliente").value.trim()) { say("Informe o nome do cliente e salve o pedido: a O.S. de camisa é criada junto.", "err"); $("#pm-cliente").focus(); return; }
@@ -12623,6 +12689,7 @@ async function regerarOSApagada(p, uid, btn, noCard) {
 const CAMPOS_DADOS_PED = ["cliente", "clienteId", "contato", "telefone", "material", "produtoId", "precoUnit", "descricao", "medidas", "quantidade", "preco", "prazo", "prioridade", "atendente", "obs", "qtdArtes",
   "metodoPag", "condPag", "entrada", "pagoEm", "restantePago", "restantePagoEm", "restanteMetodo", "designer", "empresa", "acabamento"];
 async function enviarOSDoDetalhe(p, uid, btn) {
+  if (await avisarOSJaVinculada(p)) return;
   if (btn) btn.disabled = true;
   try {
     const dados = dadosDoPedido(p);
@@ -12882,6 +12949,7 @@ $("#det-os").addEventListener("click", async () => {
     finally { btn.disabled = false; }
     return;
   }
+  if (await avisarOSJaVinculada(p)) return;
   const pend = cams.filter(x => !x.c.osId), susp = its.filter(pareceCamisa);
   if (!pedCompleto() || (!pend.length && !susp.length)) { say("O.S da Camisa não gerada!", "err"); return; }
   if (pend.length > 1) { abrirEscolhaOS(p, [], pend); return; }
@@ -12951,6 +13019,24 @@ async function gerarOSPendentes(p, uids, mostrar) {
 $("#osx-x").addEventListener("click", () => fecharModal($("#osx-modal")));
 $("#osx-fechar").addEventListener("click", () => fecharModal($("#osx-modal")));
 
+/* O.S. de camisa feita fora da venda, mas com o nº deste pedido em "O.S. referente ao pedido nº" */
+function osAvulsasDoPedido(p) {
+  if (!p || !p.numero) return [];
+  const ligadas = new Set(itensDoPedido(p).map(i => (lerCamisa(i.camisa) || {}).osId).filter(Boolean).map(String));
+  return historico.filter(h => h.tipo === "os" && !(h.dados && h.dados.modelo === "servico") && !ligadas.has(String(h.id || h.quando)) && mesmoPedidoNum(pedNumDaOS(h), p.numero))
+    .sort((a, b) => String(b.quando).localeCompare(String(a.quando)));
+}
+/* devolve true quando já existia O.S. (e mostra se a pessoa quiser): aí não cria outra */
+async function avisarOSJaVinculada(p) {
+  const lista = osAvulsasDoPedido(p); if (!lista.length) return false;
+  const h = lista[0];
+  const ver = await confirmar("Pedido já vinculado a uma O.S de Camisa, deseja visualizar?", {
+    titulo: "O.S da Camisa", sim: "Visualizar", nao: "Agora não", perigo: false,
+    detalhe: "A O.S. " + h.numero + (h.cliente ? " (" + h.cliente + ")" : "") + " foi feita com o nº deste pedido (#" + p.numero + ")" + (lista.length > 1 ? ". Há " + lista.length + " O.S. com esse número; abrindo a mais recente." : ".")
+  });
+  if (ver) { try { await verOSNoCard({ osId: h.id || h.quando, osNumero: h.numero }, p, null); } catch (e) { console.error(e); say("Não consegui abrir a O.S. " + h.numero + ".", "err"); } }
+  return true;
+}
 /* abre a O.S. ligada ao pedido, já com a arte do material anexada */
 async function abrirOSDoPedido(c, pedido, uid) {
   const h = historico.find(x => (x.id || x.quando) === c.osId);
