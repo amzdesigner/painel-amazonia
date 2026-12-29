@@ -543,6 +543,18 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .usr-apv{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
 .usr-apv input{width:18px;height:18px;accent-color:#3b82f6}
 .usr-tab{margin-top:8px;width:100%;border-color:rgba(34,197,94,.45)}
+.usr-ok{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;padding-top:8px;border-top:1px dashed var(--line);margin-top:4px;font-size:13px}
+.usr-ok b{flex:1 1 160px;font-size:12.5px;color:#22c55e}.usr-ok .btn{padding:5px 12px;min-height:0;font-size:12.5px}
+.okd-txt{margin:0 0 12px;font-size:14px;line-height:1.45}
+#ox-modal .ox-box:has(.okd-lista){width:min(620px,calc(100vw - 24px));max-width:none}
+.okd-lista{display:grid;gap:8px}
+.okd-linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+@media (max-width:560px){.okd-linha{grid-template-columns:1fr}}
+.okd-de{display:flex;align-items:center;gap:8px;font-size:13.5px}.okd-de i{width:10px;height:10px;border-radius:50%;flex:none}
+.kc-ok-pers{color:#22c55e;font-weight:900}
+.botao-linha{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.botao-qtd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.botao-qtd input{width:90px}
 .usr-tab input{accent-color:#22c55e}
 .usr-tag.apv{background:#3b82f622;color:#60a5fa}
 .usr-cab{display:flex;align-items:center;gap:12px}
@@ -757,7 +769,7 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .det-zap-onde:hover{background:var(--card-2)}
 .det-zap-pronto{background:#128c4a;box-shadow:0 2px 8px rgba(18,140,74,.35)}
 .det-avisado{flex-basis:100%;font-size:12.5px;font-weight:700;color:#25d366}
-.ent-box{max-width:1080px;width:min(1080px,calc(100vw - 24px))}
+#ent-modal .modal-box.ent-box{max-width:none;width:min(1120px,calc(100vw - 24px))}
 .ent-filtros{display:grid;gap:10px;margin-bottom:12px}
 .ent-busca{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card-2)}
 .ent-busca svg{width:18px;height:18px;opacity:.6;flex:none}
@@ -787,6 +799,23 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .ent-mats b{font-size:13.5px}.ent-mats span{grid-column:1;font-size:12.5px;opacity:.75}.ent-mats em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800}
 .ent-total{display:flex;justify-content:space-between;font-size:16px;padding:6px 2px}
 .ent-aviso{background:rgba(224,72,72,.12);border:1px solid rgba(224,72,72,.4);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.ent-info-box{display:grid;gap:8px;flex:1 1 300px}
+.ent-soma{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.ent-soma-t{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#e0607e}
+.ent-soma-it{padding:4px 10px;border-radius:999px;font-weight:700}
+.ent-soma-it.sim{background:rgba(34,197,94,.15);color:#22c55e}
+.ent-soma-it.nao{background:rgba(224,72,72,.15);color:#ef5b5b}
+.ent-pag-f{max-width:220px}
+.ent-pag-f small{font-weight:600;opacity:.65}
+.ent-tbl .ent-pag-td{white-space:nowrap}
+.ent-valor{font-weight:800;margin-right:8px;font-size:13.5px}
+.ent-pg{font:inherit;font-size:11.5px;font-weight:900;letter-spacing:.03em;border-radius:999px;padding:5px 11px;cursor:pointer;border:1.5px solid;background:transparent;min-height:0}
+.ent-pg.sim{border-color:#22c55e;background:#22c55e;color:#fff}
+.ent-pg.nao{border-color:#ef5b5b;color:#ef5b5b}
+.ent-pg.nao:hover{background:rgba(239,91,91,.12)}
+.ent-pg:disabled{cursor:default;opacity:.85}
+.ent-pg-na{opacity:.35}
+.ent-dado-pg{align-items:center}
 .ent-erro{color:#e04848;font-size:13px;font-weight:700;margin:6px 0 0;min-height:1em}
 .cm-sub{font-weight:600;text-transform:none;letter-spacing:0;opacity:.6;margin-left:4px}
 .cm-semmin{margin:6px 0 2px;font-weight:700}
@@ -2617,6 +2646,7 @@ body.orc-dr-aberto{overflow:hidden}
             <div class="f so-camisa"><span>Tipo de gola</span><div class="chips" id="ch-gola"></div><input type="hidden" id="gola"></div>
             <div class="f so-camisa"><span>Cor da gola</span><div class="chips" id="ch-corgola"></div><input type="hidden" id="corgola"></div>
             <div class="f so-camisa"><span>Gola batida?</span><div class="chips" id="ch-golabatida"></div><input type="hidden" id="golabatida"></div>
+            <div class="f so-camisa"><span>Com botão?</span><div class="botao-linha"><div class="chips" id="ch-botao"></div><input type="hidden" id="botao"><label class="botao-qtd" id="botao-qtd-box" hidden><span>Quantidade de botões</span><input type="number" id="qtdbotao" min="1" max="99" inputmode="numeric" placeholder="Ex.: 3"></label></div></div>
             <div class="tam-edit-linha so-camisa"><button class="btn" type="button" id="tam-editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>TAMANHOS PADRÃO</button><button class="btn tam-extra-bt" type="button" id="tam-extra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>TAMANHO SÓ NESTA O.S.</button><button class="btn" type="button" id="tam-voltar" hidden>Voltar ao padrão</button><span class="hint" id="tam-resumo"></span></div>
           </div>
         </section>
@@ -3244,6 +3274,7 @@ body.orc-dr-aberto{overflow:hidden}
             <label class="f"><span>Cor da gola</span><input type="text" id="cm-corgola" placeholder="Ex.: branca" autocomplete="off"></label>
           </div>
           <div class="f"><span>Gola batida?</span><div class="seg cm-seg" id="cm-golabatida"></div></div>
+          <div class="f"><span>Com botão?</span><div class="cm-arte-linha"><div class="seg cm-seg" id="cm-botao"></div><label class="cm-taxa" id="cm-botao-box" hidden><span>Quantidade de botões</span><input type="number" id="cm-qtdbotao" min="1" max="99" inputmode="numeric" placeholder="Ex.: 3"></label></div></div>
           <div class="f"><span>Arte</span><div class="cm-arte-linha"><div class="seg cm-seg" id="cm-arte"></div><label class="cm-taxa" id="cm-taxa-box" hidden><span>Criação da arte + R$</span><input type="text" id="cm-taxa" inputmode="decimal" placeholder="0,00" aria-label="Valor da criação da arte"><button type="button" id="cm-taxa-zero">Sem cobrar</button></label></div></div>
           <div class="f"><span>Tamanhos e preços</span>
             <div class="tblwrap"><table class="tbl cm-tbl"><thead><tr><th>Tamanho</th><th>Quantidade</th><th>Preço unit.</th><th>Subtotal</th></tr></thead><tbody id="cm-grade"></tbody></table></div>
@@ -3384,16 +3415,17 @@ body.orc-dr-aberto{overflow:hidden}
             <label class="f"><span>até</span><input type="date" id="ent-ate"></label>
             <label class="f"><span>Hora de</span><input type="time" id="ent-hde"></label>
             <label class="f"><span>até</span><input type="time" id="ent-hate"></label>
+            <label class="f ent-pag-f"><span>Pago à Amazônia? <small>(Soares)</small></span><select class="sel" id="ent-pag"><option value="">Todos</option><option value="nao">Não pagos</option><option value="sim">Pagos</option></select></label>
             <button class="btn" type="button" id="ent-limpar">Limpar filtros</button>
           </div>
         </div>
         <div class="ent-topo">
-          <p class="ent-info" id="ent-info"></p>
+          <div class="ent-info-box"><p class="ent-info" id="ent-info"></p><div class="ent-soma" id="ent-soma" hidden></div></div>
           <button class="btn danger" type="button" id="ent-excluir7" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Excluir entregues dos últimos 7 dias</button>
         </div>
         <div class="tblwrap">
           <table class="tbl hist ent-tbl">
-            <thead><tr><th>Nº</th><th>Gráfica</th><th>Cliente</th><th>Material</th><th>Entregue em</th><th class="abre"></th></tr></thead>
+            <thead><tr><th>Nº</th><th>Gráfica</th><th>Cliente</th><th>Material</th><th>Entregue em</th><th class="ent-pag-th">Valor · Pago à Amazônia?</th><th class="abre"></th></tr></thead>
             <tbody id="ent-lista"></tbody>
           </table>
           <div class="vazio" id="ent-vazio">Nenhum pedido entregue ainda.</div>
@@ -3954,11 +3986,18 @@ const GRUPOS = {
   gola:    { opcoes: ["REDONDA", "GOLA V", "POLO"] },
   corgola: { opcoes: ["BRANCA", "PRETO", "AMARELO", "VERMELHO", "AZUL", "ROSA"],
              cores: { BRANCA: "#FFFFFF", PRETO: "#141414", AMARELO: "#FFC800", VERMELHO: "#E0261F", AZUL: "#1560D6", ROSA: "#E11B7C" } },
-  golabatida: { opcoes: ["SIM", "NÃO"], fixo: true }
+  golabatida: { opcoes: ["SIM", "NÃO"], fixo: true },
+  botao: { opcoes: ["SIM", "NÃO"], fixo: true }
 };
 function extras(campo) { try { return JSON.parse(localStorage.getItem("amz_extra_" + campo) || "[]"); } catch (e) { return []; } }
 function salvarExtras(campo, arr) { try { localStorage.setItem("amz_extra_" + campo, JSON.stringify(arr.slice(0, 20))); } catch (e) {} }
 
+/* "SIM - 3 BOTÕES" / "NÃO" / "-" */
+function textoBotaoOS(b, q) {
+  b = String(b || "").toUpperCase(); const n = parseInt(q, 10);
+  if (b === "SIM") return n > 0 ? "SIM - " + n + (n === 1 ? " BOTÃO" : " BOTÕES") : "SIM";
+  return b;
+}
 function montaChips(campo) {
   const box = $("#ch-" + campo), alvo = $("#" + campo), g = GRUPOS[campo];
   const personalizados = extras(campo);
@@ -3997,6 +4036,7 @@ function montaChips(campo) {
   /* valor que veio do pedido (ou de uma O.S. antiga) e não está entre as opções: mostra marcado mesmo assim */
   if (alvo.value && !g.opcoes.includes(alvo.value) && !personalizados.includes(alvo.value)) criar(alvo.value, false);
 
+  if (campo === "botao") { const bx = document.getElementById("botao-qtd-box"); if (bx) bx.hidden = alvo.value !== "SIM"; }
   if (g.fixo) return;   /* só as opções fixas (ex.: gola batida SIM/NÃO) */
   const mais = document.createElement("button");
   mais.type = "button"; mais.className = "chip add";
@@ -4027,7 +4067,7 @@ function abrirNovo(campo, box) {
   box.appendChild(linha);
   inp.focus();
 }
-["tipocamisa", "tecido", "gola", "corgola", "golabatida"].forEach(montaChips);
+["tipocamisa", "tecido", "gola", "corgola", "golabatida", "botao"].forEach(montaChips);
 
 /* ---------------- editar tamanhos da O.S. ---------------- */
 const limpaTam = v => String(v || "").toUpperCase().replace(/[^A-Z0-9À-Ü ./+-]/g, "").replace(/\s+/g, " ").trim().slice(0, 10);
@@ -4272,8 +4312,8 @@ $("#rm").addEventListener("click", () => {
   renderArtesOS(); $("#file").value = "";
 });
 $("#clear").addEventListener("click", () => {
-  ["cliente","tipocamisa","tecido","gola","corgola","golabatida","feitopor","obs"].forEach(id => $("#" + id).value = "");
-  ["tipocamisa","tecido","gola","corgola","golabatida"].forEach(montaChips);
+  ["cliente","tipocamisa","tecido","gola","corgola","golabatida","botao","qtdbotao","feitopor","obs"].forEach(id => $("#" + id).value = "");
+  ["tipocamisa","tecido","gola","corgola","golabatida","botao"].forEach(montaChips);
   OS_TAMS = SIZES.slice(); osTamsProprio = false; renderSizes(); mostraResumoTam();
   OS_TAMS.forEach(s => { const e = qIn(s); if (e) e.value = "0"; });
   sync();
@@ -4498,7 +4538,7 @@ async function buildOS(numero) {
   s.cell(br(ev), CM, TT + 52, CR - CM, 34, { size: 17, color: RED });
 
   /* cliente / tecido / gola / cor */
-  const fields = [["CLIENTE", $("#cliente").value], ["TIPO DE CAMISA", $("#tipocamisa").value], ["TECIDO", $("#tecido").value], ["TIPO DE GOLA", $("#gola").value], ["COR DA GOLA", $("#corgola").value], ["GOLA BATIDA", $("#golabatida").value]];
+  const fields = [["CLIENTE", $("#cliente").value], ["TIPO DE CAMISA", $("#tipocamisa").value], ["TECIDO", $("#tecido").value], ["TIPO DE GOLA", $("#gola").value], ["COR DA GOLA", $("#corgola").value], ["GOLA BATIDA", $("#golabatida").value], ["COM BOTÃO", textoBotaoOS($("#botao").value, $("#qtdbotao").value)]];
   const FT = 182, FB = 459, fh = (FB - FT) / (fields.length * 2);
   const fsR = fh < 26 ? 13.5 : 15, fsV = fh < 26 ? 14.5 : 16;
   fields.forEach((f, i) => {
@@ -5382,7 +5422,7 @@ function carregarExtras() {
   if (window.carregarProdutos && (podeAlguma(["prod", "orc"]) || pedCompleto())) carregarProdutos();
   if (window.carregarMalharia && (podeAlguma(["mal", "orc"]) || pedCompleto())) carregarMalharia();
   if (window.carregarTamanhosOS && podeAlguma(["os", "ped"])) carregarTamanhosOS();
-  if (window.carregarFilas && podeAlguma(["ped", "visao", "rel"])) carregarFilas();
+  if (window.carregarFilas && podeAlguma(["ped", "visao", "rel"])) carregarFilas().then(() => { if (window.carregarDestinosOk && podeAlguma(["ped"])) carregarDestinosOk(); });
   if (window.carregarMensagens && podeAba("ped")) carregarMensagens();
   if (window.carregarDriveInfo && podeAba("ped")) carregarDriveInfo().then(() => { if (typeof avisoDriveDepoisDoLogin === "function") avisoDriveDepoisDoLogin(); });
 }
@@ -7075,6 +7115,13 @@ function fecharOx() { oxAt = null; fecharModal($("#ox-modal")); }
    A cada atualização do painel, coloque uma entrada NOVA NO TOPO (id diferente).
    Só pontos importantes, frases curtas. "aba" (opcional) = só mostra para quem tem essa aba. */
 const NOVIDADES = [
+  { id: "2026-12-29b", data: "29/12/2026", itens: [
+    { t: "Pago à Amazônia (Gráfica Soares)", d: "Em Pedidos entregues, cada pedido da Soares tem PAGO / NÃO PAGO: toque para marcar. Filtro Pago à Amazônia? e a soma do que foi pago e do que falta.", aba: "ped", valores: true }
+  ] },
+  { id: "2026-12-29", data: "29/12/2026", itens: [
+    { t: "Com botão? na camisa", d: "Na venda de camisa e na O.S. de camisa: SIM ou NÃO e a quantidade de botões. Sai na O.S. impressa.", aba: "os" },
+    { t: "Destino do OK por usuário", d: "Em Usuários, o ADM escolhe para qual fila vai o card quando cada usuário aperta OK (ex.: GIL: acabamento → pedido pronto).", adm: true }
+  ] },
   { id: "2026-12-22b", data: "22/12/2026", itens: [
     { t: "ESC fecha qualquer janela", d: "Aperte ESC para fechar a janela que está na frente. Na O.S., o X e o ESC perguntam antes se quer fechar ou continuar digitando." },
     { t: "Buscar O.S. pelo nº do pedido", d: "Na lista de O.S., campo Pedido nº (ex.: 76 ou 76/2026).", aba: "os" },
@@ -8525,7 +8572,7 @@ function montarRegOS() {
     dados: {
       narede: $("#narede").value, entregar: $("#entregar").value,
       pedidoNumero: $("#os-pedido").value.trim().replace(/^#/, ""),
-      tipocamisa: $("#tipocamisa").value, tecido: $("#tecido").value, gola: $("#gola").value, corgola: $("#corgola").value, golabatida: $("#golabatida").value, obs: $("#obs").value,
+      tipocamisa: $("#tipocamisa").value, tecido: $("#tecido").value, gola: $("#gola").value, corgola: $("#corgola").value, golabatida: $("#golabatida").value, botao: $("#botao").value, qtdbotao: $("#botao").value === "SIM" ? String($("#qtdbotao").value || "").trim() : "", obs: $("#obs").value,
       tamanhos: OS_TAMS.reduce((o, s) => (qty(s) ? (o[s] = qty(s), o) : o), {}),
       tams: osTamsProprio ? OS_TAMS.slice() : null,   /* lista de tamanhos própria desta O.S. */
       modelosRC: [],
@@ -8639,7 +8686,8 @@ function abrirOS(id) {
   if (osTipo === "servico") {
     $("#sv-material").value = d.material || ""; $("#sv-quantidade").value = d.quantidade || ""; $("#sv-tecido").value = d.tecido || "";
   } else {
-    ["tipocamisa", "tecido", "gola", "corgola", "golabatida"].forEach(c => { $("#" + c).value = d[c] || ""; montaChips(c); });
+    $("#qtdbotao").value = d.qtdbotao || "";
+    ["tipocamisa", "tecido", "gola", "corgola", "golabatida", "botao"].forEach(c => { $("#" + c).value = d[c] || ""; montaChips(c); });
     $("#os-pedido").value = d.pedidoNumero || (/^Pedido #(\d+)/.exec(d.obs || "") || [])[1] || "";
   }
   $("#obs").value = d.obs || "";
@@ -8837,6 +8885,58 @@ async function carregarFilas() {
   if (JSON.stringify(filasCfg) !== antes && typeof renderKB === "function") renderKB();
 }
 window.carregarFilas = carregarFilas;
+function resumoDestinosOk(usuario) {
+  const r = destinosOk[String(usuario || "").toUpperCase()] || {};
+  const l = Object.keys(r).filter(de => FILAS.some(f => f.id === de) && FILAS.some(f => f.id === r[de]));
+  return l.length ? l.map(de => filaInfo(de).nome + " → " + filaInfo(r[de]).nome).join(" · ") : "Padrão (sempre a próxima fila)";
+}
+function editarDestinosOk(usuario, depois) {
+  if (!ehAdm()) { say("Só o ADM pode mudar isso.", "err"); return; }
+  const U = String(usuario || "").toUpperCase();
+  const atual = Object.assign({}, destinosOk[U] || {});
+  const linhas = FILAS.slice(0, -1).map((f, i) => {
+    const prox = FILAS[i + 1];
+    return '<div class="okd-linha"><span class="okd-de"><i style="background:' + escapa(f.cor) + '"></i>Depois de <b>' + escapa(f.nome) + '</b></span>' +
+      '<select class="sel" data-de="' + escapa(f.id) + '"><option value="">Padrão: ' + escapa(prox.nome) + '</option>' +
+      FILAS.filter(x => x.id !== f.id && x.id !== prox.id).map(x => '<option value="' + escapa(x.id) + '"' + (atual[f.id] === x.id ? " selected" : "") + '>' + escapa(x.nome) + '</option>').join("") + '</select></div>';
+  }).join("");
+  abrirOx({
+    titulo: "Destino do OK · " + U, ok: "Salvar",
+    html: '<p class="okd-txt">Escolha para qual fila o card vai quando <b>' + escapa(U) + '</b> aperta <b>OK</b>. Deixe em “Padrão” para ir para a próxima fila.</p><div class="okd-lista">' + linhas + '</div>',
+    pronto: async () => {
+      const novo = {};
+      document.querySelectorAll("#ox-corpo .okd-linha select").forEach(sel => { if (sel.value) novo[sel.dataset.de] = sel.value; });
+      const tudo = Object.assign({}, destinosOk);
+      if (Object.keys(novo).length) tudo[U] = novo; else delete tudo[U];
+      try {
+        if (modoHist === "nuvem") destinosOk = (await apiCfg("PUT", "", { chave: "destinos_ok", valor: tudo })).valor || tudo;
+        else { destinosOk = tudo; try { localStorage.setItem("amz_destinos_ok", JSON.stringify(tudo)); } catch (e) {} }
+      } catch (e) { say("Não consegui salvar: " + (e.msg || "sem conexão") + ".", "err"); return false; }
+      say("Destino do OK de " + U + ": " + resumoDestinosOk(U) + ".", "ok");
+      if (typeof renderKB === "function") renderKB();
+      if (depois) depois();
+      return true;
+    }
+  });
+}
+/* ---- para onde o OK de cada usuário manda o card: { USUARIO: { filaDeOrigem: filaDeDestino } } (só o ADM muda) ---- */
+let destinosOk = {};
+async function carregarDestinosOk() {
+  let v = null;
+  if (modoHist === "nuvem") { try { v = (await apiCfg("GET", "?chave=destinos_ok")).valor; } catch (e) { return; } }
+  else { try { v = JSON.parse(localStorage.getItem("amz_destinos_ok") || "null"); } catch (e) {} }
+  const antes = JSON.stringify(destinosOk);
+  destinosOk = v && typeof v === "object" ? v : {};
+  if (JSON.stringify(destinosOk) !== antes && typeof renderKB === "function") renderKB();
+}
+window.carregarDestinosOk = carregarDestinosOk;
+/* fila para onde o OK manda, para o usuário logado (padrão: a próxima fila) */
+function destinoOk(filaId) {
+  const i = FILAS.findIndex(f => f.id === filaId); if (i < 0 || i >= FILAS.length - 1) return null;
+  const u = String((sessao && sessao.usuario) || "").toUpperCase();
+  const alvo = destinosOk[u] && destinosOk[u][filaId];
+  return (alvo && alvo !== filaId && FILAS.find(f => f.id === alvo)) || FILAS[i + 1];
+}
 const MATERIAIS = ["LONA", "ADESIVO", "ACM", "PVC", "BANNER", "PLACA", "CAMISA", "FAIXA", "IMPRESSOS", "OUTRO"];
 const filaInfo = id => FILAS.find(f => f.id === id) || FILAS[0];
 
@@ -9339,6 +9439,8 @@ function cardPedido(p, fila, idxFila) {
     (minis.length > 1 ? '<div class="kc-setas"><button type="button" class="kc-seta esq" aria-label="Arte anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="kc-seta dir" aria-label="Próxima arte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>' : "") + '</div>' : "";
   const valor = parseReal(p.preco);
   const ultimo = idxFila === FILAS.length - 1;
+  const prxF = ultimo ? null : destinoOk(fila.id);
+  const prxPers = !!(prxF && FILAS[idxFila + 1] && prxF.id !== FILAS[idxFila + 1].id);
   el.innerHTML = mini +
     '<div class="kc-topo"><span class="kc-num">#' + escapa(p.numero) + '</span>' + (p.prioridade === "urgente" ? '<span class="kc-urg">URGENTE</span>' : "") + (semValores() ? "" : badgePag(p)) + prazo + '</div>' +
     '<p class="kc-cli">' + escapa(p.cliente || "Sem cliente") + '</p>' +
@@ -9360,9 +9462,9 @@ function cardPedido(p, fila, idxFila) {
       : (p.designer ? '<p class="kc-contato kc-des-tag">' + ICO_PINCEL + '<span>Designer: <b>' + escapa(p.designer) + '</b></span></p>' : "")) +
     (fila.id === "acabamento" ? htmlAcabamento(p) : "") +
     (fila.id === "pronto" && !semValores() ? '<button type="button" class="kc-recibo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>GERAR RECIBO</button>' : "") +
-    '<div class="kc-pe"><label class="kc-ok"><input type="checkbox" aria-label="' + (ultimo ? "Arquivar pedido " + escapa(p.numero) : "OK: mandar pedido " + escapa(p.numero) + " para " + escapa(FILAS[idxFila + 1].nome)) + '">' + (ultimo ? "ARQUIVAR" : "OK") + '</label>' +
+    '<div class="kc-pe"><label class="kc-ok"><input type="checkbox" aria-label="' + (ultimo ? "Arquivar pedido " + escapa(p.numero) : "OK: mandar pedido " + escapa(p.numero) + " para " + escapa(prxF.nome)) + '">' + (ultimo ? "ARQUIVAR" : "OK") + '</label>' +
     '<div class="kc-des kc-mover"><button type="button" class="kc-prox kc-mover-bt" aria-haspopup="true" aria-expanded="false" title="Escolher para qual fila enviar">' +
-      '<span>' + (ultimo ? "Enviar para…" : "→ " + escapa(FILAS[idxFila + 1].nome)) + '</span><i aria-hidden="true">▾</i></button>' +
+      '<span' + (prxPers ? ' class="kc-ok-pers" title="Destino do OK definido pelo ADM para o seu usuário"' : "") + '>' + (ultimo ? "Enviar para…" : "→ " + escapa(prxF.nome)) + '</span><i aria-hidden="true">▾</i></button>' +
       '<div class="kc-des-menu kc-mover-menu" role="menu" hidden></div></div></div>';
   if (minis.length) {
     const img = el.querySelector(".kc-thumb img");
@@ -9444,17 +9546,17 @@ function cardPedido(p, fila, idxFila) {
   el.querySelector(".kc-ok input").addEventListener("change", ev => {
     if (!ev.target.checked) return;
     if (!podeGravarPed()) { ev.target.checked = false; return; }
-    if (!ultimo && artePrende(p, FILAS[idxFila + 1].id)) { ev.target.checked = false; avisoArtePresa(p); return; }
+    if (!ultimo && artePrende(p, prxF.id)) { ev.target.checked = false; avisoArtePresa(p); return; }
     el.classList.add("saindo");
     setTimeout(() => {
       if (ultimo) {
         atualizarPedido(p.id, { arquivado: true });
         say("Pedido #" + p.numero + " arquivado. Ele fica guardado em “Pedidos entregues”.", "ok");
       } else {
-        const prox = FILAS[idxFila + 1].id;
+        const prox = prxF.id;
         pedChegou = p.id;
         atualizarPedido(p.id, { fila: prox, ordem: ordemFinal(prox, p.id) });
-        say("Pedido #" + p.numero + " → " + FILAS[idxFila + 1].nome + ".", "ok");
+        say("Pedido #" + p.numero + " → " + prxF.nome + ".", "ok");
       }
     }, 240);
   });
@@ -10003,7 +10105,29 @@ $("#ped-novo").addEventListener("click", () => abrirPedidoModal(null, "atendimen
 let entLista = [], entEmp = "", entTimer = null, entVez = 0;
 const entEmpresa = p => p.empresa === "soares" ? "soares" : "amazonia";
 function entLocalDT(iso) { const d = new Date(iso); return { dia: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), hora: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") }; }
+/* pago à Amazônia (pedidos da Gráfica Soares) */
+const entTotal = p => { const its = itensDoPedido(p) || []; return its.reduce((a, i) => a + parseReal(i.preco), 0) || parseReal(p.preco); };
+const entPago = p => !!(p && p.quitadoAmz);
+const podeQuitar = () => !semValores() && !somenteVer();
+async function entMarcarPago(p, pago) {
+  if (!p || !podeQuitar()) return false;
+  const antes = p.quitadoAmz;
+  p.quitadoAmz = pago ? { em: new Date().toISOString(), por: (sessao && sessao.usuario) || "" } : undefined;
+  entRender();
+  try {
+    if (modoHist === "nuvem") { const r = await apiPed("PATCH", "?id=" + encodeURIComponent(p.id), { quitadoAmz: !!pago }); if (r && r.item) p.quitadoAmz = r.item.quitadoAmz; }
+    else { const l = pedLocal.find(x => x.id === p.id); if (l) { if (pago) l.quitadoAmz = p.quitadoAmz; else delete l.quitadoAmz; salvarPedLocal(); } }
+    say("Pedido #" + p.numero + (pago ? " marcado como PAGO à Amazônia." : " marcado como NÃO PAGO à Amazônia."), "ok");
+    entRender();
+    return true;
+  } catch (e) { p.quitadoAmz = antes; entRender(); say("Não consegui salvar: " + (e.msg || "sem conexão") + ".", "err"); return false; }
+}
 function entFiltrados() {
+  const pag = $("#ent-pag").value;
+  if (pag) return entFiltradosBase().filter(p => entEmpresa(p) === "soares" && (pag === "sim" ? entPago(p) : !entPago(p)));
+  return entFiltradosBase();
+}
+function entFiltradosBase() {
   const q = semAcentoTxt($("#ent-q").value.trim()), de = $("#ent-de").value, ate = $("#ent-ate").value, hde = $("#ent-hde").value, hate = $("#ent-hate").value;
   return entLista.filter(p => {
     if (entEmp && entEmpresa(p) !== entEmp) return false;
@@ -10027,17 +10151,30 @@ function entRender() {
       '<td class="cli">' + escapa(p.cliente || "—") + '</td>' +
       '<td class="quem">' + escapa(mats.length ? mats.slice(0, 2).join(", ") + (mats.length > 2 ? " +" + (mats.length - 2) : "") : (p.material || "—")) + '</td>' +
       '<td class="qnd">' + (p.atualizado ? dataHora(p.atualizado) : "—") + '</td>' +
+      '<td class="ent-pag-td">' + (semValores() ? "" : '<span class="ent-valor">' + fmtReal(entTotal(p)) + '</span>') +
+        (sz ? '<button type="button" class="ent-pg ' + (entPago(p) ? "sim" : "nao") + '" data-pago' + (podeQuitar() ? "" : " disabled") + ' title="' +
+          (entPago(p) ? "Pago à Amazônia" + (p.quitadoAmz.por ? " · marcado por " + escapa(p.quitadoAmz.por) : "") + (p.quitadoAmz.em ? " em " + dataHora(p.quitadoAmz.em) : "") + ". Toque para desmarcar." : "Ainda não pago à Amazônia. Toque para marcar como pago.") + '">' +
+          (entPago(p) ? "✓ PAGO" : "NÃO PAGO") + '</button>' : '<span class="ent-pg-na">—</span>') + '</td>' +
       '<td class="abre"><button type="button" data-ver>Ver</button> <button type="button" data-voltar>Voltar</button></td></tr>';
   }).join("");
   $("#ent-vazio").hidden = l.length > 0;
   $("#ent-vazio").textContent = entLista.length ? "Nenhum pedido entregue com esses filtros." : "Nenhum pedido entregue ainda.";
-  const filtrando = $("#ent-q").value.trim() || entEmp || $("#ent-de").value || $("#ent-ate").value || $("#ent-hde").value || $("#ent-hate").value;
+  const filtrando = $("#ent-q").value.trim() || entEmp || $("#ent-pag").value || $("#ent-de").value || $("#ent-ate").value || $("#ent-hde").value || $("#ent-hate").value;
   $("#ent-info").innerHTML = "<b>" + l.length + "</b> " + (l.length === 1 ? "pedido entregue" : "pedidos entregues") + (filtrando ? " com esses filtros" : "") + (entLista.length >= 400 ? " · mostrando os 400 mais recentes, use os filtros para achar os mais antigos" : "");
   $("#ent-lista").querySelectorAll("tr").forEach(tr => {
     const p = entLista.find(x => String(x.id) === tr.dataset.id);
     tr.addEventListener("click", ev => { if (ev.target.closest("[data-voltar]")) return; entVer(p); });
     tr.querySelector("[data-voltar]").addEventListener("click", ev => { ev.stopPropagation(); entVoltar(p); });
+    const bp = tr.querySelector("[data-pago]");
+    if (bp) bp.addEventListener("click", ev => { ev.stopPropagation(); entMarcarPago(p, !entPago(p)); });
   });
+  /* soma da Soares: pago x não pago à Amazônia (do que está na lista) */
+  const sz = l.filter(p => entEmpresa(p) === "soares"), pagos = sz.filter(entPago), nao = sz.filter(p => !entPago(p));
+  const soma = a => a.reduce((t, p) => t + entTotal(p), 0);
+  $("#ent-soma").hidden = !sz.length;
+  $("#ent-soma").innerHTML = sz.length ? '<span class="ent-soma-t">Gráfica Soares · pago à Amazônia</span>' +
+    '<span class="ent-soma-it sim"><b>' + pagos.length + '</b> ' + (pagos.length === 1 ? "pago" : "pagos") + (semValores() ? "" : ' · ' + fmtReal(soma(pagos))) + '</span>' +
+    '<span class="ent-soma-it nao"><b>' + nao.length + '</b> ' + (nao.length === 1 ? "não pago" : "não pagos") + (semValores() ? "" : ' · ' + fmtReal(soma(nao))) + '</span>' : "";
 }
 async function entCarregar() {
   const vez = ++entVez;
@@ -10073,6 +10210,8 @@ function entVer(p) {
     aoExtra: async () => { if (await entVoltar(p)) fecharOx(); },
     html: '<div class="ent-prev"><div class="ent-card"></div><div class="ent-dados">' +
       linha("Gráfica", sz ? "Gráfica Soares" : "Amazônia Gráfica") +
+      (sz ? '<div class="ent-dado ent-dado-pg"><span>Pago à Amazônia?</span><button type="button" class="ent-pg ' + (entPago(p) ? "sim" : "nao") + '" id="ent-ver-pago"' + (podeQuitar() ? "" : " disabled") + '>' + (entPago(p) ? "✓ PAGO" : "NÃO PAGO") + '</button></div>' +
+        (entPago(p) && p.quitadoAmz.por ? '<div class="ent-dado"><span>Marcado por</span><b>' + escapa(p.quitadoAmz.por) + (p.quitadoAmz.em ? " · " + escapa(dataHora(p.quitadoAmz.em)) : "") + '</b></div>' : "") : "") +
       linha("Criado em", p.criado ? dataHora(p.criado) : "") +
       linha("Entregue em", p.atualizado ? dataHora(p.atualizado) : "") +
       linha("Atendente", p.atendente || "") + linha("Designer", p.designer || "") +
@@ -10083,6 +10222,8 @@ function entVer(p) {
       (!semValores() && total ? '<div class="ent-total"><span>Total</span><b>' + fmtReal(total) + '</b></div>' : "") +
       (p.obs ? linha("Observação", p.obs) : "") + '</div></div>',
     montar: c => {
+      const bpg = c.querySelector("#ent-ver-pago");
+      if (bpg) bpg.addEventListener("click", async () => { if (await entMarcarPago(p, !entPago(p))) { fecharOx(); entVer(p); } });
       const ult = FILAS.length - 1;
       const card = cardPedido(p, FILAS[ult] || filaInfo("entregue"), ult);
       card.classList.add("ent-kc"); card.tabIndex = -1;
@@ -10101,13 +10242,14 @@ $("#ped-entregues-btn").addEventListener("click", abrirEntregues);
 $("#ent-q").addEventListener("input", entAgendar);
 ["ent-de", "ent-ate"].forEach(id => $("#" + id).addEventListener("change", entAgendar));
 ["ent-hde", "ent-hate"].forEach(id => $("#" + id).addEventListener("input", entRender));
+$("#ent-pag").addEventListener("change", entRender);
 document.querySelectorAll("#ent-emp [data-emp]").forEach(b => b.addEventListener("click", () => {
   entEmp = b.dataset.emp;
   document.querySelectorAll("#ent-emp [data-emp]").forEach(x => x.classList.toggle("on", x === b));
   entAgendar();
 }));
 $("#ent-limpar").addEventListener("click", () => {
-  ["ent-q", "ent-de", "ent-ate", "ent-hde", "ent-hate"].forEach(id => $("#" + id).value = "");
+  ["ent-q", "ent-de", "ent-ate", "ent-hde", "ent-hate", "ent-pag"].forEach(id => $("#" + id).value = "");
   entEmp = ""; document.querySelectorAll("#ent-emp [data-emp]").forEach(x => x.classList.toggle("on", !x.dataset.emp));
   entAgendar();
 });
@@ -12388,6 +12530,10 @@ function renderCamisa() {
   $("#cm-corgola").value = cm.corgola || "";
   if (cm.golaBatida !== "SIM") cm.golaBatida = "NÃO";
   segCamisa("cm-golabatida", [["NÃO", "NÃO"], ["SIM", "SIM"]], cm.golaBatida, v => { cm.golaBatida = v; renderCamisa(); });
+  if (cm.botao !== "SIM") cm.botao = "NÃO";
+  segCamisa("cm-botao", [["NÃO", "NÃO"], ["SIM", "SIM"]], cm.botao, v => { cm.botao = v; renderCamisa(); if (v === "SIM") setTimeout(() => $("#cm-qtdbotao").focus(), 30); });
+  $("#cm-botao-box").hidden = cm.botao !== "SIM";
+  if (document.activeElement !== $("#cm-qtdbotao")) $("#cm-qtdbotao").value = cm.qtdBotao || "";
   const listaTam = tamsCm(t);
   const total = listaTam.reduce((a, tm) => a + (parseInt(cm.qtd[tm], 10) || 0), 0);
   const corpo = $("#cm-grade"); corpo.innerHTML = "";
@@ -12460,6 +12606,7 @@ $("#cm-tam-extra").addEventListener("click", () => {
     say("Tamanho " + extras.map(e => e.t).join(", ") + " só nesta venda (vai junto para a O.S.). O preço vem da tabela; ajuste no lápis se precisar.", "ok");
   });
 });
+$("#cm-qtdbotao").addEventListener("input", () => { if (cm) cm.qtdBotao = parseInt($("#cm-qtdbotao").value, 10) || 0; });
 $("#cm-mescla-add").addEventListener("input", () => { if (!cm) return; cm.mesclaAdd = parseReal($("#cm-mescla-add").value) || 0; renderCamisa(); });
 $("#cm-mescla-add").addEventListener("blur", () => { if (cm) $("#cm-mescla-add").value = cm.mescla && cm.mesclaAdd ? reais(cm.mesclaAdd) : ""; });
 $("#cm-semmin").addEventListener("change", () => { if (!cm) return; cm.semMinimo = $("#cm-semmin").checked; renderCamisa(); });
@@ -12498,7 +12645,7 @@ function adicionarCamisa(semOS) {
   const rotTam = {}, precoManual = {};
   tams.forEach(tm => { if (cm.rotTam[tm]) rotTam[tm] = cm.rotTam[tm]; if (cm.precoManual[tm] != null) precoManual[tm] = cm.precoManual[tm]; });
   const nomeCam = nomeMescla(cm.tipo, cm.mescla);
-  const camisa = { tabela: cm.tabela, tipo: cm.tipo, nome: nomeCam, mescla: cm.mescla || "", mesclaAdd: cm.mescla ? (Number(cm.mesclaAdd) || 0) : 0, semMinimo: !!cm.semMinimo, tecido: cm.tecido, gola: cm.gola || "", corgola: cm.corgola || "", golaBatida: cm.golaBatida === "SIM" ? "SIM" : "NÃO", arte: cm.arte, taxaArte: taxaArteCamisa(cm),
+  const camisa = { tabela: cm.tabela, tipo: cm.tipo, nome: nomeCam, mescla: cm.mescla || "", mesclaAdd: cm.mescla ? (Number(cm.mesclaAdd) || 0) : 0, semMinimo: !!cm.semMinimo, tecido: cm.tecido, gola: cm.gola || "", corgola: cm.corgola || "", golaBatida: cm.golaBatida === "SIM" ? "SIM" : "NÃO", botao: cm.botao === "SIM" ? "SIM" : "NÃO", qtdBotao: cm.botao === "SIM" ? (parseInt(cm.qtdBotao, 10) || 0) : 0, arte: cm.arte, taxaArte: taxaArteCamisa(cm),
     qtd: tams.reduce((o, tm) => (o[rotuloTam(tm)] = (o[rotuloTam(tm)] || 0) + parseInt(cm.qtd[tm], 10), o), {}),
     unit: tams.reduce((o, tm) => (o[rotuloTam(tm)] = unitCm(tm, cm.total), o), {}),
     rotTam, precoManual, extras: (cm.extras || []).filter(e => tams.includes(e.t)) };
@@ -12513,7 +12660,7 @@ function adicionarCamisa(semOS) {
   Object.assign(it, {
     camisa, prod: null, produtoId: "", precoUnit: "", unit: "", precoManual: true,
     material: nomeCam,
-    descricao: [cm.tecido, cm.gola ? "gola " + cm.gola + (cm.corgola ? " " + cm.corgola : "") : "", cm.golaBatida === "SIM" ? "gola batida" : "", "arte: " + nomeArteCamisa(cm.arte).toLowerCase()].filter(Boolean).join(" · "),
+    descricao: [cm.tecido, cm.gola ? "gola " + cm.gola + (cm.corgola ? " " + cm.corgola : "") : "", cm.golaBatida === "SIM" ? "gola batida" : "", cm.botao === "SIM" ? ((parseInt(cm.qtdBotao, 10) || 0) > 0 ? "com " + parseInt(cm.qtdBotao, 10) + (parseInt(cm.qtdBotao, 10) === 1 ? " botão" : " botões") : "com botão") : "", "arte: " + nomeArteCamisa(cm.arte).toLowerCase()].filter(Boolean).join(" · "),
     medidas: tams.map(tm => rotuloTam(tm) + " " + parseInt(cm.qtd[tm], 10)).join(" · "),
     quantidade: String(cm.total),
     preco: reais(cm.valor)
@@ -12597,7 +12744,7 @@ function regOSCamisa(c, dados, numPedido, anterior) {
     cliente: dados.cliente, quem: dados.atendente || "", pecas, time: false,
     dados: {
       narede: (anterior && anterior.narede) || hoje, entregar,
-      tipocamisa: String(nomeTipoCamisa(c) || "").toUpperCase().replace(/^CAMISA\s+/, ""), tecido: c.tecido, gola: c.gola || "", corgola: c.corgola || "", golabatida: c.golaBatida || "",
+      tipocamisa: String(nomeTipoCamisa(c) || "").toUpperCase().replace(/^CAMISA\s+/, ""), tecido: c.tecido, gola: c.gola || "", corgola: c.corgola || "", golabatida: c.golaBatida || "", botao: c.botao || "", qtdbotao: c.botao === "SIM" && c.qtdBotao ? String(c.qtdBotao) : "",
       obs: [nomeTipoCamisa(c), "Arte: " + nomeArteCamisa(c.arte)].filter(Boolean).join(" · "),
       pedidoNumero: String(numPedido || ""),
       tamanhos: tams, tams: listaTams, modelosRC: [], time: [], pedidoId: dados._pedidoId || "", tipoCamisa: c.tipo
@@ -14355,12 +14502,14 @@ window.renderVisao=renderVisao;
           (adm ? "" : '<label class="usr-apv"><input type="checkbox" data-a="aprova"' + (u.aprovaArte ? " checked" : "") + (((hierarquias.find(h => h.id === u.papel) || {}).aprovaArte) ? " checked disabled title=\"Já liberado pela hierarquia\"" : "") + '><span>Pode aprovar artes</span></label>') +
           '<button class="btn" type="button" data-a="ativo">' + (u.ativo ? "Desativar" : "Reativar") + '</button>' +
           '<button class="btn danger" type="button" data-a="apagar">Apagar</button>') +
+        (u.papel === "tablet" ? "" : '<div class="usr-ok"><span>✅ Para onde vai o card quando aperta OK:</span><b>' + escapa(resumoDestinosOk(u.usuario)) + '</b><button class="btn" type="button" data-okdest>Editar</button></div>') +
         '<label class="usr-apv usr-tab" title="Aparece na lista do “Trocar usuário” do TABLET (Produção)"><input type="checkbox" data-a="tablet"' + (u.tablet ? " checked" : "") + '><span>📱 Aparece no “Trocar usuário” do tablet</span></label>' +
         '<div class="usr-notif"><span>🔔 Notificar no celular quando um pedido chegar em:</span>' +
           FILAS.map(f => '<button type="button" data-nf="' + escapa(f.id) + '" class="' + ((u.notifFilas || []).includes(f.id) ? "on" : "") + '"><i style="background:' + escapa(f.cor) + '"></i>' + escapa(f.nome) + '</button>').join("") +
           '<small>' + (u.aparelhos ? "📱 " + u.aparelhos + (u.aparelhos === 1 ? " aparelho ativado" : " aparelhos ativados") : "nenhum aparelho ativado ainda") + '</small></div>' +
         '</div></div>';
     }).join("");
+    $u("usr-lista").querySelectorAll(".usr-card [data-okdest]").forEach(b => b.addEventListener("click", () => editarDestinosOk(b.closest(".usr-card").dataset.u, render)));
     $u("usr-lista").querySelectorAll(".usr-card").forEach(c => c.querySelectorAll("[data-nf]").forEach(b => b.addEventListener("click", async () => {
       const u = lista.find(x => x.usuario === c.dataset.u); if (!u) return;
       const atual = new Set(u.notifFilas || []); atual.has(b.dataset.nf) ? atual.delete(b.dataset.nf) : atual.add(b.dataset.nf);
@@ -14392,7 +14541,7 @@ window.renderVisao=renderVisao;
         : "Não consegui carregar os usuários: " + (e.msg || "sem conexão") + ".";
     }
   }
-  window.usrAoAbrir = () => { if (ehAdm()) { carregar(); renderUsrDrive(); } };
+  window.usrAoAbrir = () => { if (ehAdm()) { (window.carregarDestinosOk ? carregarDestinosOk() : Promise.resolve()).finally(carregar); renderUsrDrive(); } };
 
   function gerarSenha() {
     const a = "23456789"; let s = "";
