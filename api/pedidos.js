@@ -9,6 +9,7 @@
  * POST   /api/pedidos               → cria um pedido
  * PATCH  /api/pedidos?id=12         → muda fila, ordem, arquivado e/ou dados
  * DELETE /api/pedidos?id=12         → exclui um pedido
+ * PATCH  /api/pedidos?id=12  { quitadoAmz: true|false } → marca se o pedido (da Gráfica Soares) já foi pago à Amazônia (não muda a data de entrega)
  * GET    /api/pedidos?entregues=1&de=AAAA-MM-DD&ate=AAAA-MM-DD&q=texto&emp=amazonia|soares → pedidos entregues com filtros
  * GET    /api/pedidos?entregues7=1  → quantos pedidos entregues (arquivados) nos últimos 7 dias
  * DELETE /api/pedidos?entregues7=1  { senha } → exclui os entregues dos últimos 7 dias (só ADM, com a senha do usuário ADM master)
@@ -470,6 +471,16 @@ export default async function handler(req, res) {
       if (fila === undefined) return res.status(400).json({ erro: "Fila inválida." });
       const [atual] = await sql`SELECT fila, arquivado, ordem, dados FROM pedidos WHERE id = ${id}::bigint`;
       if (!atual || !veFila(atual.fila)) return res.status(404).json({ erro: "Pedido não encontrado." });
+      /* pago à Amazônia (conferência da Gráfica Soares): só quem vê valores; não mexe na data de entrega */
+      if (typeof b.quitadoAmz === "boolean" && Object.keys(b).length === 1) {
+        if (!veValores) return res.status(403).json({ erro: "Seu usuário não pode marcar pagamentos." });
+        const marca = b.quitadoAmz ? { em: new Date().toISOString(), por: sessao.usuario } : null;
+        const novos = Object.assign({}, atual.dados || {});
+        if (marca) novos.quitadoAmz = marca; else delete novos.quitadoAmz;
+        const [linha] = await sql`UPDATE pedidos SET dados = ${JSON.stringify(novos)}::jsonb WHERE id = ${id}::bigint RETURNING *`;
+        await auditar(sql, sessao, "editou", { pedidoId: id, pedidoNumero: linha.numero, cliente: novos.cliente || "", detalhe: marca ? "Marcou como PAGO à Amazônia Gráfica" : "Desmarcou o pagamento à Amazônia Gráfica (ficou NÃO PAGO)" });
+        return res.status(200).json({ item: saida(linha) });
+      }
       if (!adm) {
         /* produção: só move entre as filas de produção, muda a ordem, arquiva e atualiza miniaturas */
         if (b.dados != null || b.artes !== undefined || b.arte !== undefined) return res.status(403).json({ erro: "Seu usuário não pode editar o pedido." });
@@ -488,6 +499,7 @@ export default async function handler(req, res) {
         if (Array.isArray(antesDados.acabamento) && d.acabamento == null) d.acabamento = antesDados.acabamento;
         if (antesDados.avisoPronto && d.avisoPronto == null) d.avisoPronto = antesDados.avisoPronto;   /* editar não apaga o "cliente avisado" */
         if (antesDados.drive && d.drive == null) d.drive = antesDados.drive;   /* pasta do Google Drive fica no pedido */
+        if (antesDados.quitadoAmz && d.quitadoAmz == null) d.quitadoAmz = antesDados.quitadoAmz;   /* editar não apaga o "pago à Amazônia" */
         const ap = aprovAoSalvar(antesDados.aprov, d); if (ap) d.aprov = ap;               /* a aprovação só muda pelas ações próprias */
         dados = JSON.stringify(d);
       }
