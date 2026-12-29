@@ -10115,7 +10115,12 @@ async function entMarcarPago(p, pago) {
   p.quitadoAmz = pago ? { em: new Date().toISOString(), por: (sessao && sessao.usuario) || "" } : undefined;
   entRender();
   try {
-    if (modoHist === "nuvem") { const r = await apiPed("PATCH", "?id=" + encodeURIComponent(p.id), { quitadoAmz: !!pago }); if (r && r.item) p.quitadoAmz = r.item.quitadoAmz; }
+    if (modoHist === "nuvem") {
+      const r = await apiPed("PATCH", "?id=" + encodeURIComponent(p.id), { quitadoAmz: !!pago });
+      /* servidor antigo (api/pedidos.js sem o "pago à Amazônia") responde sem a marcação: avisa em vez de falhar calado */
+      if (!r || !r.item || !!r.item.quitadoAmz !== !!pago) { const e = new Error("servidor antigo"); e.msg = "o servidor ainda está com o api/pedidos.js antigo. Suba o api/pedidos.js novo no GitHub e espere o deploy da Vercel ficar Ready"; throw e; }
+      p.quitadoAmz = r.item.quitadoAmz;
+    }
     else { const l = pedLocal.find(x => x.id === p.id); if (l) { if (pago) l.quitadoAmz = p.quitadoAmz; else delete l.quitadoAmz; salvarPedLocal(); } }
     say("Pedido #" + p.numero + (pago ? " marcado como PAGO à Amazônia." : " marcado como NÃO PAGO à Amazônia."), "ok");
     entRender();
