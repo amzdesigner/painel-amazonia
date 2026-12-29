@@ -5,6 +5,7 @@
  * chaves aceitas: malharia (tabela de preços) tamanhos_os (tamanhos que vão na O.S.), atualcard (valores da calculadora Atual Card)
  *                 filas (filas personalizadas do quadro de pedidos, só o ADM grava)
  *                 mensagens (textos do WhatsApp: contato e pedido pronto, por gráfica; só o ADM grava)
+ *                 destinos_ok (para qual fila o OK de cada usuário manda o card; só o ADM grava)
  *                 e orcamento (condições de pagamento, informações adicionais, mensagens prontas e chave Pix padrão dos orçamentos)
  * PUT  /api/config                  → { chave, valor } grava a configuração
  *
@@ -18,9 +19,9 @@ import { neon } from "@neondatabase/serverless";
 import { exigirSessao, pode } from "./_auth.js";
 import { limpaFilasCfg, esquecerFilas } from "./_filas.js";
 /* que abas leem / gravam cada configuração */
-const LER = { malharia: ["mal", "orc", "_pedCompleto"], tamanhos_os: ["os", "ped"], atualcard: ["calc"], filas: ["ped", "visao", "rel"], mensagens: ["ped"], orcamento: ["orc"] };
+const LER = { malharia: ["mal", "orc", "_pedCompleto"], tamanhos_os: ["os", "ped"], atualcard: ["calc"], filas: ["ped", "visao", "rel"], mensagens: ["ped"], orcamento: ["orc"], destinos_ok: ["ped"] };
 /* "_adm": só o ADM grava (as filas do quadro) */
-const GRAVAR = { malharia: ["mal"], tamanhos_os: ["os"], atualcard: ["calc"], filas: ["_adm"], mensagens: ["_adm"], orcamento: ["orc"] };
+const GRAVAR = { malharia: ["mal"], tamanhos_os: ["os"], atualcard: ["calc"], filas: ["_adm"], mensagens: ["_adm"], orcamento: ["orc"], destinos_ok: ["_adm"] };
 
 function acharUrlBanco() {
   const env = process.env;
@@ -32,7 +33,20 @@ function acharUrlBanco() {
 }
 const URL_BANCO = acharUrlBanco();
 const sql = URL_BANCO ? neon(URL_BANCO) : null;
-const CHAVES = ["malharia", "tamanhos_os", "atualcard", "filas", "mensagens", "orcamento"];
+const CHAVES = ["malharia", "tamanhos_os", "atualcard", "filas", "mensagens", "orcamento", "destinos_ok"];
+/* destinos do OK por usuário: { USUARIO: { filaDeOrigem: filaDeDestino } } */
+function limpaDestinosOk(v) {
+  const id = x => typeof x === "string" && /^[a-z0-9_-]{1,40}$/i.test(x) ? x : "";
+  const o = {};
+  Object.keys(v || {}).slice(0, 300).forEach(u => {
+    const nome = String(u).trim().toUpperCase().slice(0, 60); if (!nome) return;
+    const m = v[u] && typeof v[u] === "object" ? v[u] : {};
+    const regras = {};
+    Object.keys(m).slice(0, 60).forEach(de => { const a = id(de), b = id(m[de]); if (a && b && a !== b) regras[a] = b; });
+    if (Object.keys(regras).length) o[nome] = regras;
+  });
+  return o;
+}
 /* padrões do orçamento: { condicoes: [{ id, t, p }], info, pix } */
 function limpaOrcamento(v) {
   const txt = (x, n) => typeof x === "string" ? x.slice(0, n) : "";
@@ -92,6 +106,7 @@ export default async function handler(req, res) {
       if (!b.valor || typeof b.valor !== "object") return res.status(400).json({ erro: "Valor inválido." });
       if (b.chave === "mensagens") b.valor = limpaMensagens(b.valor);
       if (b.chave === "orcamento") b.valor = limpaOrcamento(b.valor);
+      if (b.chave === "destinos_ok") b.valor = limpaDestinosOk(b.valor);
       if (b.chave === "filas") { b.valor = limpaFilasCfg(b.valor); if (!b.valor) return res.status(400).json({ erro: "Filas inválidas." }); esquecerFilas(); }
       const txt = JSON.stringify(b.valor);
       if (txt.length > 200000) return res.status(413).json({ erro: "Configuração grande demais." });
