@@ -9,6 +9,9 @@
  * POST   /api/pedidos               → cria um pedido
  * PATCH  /api/pedidos?id=12         → muda fila, ordem, arquivado e/ou dados
  * DELETE /api/pedidos?id=12         → exclui um pedido
+ * GET    /api/pedidos?id=12&comprovantes=1 → prints dos comprovantes de PIX do pedido
+ * PATCH  /api/pedidos?id=12  { comprovantes: [{ img, em, por }] } → guarda (ou apaga, com []) os comprovantes de PIX
+ * PATCH  /api/pedidos?id=12  { valoresItens: [{ i, preco }] } → corrige o valor de cada material de um pedido entregue (não muda a data de entrega)
  * PATCH  /api/pedidos?id=12  { quitadoAmz: true|false } → marca se o pedido (da Gráfica Soares) já foi pago à Amazônia (não muda a data de entrega)
  * GET    /api/pedidos?entregues=1&de=AAAA-MM-DD&ate=AAAA-MM-DD&q=texto&emp=amazonia|soares → pedidos entregues com filtros
  * GET    /api/pedidos?entregues7=1  → quantos pedidos entregues (arquivados) nos últimos 7 dias
@@ -68,6 +71,8 @@ function prepararBanco() {
       await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS arte TEXT`;
       await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS miniatura TEXT`;
       await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS aprov_img TEXT`;
+      /* prints dos comprovantes de PIX (opcional): [{ img, em, por }] */
+      await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS comprovantes TEXT`;
       /* numeração dos pedidos por ano: 01/2026, 02/2026… (mesma tabela de contadores das O.S.) */
       await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS numero TEXT`;
       await sql`CREATE TABLE IF NOT EXISTS contadores (tipo TEXT NOT NULL, ano INTEGER NOT NULL, ultimo INTEGER NOT NULL, PRIMARY KEY (tipo, ano))`;
@@ -268,6 +273,15 @@ export default async function handler(req, res) {
           FROM pedidos WHERE id = ${id}::bigint`;
         if (!r || !(veFila(r.fila) || revisor)) return res.status(404).json({ erro: "Pedido não encontrado." });
         return res.status(200).json({ item: saida(r), imgs: imgsAprov(r.aprov_img) });
+      }
+      if (req.query.comprovantes === "1") {
+        const id = parseInt(req.query.id, 10);
+        if (!id) return res.status(400).json({ erro: "Informe o id." });
+        if (!veValores) return res.status(403).json({ erro: "Seu usuário não vê pagamentos." });
+        const [r] = await sql`SELECT comprovantes, fila FROM pedidos WHERE id = ${id}::bigint`;
+        if (!r || !veFila(r.fila)) return res.status(404).json({ erro: "Pedido não encontrado." });
+        let lista = []; try { lista = JSON.parse(r.comprovantes || "[]"); } catch (e) {}
+        return res.status(200).json({ comprovantes: Array.isArray(lista) ? lista : [] });
       }
       if (req.query.arte === "1") {
         const id = parseInt(req.query.id, 10);
@@ -471,6 +485,52 @@ export default async function handler(req, res) {
       if (fila === undefined) return res.status(400).json({ erro: "Fila inválida." });
       const [atual] = await sql`SELECT fila, arquivado, ordem, dados FROM pedidos WHERE id = ${id}::bigint`;
       if (!atual || !veFila(atual.fila)) return res.status(404).json({ erro: "Pedido não encontrado." });
+      /* comprovantes de PIX (prints, opcionais): só quem vê valores */
+      if (Array.isArray(b.comprovantes) && Object.keys(b).length === 1) {
+        if (!veValores) return res.status(403).json({ erro: "Seu usuário não pode anexar comprovantes." });
+        if (b.comprovantes.length > 8) return res.status(400).json({ erro: "Dá para guardar até 8 comprovantes por pedido." });
+        const lista = b.comprovantes.map(c => ({ img: c && c.img, em: String((c && c.em) || new Date().toISOString()).slice(0, 40), por: String((c && c.por) || sessao.usuario).slice(0, 60) }));
+        if (!lista.every(c => imgOk(c.img))) return res.status(400).json({ erro: "Comprovante inválido (use uma imagem)." });
+        const txt = JSON.stringify(lista);
+        if (txt.length > 6000000) return res.status(413).json({ erro: "Os comprovantes ficaram grandes demais. Tire algum ou use prints menores." });
+        const d = Object.assign({}, atual.dados || {});
+        const antesN = parseInt(d.nComp, 10) || 0;
+        if (lista.length) d.nComp = String(lista.length); else delete d.nComp;
+        const [linha] = atual.arquivado
+          ? await sql`UPDATE pedidos SET comprovantes = ${lista.length ? txt : null}, dados = ${JSON.stringify(d)}::jsonb WHERE id = ${id}::bigint RETURNING *`
+          : await sql`UPDATE pedidos SET comprovantes = ${lista.length ? txt : null}, dados = ${JSON.stringify(d)}::jsonb, atualizado_em = now() WHERE id = ${id}::bigint RETURNING *`;
+        if (antesN !== lista.length) await auditar(sql, sessao, "editou", { pedidoId: id, pedidoNumero: linha.numero, cliente: d.cliente || "", detalhe: "Comprovantes de PIX: " + antesN + " → " + lista.length });
+        return res.status(200).json({ item: saida(linha) });
+      }
+      /* corrigir valores de um pedido entregue (conferência da Soares): só quem vê valores; não mexe na data de entrega */
+      if (Array.isArray(b.valoresItens) && Object.keys(b).length === 1) {
+        if (!veValores) return res.status(403).json({ erro: "Seu usuário não pode mudar valores." });
+        const d = Object.assign({}, atual.dados || {});
+        const num = v => { let t = String(v == null ? "" : v).replace(/R\$/gi, "").replace(/\s/g, ""); if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ""); t = t.replace(",", "."); const n = Number(t); return Number.isFinite(n) && n >= 0 && n < 10000000 ? n : null; };
+        const temItens = Array.isArray(d.itens) && d.itens.length;
+        const itens = temItens ? d.itens.map(x => Object.assign({}, x)) : null;
+        const mud = [];
+        for (const v of b.valoresItens.slice(0, 60)) {
+          const k = parseInt(v && v.i, 10), n = num(v && v.preco);
+          if (n == null || !(k >= 0)) continue;
+          if (temItens) {
+            if (!itens[k]) continue;
+            const antes = itens[k].preco || "";
+            itens[k].preco = n.toFixed(2);
+            const q = Number(String(itens[k].quantidade || "").replace(",", "."));
+            if (q > 0 && /^\d+([.,]\d+)?$/.test(String(itens[k].quantidade || "").trim())) itens[k].precoUnit = (n / q).toFixed(2);
+            if (Number(antes || 0) !== n) mud.push((itens[k].material || "material " + (k + 1)) + ": " + (antes ? "R$ " + Number(antes).toFixed(2) : "sem valor") + " → R$ " + n.toFixed(2));
+          } else if (k === 0) {
+            const antes = d.preco || "";
+            d.preco = n.toFixed(2);
+            if (Number(antes || 0) !== n) mud.push((d.material || "pedido") + ": " + (antes ? "R$ " + Number(antes).toFixed(2) : "sem valor") + " → R$ " + n.toFixed(2));
+          }
+        }
+        if (temItens) d.itens = itens;
+        const [linha] = await sql`UPDATE pedidos SET dados = ${JSON.stringify(d)}::jsonb WHERE id = ${id}::bigint RETURNING *`;
+        if (mud.length) await auditar(sql, sessao, "editou", { pedidoId: id, pedidoNumero: linha.numero, cliente: d.cliente || "", detalhe: "Corrigiu valores (pedido entregue): " + mud.join("; ").slice(0, 900) });
+        return res.status(200).json({ item: saida(linha) });
+      }
       /* pago à Amazônia (conferência da Gráfica Soares): só quem vê valores; não mexe na data de entrega */
       if (typeof b.quitadoAmz === "boolean" && Object.keys(b).length === 1) {
         if (!veValores) return res.status(403).json({ erro: "Seu usuário não pode marcar pagamentos." });
@@ -499,7 +559,8 @@ export default async function handler(req, res) {
         if (Array.isArray(antesDados.acabamento) && d.acabamento == null) d.acabamento = antesDados.acabamento;
         if (antesDados.avisoPronto && d.avisoPronto == null) d.avisoPronto = antesDados.avisoPronto;   /* editar não apaga o "cliente avisado" */
         if (antesDados.drive && d.drive == null) d.drive = antesDados.drive;   /* pasta do Google Drive fica no pedido */
-        if (antesDados.quitadoAmz && d.quitadoAmz == null) d.quitadoAmz = antesDados.quitadoAmz;   /* editar não apaga o "pago à Amazônia" */
+        if (antesDados.quitadoAmz && d.quitadoAmz == null) d.quitadoAmz = antesDados.quitadoAmz;
+        if (antesDados.nComp && d.nComp == null) d.nComp = antesDados.nComp;   /* editar o pedido não some com os comprovantes */   /* editar não apaga o "pago à Amazônia" */
         const ap = aprovAoSalvar(antesDados.aprov, d); if (ap) d.aprov = ap;               /* a aprovação só muda pelas ações próprias */
         dados = JSON.stringify(d);
       }
