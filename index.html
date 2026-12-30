@@ -815,6 +815,43 @@ select.sel{font:inherit;font-size:16px;color:var(--text);background:var(--field)
 .ent-pg.nao:hover{background:rgba(239,91,91,.12)}
 .ent-pg:disabled{cursor:default;opacity:.85}
 .ent-pg-na{opacity:.35}
+.pm-comp{margin:10px 0 4px;padding:12px;border:1px dashed var(--line);border-radius:12px;display:grid;gap:10px}
+.pm-comp[hidden]{display:none}
+.pm-comp-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.pm-comp-cab small{font-weight:600;text-transform:none;opacity:.6}
+.pm-comp-cab em{font-style:normal;font-size:12px;font-weight:700;color:#22c55e;text-transform:none}
+.pm-comp-lista{display:flex;flex-wrap:wrap;gap:10px}
+.pm-comp-lista:empty{display:none}
+.pm-comp-it{position:relative;display:grid;gap:3px;justify-items:center}
+.pm-comp-ver{width:86px;height:110px;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;cursor:zoom-in}
+.pm-comp-ver img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pm-comp-it small{font-size:10.5px;opacity:.65}
+.pm-comp-tira{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#e04848;color:#fff;font-size:16px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pm-comp-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.pm-comp-acoes .btn{display:inline-flex;align-items:center;gap:7px}.pm-comp-acoes .btn svg{width:17px;height:17px}
+.pm-comp-acoes .btn[hidden],.pm-comp-colar[hidden]{display:none}
+.pm-comp-colar{flex:1 1 220px;min-height:40px;margin:0}
+.det-comp-bt{font:inherit;font-size:13px;font-weight:800;color:#22c55e;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.45);border-radius:999px;padding:4px 12px;cursor:pointer}
+.comp-ver{display:grid;gap:10px}
+.comp-palco{position:relative;display:flex;justify-content:center;background:#111;border-radius:10px;padding:8px;max-height:70vh}
+.comp-palco img{max-width:100%;max-height:calc(70vh - 16px);object-fit:contain;border-radius:6px}
+.comp-palco .kc-seta{position:absolute;top:50%;transform:translateY(-50%)}
+.comp-palco .kc-seta.esq{left:8px}.comp-palco .kc-seta.dir{right:8px}
+.comp-palco .kc-seta[hidden]{display:none}
+.comp-rod{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;opacity:.9}
+#ox-modal .ox-box:has(.comp-ver){width:min(640px,calc(100vw - 24px));max-width:none}
+.ent-valor-bt{display:inline-flex;align-items:center;gap:5px;font:inherit;font-weight:800;font-size:13.5px;color:inherit;background:transparent;border:1px dashed transparent;border-radius:8px;padding:3px 6px;cursor:pointer;min-height:0}
+.ent-valor-bt svg{width:13px;height:13px;opacity:.55}
+.ent-valor-bt:hover{border-color:var(--line);background:var(--card-2)}.ent-valor-bt:hover svg{opacity:1}
+.ent-valor-bt.zero{color:#f59e0b;border-color:rgba(245,158,11,.5)}
+.ev-lista{display:grid;gap:8px}
+.ev-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:text}
+.ev-mat{display:grid;gap:2px;min-width:0}.ev-mat b{font-size:14px}.ev-mat small{font-size:12px;opacity:.7}
+.ev-campo{display:flex;align-items:center;gap:6px;font-weight:800;flex:none}
+.ev-campo input{width:120px;text-align:right;font:inherit;font-size:15px;font-weight:800;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card-2);color:var(--text)}
+.ev-total{display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:12px 4px 0}
+.ent-total .ev-bt{margin-left:10px;padding:4px 12px;min-height:0;font-size:12.5px}
+#ox-modal .ox-box:has(.ev-lista){width:min(560px,calc(100vw - 24px));max-width:none}
 .ent-dado-pg{align-items:center}
 .ent-erro{color:#e04848;font-size:13px;font-weight:700;margin:6px 0 0;min-height:1em}
 .cm-sub{font-weight:600;text-transform:none;letter-spacing:0;opacity:.6;margin-left:4px}
@@ -3312,6 +3349,15 @@ body.orc-dr-aberto{overflow:hidden}
             <label class="pg-check"><input type="checkbox" id="pg-rest-pago"> Restante pago</label>
             <label class="f"><span>Método do restante</span><select id="pg-rest-metodo" class="sel"><option value="">Mesmo da entrada</option><option value="pix">PIX</option><option value="dinheiro">Dinheiro</option><option value="credito">Cartão de crédito</option><option value="debito">Cartão de débito</option><option value="boleto">Boleto</option></select></label>
           </div>
+        </div>
+        <div class="pm-comp" id="pm-comp-box">
+          <div class="pm-comp-cab"><span>Comprovante do PIX <small>(opcional)</small></span><em id="pm-comp-n"></em></div>
+          <div class="pm-comp-lista" id="pm-comp-lista"></div>
+          <div class="pm-comp-acoes">
+            <button class="btn" type="button" id="pm-comp-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Anexar comprovante</button>
+            <div class="colar-zona pm-comp-colar" id="pm-comp-colar" contenteditable="true" spellcheck="false" role="textbox" aria-label="Colar o print do comprovante" data-texto="ou clique aqui e aperte Ctrl+V para colar o print"></div>
+          </div>
+          <input type="file" id="pm-comp-file" accept="image/*" multiple class="arquivo-oculto">
         </div>
         <div class="grid-c">
           <div class="f dup"><span>Prioridade</span><div class="seg" id="pm-prio"><button type="button" data-v="normal" class="on">Normal</button><button type="button" data-v="urgente">Urgente</button></div></div>
@@ -7115,6 +7161,12 @@ function fecharOx() { oxAt = null; fecharModal($("#ox-modal")); }
    A cada atualização do painel, coloque uma entrada NOVA NO TOPO (id diferente).
    Só pontos importantes, frases curtas. "aba" (opcional) = só mostra para quem tem essa aba. */
 const NOVIDADES = [
+  { id: "2026-12-30", data: "30/12/2026", itens: [
+    { t: "Comprovante do PIX no pedido", d: "No pedido, em Pagamento: Anexar comprovante ou Ctrl+V para colar o print (opcional). Para ver depois, abra o pedido e toque em Ver comprovante.", aba: "ped", valores: true }
+  ] },
+  { id: "2026-12-29c", data: "29/12/2026", itens: [
+    { t: "Editar valor (Gráfica Soares)", d: "Em Pedidos entregues, toque no valor de um pedido da Soares (✎) para colocar ou corrigir o valor de cada material. Pedidos sem valor aparecem em laranja.", aba: "ped", valores: true }
+  ] },
   { id: "2026-12-29b", data: "29/12/2026", itens: [
     { t: "Pago à Amazônia (Gráfica Soares)", d: "Em Pedidos entregues, cada pedido da Soares tem PAGO / NÃO PAGO: toque para marcar. Filtro Pago à Amazônia? e a soma do que foi pago e do que falta.", aba: "ped", valores: true }
   ] },
@@ -9905,6 +9957,7 @@ function abrirPedidoModal(p, filaInicial) {
   /* lista de clientes sempre fresca ao abrir o pedido (pega quem foi cadastrado em outro aparelho) */
   if (window.carregarClientes && modoHist === "nuvem" && (!clientes.length || Date.now() - (window.cliCarregadoEm || 0) > 60000)) carregarClientes();
   if (window.pmArteAoAbrir) pmArteAoAbrir(p);
+  if (window.pmCompAoAbrir) pmCompAoAbrir(p);
   abrirModal($("#ped-modal"));
   setTimeout(() => $("#pm-cliente").focus(), 50);
 }
@@ -10072,6 +10125,7 @@ $("#pm-form").addEventListener("submit", async ev => {
       const idEd = pedEditId;
       const origs = pmDriveFila.slice(); pmDriveFila = [];
       await atualizarPedido(idEd, campos);
+      await salvarCompDoPedido(idEd);
       const ped = pedidos.find(x => x.id === idEd);
       if (ped && origs.length) enviarOriginais(ped, origs);
       if (ped && dados.itens.some(i => i.camisa)) await sincronizarOSCamisa(ped, dados, pmArteMudou ? artesParaSalvar() : (detArtesSalvas(ped) || artesParaSalvar()), pmArteMudou);
@@ -10082,6 +10136,7 @@ $("#pm-form").addEventListener("submit", async ev => {
       const origs = pmDriveFila.slice(); pmDriveFila = [];
       const novo = await criarPedido(pmArtes.length ? Object.assign({}, dados, { artes: artesParaSalvar(), miniaturas: await miniaturasArtes() }) : dados, fila);
       fecharModal($("#ped-modal"));
+      if (novo) await salvarCompDoPedido(novo.id);
       if (novo && origs.length) enviarOriginais(novo, origs);
       if (novo && pmRascId) { const rid = pmRascId; pmRascId = null; apagarRascunho(rid, true); }
       if (novo && dados.itens.some(i => i.camisa)) {
@@ -10127,6 +10182,51 @@ async function entMarcarPago(p, pago) {
     return true;
   } catch (e) { p.quitadoAmz = antes; entRender(); say("Não consegui salvar: " + (e.msg || "sem conexão") + ".", "err"); return false; }
 }
+/* corrigir o valor de um pedido entregue (pedidos da Soares que ficaram sem valor) */
+function entEditarValor(p, depois) {
+  if (!p || !podeQuitar()) return;
+  const its = itensDoPedido(p);
+  const lista = its.length ? its : [{ material: p.material || "Pedido", preco: p.preco }];
+  const v0 = i => { const n = parseReal(i.preco); return n ? reais(n) : ""; };
+  abrirOx({
+    titulo: "Valor do pedido #" + p.numero, ok: "Salvar valores",
+    html: '<p class="okd-txt">' + escapa(p.cliente || "") + (p.cliente ? " · " : "") + 'Gráfica Soares. Coloque o valor de cada material (o total soma sozinho).</p><div class="ev-lista">' +
+      lista.map((i, k) => '<label class="ev-linha"><span class="ev-mat"><b>' + (lista.length > 1 ? (k + 1) + ". " : "") + escapa(String(i.material || "Sem material").toUpperCase()) + '</b><small>' +
+        escapa([i.descricao, i.medidas, i.quantidade ? i.quantidade + (/^\d+$/.test(String(i.quantidade)) ? " un." : "") : ""].filter(Boolean).join(" · ")) + '</small></span>' +
+        '<span class="ev-campo">R$ <input type="text" inputmode="decimal" data-k="' + k + '" value="' + escapa(v0(i)) + '" placeholder="0,00" autocomplete="off"></span></label>').join("") +
+      '</div><div class="ev-total"><span>Total</span><b id="ev-total"></b></div><p class="ent-erro" id="ev-erro"></p>',
+    montar: c => {
+      const soma = () => { c.querySelector("#ev-total").textContent = fmtReal([...c.querySelectorAll("[data-k]")].reduce((a, x) => a + parseReal(x.value), 0)); };
+      c.querySelectorAll("[data-k]").forEach(x => { x.addEventListener("input", soma); x.addEventListener("blur", () => { if (x.value.trim()) x.value = reais(parseReal(x.value)); soma(); }); });
+      soma();
+      const um = c.querySelector("[data-k]"); if (um) setTimeout(() => { um.focus(); um.select(); }, 60);
+    },
+    pronto: async () => {
+      const vals = [...document.querySelectorAll("#ox-corpo [data-k]")].map(x => ({ i: Number(x.dataset.k), preco: x.value.trim() })).filter(v => v.preco !== "");
+      if (vals.some(v => !/^[\d.,\sR$]+$/i.test(v.preco))) { $("#ev-erro").textContent = "Use só números, ex.: 130,00"; return false; }
+      try {
+        if (modoHist === "nuvem") {
+          const r = await apiPed("PATCH", "?id=" + encodeURIComponent(p.id), { valoresItens: vals.map(v => ({ i: v.i, preco: parseReal(v.preco).toFixed(2) })) });
+          if (!r || !r.item) throw Object.assign(new Error("x"), { msg: "resposta vazia" });
+          const esperado = [...document.querySelectorAll("#ox-corpo [data-k]")].reduce((a, x) => a + parseReal(x.value), 0);
+          if (vals.length && Math.abs(entTotal(r.item) - esperado) > 0.009) {
+            const e = new Error("servidor antigo"); e.msg = "o servidor ainda está com o api/pedidos.js antigo. Suba o api/pedidos.js novo e espere o deploy da Vercel ficar Ready"; throw e;
+          }
+          ["itens", "preco"].forEach(k => { if (r.item[k] !== undefined) p[k] = r.item[k]; });
+        } else {
+          const l = pedLocal.find(x => x.id === p.id) || p;
+          vals.forEach(v => { const n = parseReal(v.preco).toFixed(2); if (Array.isArray(l.itens) && l.itens.length) { if (l.itens[v.i]) l.itens[v.i].preco = n; } else if (v.i === 0) l.preco = n; });
+          if (l !== p) { p.itens = l.itens; p.preco = l.preco; }
+          salvarPedLocal();
+        }
+      } catch (e) { $("#ev-erro").textContent = "Não consegui salvar: " + (e.msg || "sem conexão") + "."; return false; }
+      say("Valor do pedido #" + p.numero + " salvo: " + fmtReal(entTotal(p)) + ".", "ok");
+      entRender();
+      if (depois) depois();
+      return true;
+    }
+  });
+}
 function entFiltrados() {
   const pag = $("#ent-pag").value;
   if (pag) return entFiltradosBase().filter(p => entEmpresa(p) === "soares" && (pag === "sim" ? entPago(p) : !entPago(p)));
@@ -10156,7 +10256,9 @@ function entRender() {
       '<td class="cli">' + escapa(p.cliente || "—") + '</td>' +
       '<td class="quem">' + escapa(mats.length ? mats.slice(0, 2).join(", ") + (mats.length > 2 ? " +" + (mats.length - 2) : "") : (p.material || "—")) + '</td>' +
       '<td class="qnd">' + (p.atualizado ? dataHora(p.atualizado) : "—") + '</td>' +
-      '<td class="ent-pag-td">' + (semValores() ? "" : '<span class="ent-valor">' + fmtReal(entTotal(p)) + '</span>') +
+      '<td class="ent-pag-td">' + (semValores() ? "" : (sz && podeQuitar()
+          ? '<button type="button" class="ent-valor ent-valor-bt' + (entTotal(p) ? "" : " zero") + '" data-valor title="Editar o valor deste pedido">' + fmtReal(entTotal(p)) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></button>'
+          : '<span class="ent-valor">' + fmtReal(entTotal(p)) + '</span>')) +
         (sz ? '<button type="button" class="ent-pg ' + (entPago(p) ? "sim" : "nao") + '" data-pago' + (podeQuitar() ? "" : " disabled") + ' title="' +
           (entPago(p) ? "Pago à Amazônia" + (p.quitadoAmz.por ? " · marcado por " + escapa(p.quitadoAmz.por) : "") + (p.quitadoAmz.em ? " em " + dataHora(p.quitadoAmz.em) : "") + ". Toque para desmarcar." : "Ainda não pago à Amazônia. Toque para marcar como pago.") + '">' +
           (entPago(p) ? "✓ PAGO" : "NÃO PAGO") + '</button>' : '<span class="ent-pg-na">—</span>') + '</td>' +
@@ -10170,6 +10272,8 @@ function entRender() {
     const p = entLista.find(x => String(x.id) === tr.dataset.id);
     tr.addEventListener("click", ev => { if (ev.target.closest("[data-voltar]")) return; entVer(p); });
     tr.querySelector("[data-voltar]").addEventListener("click", ev => { ev.stopPropagation(); entVoltar(p); });
+    const bv = tr.querySelector("[data-valor]");
+    if (bv) bv.addEventListener("click", ev => { ev.stopPropagation(); entEditarValor(p); });
     const bp = tr.querySelector("[data-pago]");
     if (bp) bp.addEventListener("click", ev => { ev.stopPropagation(); entMarcarPago(p, !entPago(p)); });
   });
@@ -10220,13 +10324,18 @@ function entVer(p) {
       linha("Criado em", p.criado ? dataHora(p.criado) : "") +
       linha("Entregue em", p.atualizado ? dataHora(p.atualizado) : "") +
       linha("Atendente", p.atendente || "") + linha("Designer", p.designer || "") +
+      (!semValores() && nCompDe(p) ? '<div class="ent-dado"><span>Comprovante PIX</span><button type="button" class="det-comp-bt" id="ent-ver-comp">🧾 Ver' + (nCompDe(p) > 1 ? " (" + nCompDe(p) + ")" : "") + '</button></div>' : "") +
       linha("Contato", [p.contato, p.telefone].filter(Boolean).join(" · ")) +
       (its.length ? '<div class="ent-mats">' + its.map(i => '<div><b>' + escapa(String(i.material || "").toUpperCase()) + '</b><span>' +
         escapa([i.descricao, i.medidas, i.quantidade ? i.quantidade + (/^\d+$/.test(String(i.quantidade)) ? " un." : "") : ""].filter(Boolean).join(" · ")) + '</span>' +
         (!semValores() && parseReal(i.preco) ? '<em>' + fmtReal(parseReal(i.preco)) + '</em>' : "") + '</div>').join("") + '</div>' : "") +
-      (!semValores() && total ? '<div class="ent-total"><span>Total</span><b>' + fmtReal(total) + '</b></div>' : "") +
+      (!semValores() && (total || (sz && podeQuitar())) ? '<div class="ent-total"><span>Total</span><b>' + fmtReal(total) + '</b>' + (sz && podeQuitar() ? '<button type="button" class="btn ev-bt" id="ent-ver-valor">Editar valor</button>' : "") + '</div>' : "") +
       (p.obs ? linha("Observação", p.obs) : "") + '</div></div>',
     montar: c => {
+      const bvc = c.querySelector("#ent-ver-comp");
+      if (bvc) bvc.addEventListener("click", () => { fecharOx(); setTimeout(() => verComprovantesPedido(p), 50); });
+      const bev = c.querySelector("#ent-ver-valor");
+      if (bev) bev.addEventListener("click", () => { fecharOx(); setTimeout(() => entEditarValor(p, () => setTimeout(() => entVer(p), 50)), 50); });
       const bpg = c.querySelector("#ent-ver-pago");
       if (bpg) bpg.addEventListener("click", async () => { if (await entMarcarPago(p, !entPago(p))) { fecharOx(); entVer(p); } });
       const ult = FILAS.length - 1;
@@ -10402,6 +10511,10 @@ async function salvarRascunho() {
 }
 async function tentarFecharPedido() {
   const m = $("#ped-modal"); if (m.hidden) return;
+  if (pedEditId && typeof pmCompMudou !== "undefined" && pmCompMudou) {
+    if (!(await confirmar("O comprovante do PIX ainda não foi salvo. Fechar mesmo assim?", { titulo: "Comprovante do PIX", sim: "Fechar sem salvar", nao: "Voltar", detalhe: "Toque em Salvar alterações para guardar o comprovante." }))) return;
+    pmCompMudou = false; fecharModal(m); return;
+  }
   if (pedEditId || !formPedTemConteudo()) { fecharModal(m); return; }
   const r = await confirmar("Deseja fechar essa criação de pedido?", {
     titulo: "Fechar pedido", sim: "Sim", nao: "Não", extra: "Salvar rascunho", perigo: true,
@@ -11272,6 +11385,107 @@ async function anexarArtePedido(f, alvo) {
 window.colarArtePedido = f => anexarArtePedido(f, -1);
 ligarZonaColar($("#pm-colar"), f => anexarArtePedido(f, -1));
 ligarBotaoColar($("#pm-colar-bt"), $("#pm-colar"), f => anexarArtePedido(f, -1));
+
+/* ================= COMPROVANTES DE PIX (prints, opcionais) =================
+   Ficam numa coluna à parte no banco (não pesam na lista de pedidos); dados.nComp guarda quantos são. */
+let pmComp = [], pmCompMudou = false, pmCompCarregando = null;
+const MAX_COMP = 8;
+const nCompDe = p => parseInt(p && p.nComp, 10) || (p && Array.isArray(p.comprovantes) ? p.comprovantes.length : 0);
+async function lerComprovantes(p) {
+  if (!p) return [];
+  if (Array.isArray(p.comprovantes)) return p.comprovantes;
+  if (modoHist !== "nuvem" || !nCompDe(p)) return [];
+  const r = await apiPed("GET", "?id=" + encodeURIComponent(p.id) + "&comprovantes=1");
+  return Array.isArray(r.comprovantes) ? r.comprovantes : [];
+}
+async function gravarComprovantes(id, lista) {
+  if (modoHist === "nuvem") {
+    const r = await apiPed("PATCH", "?id=" + encodeURIComponent(id), { comprovantes: lista });
+    if (!r || !r.item || (parseInt(r.item.nComp, 10) || 0) !== lista.length) { const e = new Error("servidor antigo"); e.msg = "o servidor ainda está com o api/pedidos.js antigo (suba o novo e espere a Vercel ficar Ready)"; throw e; }
+    const i = pedidos.findIndex(p => p.id === id); if (i >= 0) pedidos[i] = r.item;
+    return r.item;
+  }
+  const l = pedLocal.find(p => p.id === id);
+  if (l) { if (lista.length) { l.comprovantes = lista; l.nComp = String(lista.length); } else { delete l.comprovantes; delete l.nComp; } salvarPedLocal(); }
+  const v = pedidos.find(p => p.id === id); if (v && v !== l) { if (lista.length) { v.comprovantes = lista; v.nComp = String(lista.length); } else { delete v.comprovantes; delete v.nComp; } }
+  return l || v;
+}
+function renderCompPed() {
+  const box = $("#pm-comp-box"); if (!box) return;
+  box.hidden = semValores();
+  const n = pmComp.length;
+  $("#pm-comp-n").textContent = pmCompCarregando ? "carregando…" : (n ? n + (n === 1 ? " anexado" : " anexados") : "");
+  $("#pm-comp-lista").innerHTML = pmComp.map((c, k) => '<div class="pm-comp-it"><button type="button" class="pm-comp-ver" data-k="' + k + '" title="Ver comprovante"><img src="' + c.img + '" alt="Comprovante ' + (k + 1) + '"></button>' +
+    '<button type="button" class="pm-comp-tira" data-tira="' + k + '" aria-label="Tirar comprovante ' + (k + 1) + '">×</button>' +
+    '<small>' + escapa(c.em ? dataHora(c.em) : "novo") + '</small></div>').join("");
+  $("#pm-comp-lista").querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => verComprovantesLista(pmComp, +b.dataset.k, $("#pm-titulo").textContent)));
+  $("#pm-comp-lista").querySelectorAll("[data-tira]").forEach(b => b.addEventListener("click", async () => {
+    if (!(await confirmar("Tirar este comprovante do pedido?", { titulo: "Comprovante do PIX", sim: "Tirar", nao: "Voltar", detalhe: "Ele só sai de vez quando você salvar o pedido." }))) return;
+    pmComp.splice(+b.dataset.tira, 1); pmCompMudou = true; renderCompPed();
+  }));
+  const cheio = n >= MAX_COMP;
+  $("#pm-comp-add").hidden = $("#pm-comp-colar").hidden = cheio || !!pmCompCarregando;
+}
+async function anexarComprovante(f) {
+  if (!f || !/^image\//.test(f.type || "")) { say("O comprovante precisa ser uma imagem (print).", "err"); return; }
+  if (pmComp.length >= MAX_COMP) { say("Dá para guardar até " + MAX_COMP + " comprovantes por pedido.", "err"); return; }
+  try {
+    const img = await reduzirArte(f, 450000);
+    pmComp.push({ img, em: new Date().toISOString(), por: (sessao && sessao.usuario) || "" });
+    pmCompMudou = true; renderCompPed();
+    say("Comprovante anexado. Ele é guardado quando você salvar o pedido.", "ok");
+  } catch (e) { say("Não consegui ler essa imagem.", "err"); }
+}
+window.pmCompAoAbrir = p => {
+  pmComp = []; pmCompMudou = false; pmCompCarregando = null;
+  if (p && Array.isArray(p.comprovantes)) pmComp = p.comprovantes.slice();
+  else if (p && nCompDe(p) && modoHist === "nuvem" && !semValores()) {
+    const id = p.id;
+    pmCompCarregando = lerComprovantes(p)
+      .then(l => { if (pedEditId === id && !pmCompMudou) pmComp = l.slice(); })
+      .catch(() => say("Não consegui carregar os comprovantes deste pedido.", "err"))
+      .finally(() => { pmCompCarregando = null; if (pedEditId === id) renderCompPed(); });
+  }
+  renderCompPed();
+};
+/* depois de salvar/criar o pedido: grava os comprovantes se mudaram */
+async function salvarCompDoPedido(id) {
+  if (!pmCompMudou || !id) return;
+  const lista = pmComp.slice(); pmCompMudou = false;
+  try { await gravarComprovantes(id, lista); }
+  catch (e) { say("O pedido foi salvo, mas o comprovante não: " + (e.msg || "sem conexão") + ".", "err"); }
+}
+$("#pm-comp-add").addEventListener("click", () => $("#pm-comp-file").click());
+$("#pm-comp-file").addEventListener("change", async e => {
+  const fs = [...(e.target.files || [])]; e.target.value = "";
+  for (const f of fs) await anexarComprovante(f);
+});
+ligarZonaColar($("#pm-comp-colar"), f => anexarComprovante(f));
+/* ver os comprovantes grandes (com baixar) */
+function verComprovantesLista(lista, ini, titulo) {
+  if (!lista || !lista.length) { say("Esse pedido não tem comprovante.", "info"); return; }
+  let k = Math.max(0, Math.min(ini || 0, lista.length - 1));
+  abrirOx({
+    titulo: "Comprovante do PIX" + (titulo ? " · " + titulo : ""), ok: "Fechar", semCancelar: true,
+    html: '<div class="comp-ver"><div class="comp-palco"><button type="button" class="kc-seta esq" data-d="-1" aria-label="Anterior">‹</button><img id="comp-img" alt="Comprovante"><button type="button" class="kc-seta dir" data-d="1" aria-label="Próximo">›</button></div>' +
+      '<div class="comp-rod"><span id="comp-leg"></span><a class="btn" id="comp-baixar" download>Baixar</a></div></div>',
+    montar: c => {
+      const mostra = () => {
+        const x = lista[k];
+        c.querySelector("#comp-img").src = x.img;
+        c.querySelector("#comp-leg").textContent = (lista.length > 1 ? (k + 1) + " de " + lista.length + " · " : "") + (x.em ? "anexado em " + dataHora(x.em) : "") + (x.por ? " por " + x.por : "");
+        const a = c.querySelector("#comp-baixar"); a.href = x.img; a.download = "comprovante-pix" + (titulo ? "-" + titulo.replace(/[^\w-]+/g, "-") : "") + "-" + (k + 1) + ".jpg";
+        c.querySelectorAll(".kc-seta").forEach(b => b.hidden = lista.length < 2);
+      };
+      c.querySelectorAll(".kc-seta").forEach(b => b.addEventListener("click", () => { k = (k + Number(b.dataset.d) + lista.length) % lista.length; mostra(); }));
+      mostra();
+    }
+  });
+}
+async function verComprovantesPedido(p) {
+  try { verComprovantesLista(await lerComprovantes(p), 0, "Pedido #" + p.numero); }
+  catch (e) { say("Não consegui carregar o comprovante: " + (e.msg || "sem conexão") + ".", "err"); }
+}
 /* miniaturas leves de todas as artes, para o card e o resumo */
 async function miniaturasArtes() {
   return gerarMinis(pmArtes.map(a => ({ img: a.img, item: a.item || "", rotulo: a.item ? nomeItemArte(a.item) : "Pedido todo" })));
@@ -12318,7 +12532,9 @@ function renderDetalhe() {
     if (enderecoCli(c)) info.push(["Endereço", enderecoCli(c)]);
     if (c.email) info.push(["E-mail", c.email]);
   }
-  $("#det-info").innerHTML = info.map(([k, v]) => '<dt>' + escapa(k) + '</dt><dd>' + escapa(v) + '</dd>').join("");
+  $("#det-info").innerHTML = info.map(([k, v]) => '<dt>' + escapa(k) + '</dt><dd>' + escapa(v) + '</dd>').join("") +
+    (!semValores() && nCompDe(p) ? '<dt>Comprovante PIX</dt><dd><button type="button" class="det-comp-bt" id="det-comp-bt">🧾 Ver comprovante' + (nCompDe(p) > 1 ? "s (" + nCompDe(p) + ")" : "") + '</button></dd>' : "");
+  const dcb = document.getElementById("det-comp-bt"); if (dcb) dcb.addEventListener("click", () => verComprovantesPedido(p));
   renderViewerDet();
 }
 function setTamDet(t) {
